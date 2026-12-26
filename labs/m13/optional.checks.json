@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "id": "m13-opt-endpoint-manifest",
+      "describe": "The L4 capture matches its SHA256SUMS and the brief manifest describes the L4",
+      "run": "cd labs && uv run python m13/verify.py opt-endpoint-manifest 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-endpoint-manifest"
+      },
+      "hint": "Start the brief with uv run qk manifest init --module m13 --brief shared-endpoint --from-trace m13/supplied/endpoint/l4-7b. If a file does not match, copy m13/supplied/endpoint/ again from the labs repository."
+    },
+    {
+      "id": "m13-opt-endpoint-quality",
+      "describe": "The endpoint brief holds the scored replies and the eight bench cells",
+      "run": "cd labs && uv run python m13/verify.py opt-endpoint-quality 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-endpoint-quality"
+      },
+      "hint": "Run steps o1a-3 and o1a-4 with --brief shared-endpoint and the same artifact names in both."
+    },
+    {
+      "id": "m13-opt-endpoint-decision",
+      "describe": "The endpoint decision is a consistent keep-baseline with the percentile rule named",
+      "run": "cd labs && uv run python m13/verify.py opt-endpoint-decision 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-endpoint-decision"
+      },
+      "hint": "A cache that breaks every reply cannot ship whatever it saves: write keep-baseline and say what you give up, then run uv run qk decide --module m13 --brief shared-endpoint."
+    },
+    {
+      "id": "m13-opt-visual",
+      "describe": "The visual brief's decision is consistent and the narrow file fails the accuracy rule",
+      "run": "cd labs && uv run python m13/verify.py opt-visual 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-visual"
+      },
+      "hint": "Gate the overall accuracy and let qk decide report the worst class. Build the INT8 files with bash m13/setup.sh --brief visual-classifier."
+    },
+    {
+      "id": "m13-opt-peer",
+      "describe": "qk decide --verify finds problems in the practice submission and your review.md is complete",
+      "run": "cd labs && uv run python m13/verify.py opt-peer 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-peer"
+      },
+      "hint": "Copy m13/starter/review.md to m13/work/report/review.md and fill each part from the --verify output and your own reading: a score from 0 to 25 and an Evidence line each."
+    }
+  ]
+}

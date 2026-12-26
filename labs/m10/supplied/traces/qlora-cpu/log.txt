@@ -1,0 +1,22 @@
+Recorded on one Apple M4 (macOS arm64, CPU only) on 2026-12-24 with torch 2.15.0, bitsandbytes 0.51.0, peft 0.22.0,
+transformers 5.27.1. Qwen2.5-0.5B-Instruct loaded as NF4 with double quantization; LoRA rank 16 on all seven linear
+layer types; Adam, learning rate 1e-3; one batch of two invoice messages with their gold JSON replies (2 x 152 tokens).
+Three Adam steps on one batch overfit that batch. This is a mechanism trace, not evidence that an adapter helps.
+
+--- probe 25: CPU step time and the merge into the 4-bit base ---
+batch (2, 152) tokens
+compute dtype torch.float32: step 0 loss 2.346
+compute dtype torch.float32: step 2 loss 0.831
+compute dtype torch.float32: median step 107.82s over 3 steps (batch 2 x 152 tokens)
+compute dtype torch.bfloat16: step 0 loss 2.360
+compute dtype torch.bfloat16: median step 168.94s over 2 steps (batch 2 x 152 tokens)
+loss on the training batch: base only 2.346, with adapter 0.391
+adapter file bytes: 35237104
+merge into the 4-bit base (requantized): loss 2.266; max |logit diff| vs adapter attached 29.875, mean 1.6094; top-1 agreement 0.6086
+
+--- probe 26: the same adapter merged by hand in float32 ---
+NF4-round-trip base, no adapter: loss 2.351
+(a) adapter attached: loss 0.392
+(b) delta merged in float32, no requantization: loss 0.392
+(c) merged weights quantized to NF4 again: loss 2.275
+(d) mean |delta| / (mean block absmax / 7.5): median over 168 adapted layers 0.018, max 0.029

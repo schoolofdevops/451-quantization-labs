@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "m8-setup",
+      "describe": "Setup finishes; the checkpoint is the pinned download (exact sha256) and the converter environment exists",
+      "run": "cd labs && bash m8/setup.sh 2>&1; echo \"exit $?\"; uv run python -c \"import hashlib; print('sha', hashlib.sha256(open('.cache/models/qwen2.5-0.5b-instruct/model.safetensors','rb').read()).hexdigest()[:8])\"; test -x .cache/llama.cpp-v1.2.0/.venv/bin/python && echo converter present; uv run qk pins --module m8 >/dev/null 2>&1; echo \"pins exit $?\"",
+      "assert": {
+        "matches": "setup: module 8 is ready[\\s\\S]*exit 0[\\s\\S]*sha fdf756fa[\\s\\S]*converter present[\\s\\S]*pins exit 0"
+      },
+      "hint": "Install llama.cpp as the Environment page shows, then run bash m8/setup.sh from the labs folder; it resumes. This check asserts an exact value: model.safetensors is a pinned download, so a different sha256 means a damaged or wrong download; delete labs/.cache/models/qwen2.5-0.5b-instruct and run setup again."
+    },
+    {
+      "id": "m8-f16-identity",
+      "describe": "The F16 file has the sha256 pinned in pins.json (exact: the conversion was repeated byte for byte on macOS arm64)",
+      "run": "cd labs && uv run python m8/verify.py f16-identity 2>&1",
+      "assert": {
+        "matches": "^ok f16-identity"
+      },
+      "hint": "Convert with --outtype f16 from labs/.cache/models/qwen2.5-0.5b-instruct (the folder name goes into the file). This check asserts an exact value. On another operating system or processor the bytes can differ (untested there): compare the two files with qk gguf; if the tensor table and tensor count (290) agree, the file is usable and the rest of the lab still holds."
+    },
+    {
+      "id": "m8-sizes",
+      "describe": "Q4_K_M < Q5_K_M < Q8_0 < F16 in bytes, bits per weight within range, 290 tensors",
+      "run": "cd labs && uv run python m8/verify.py sizes 2>&1",
+      "assert": {
+        "matches": "^ok sizes"
+      },
+      "hint": "Quantize each file from llm-f16.gguf with llama-quantize, then run qk measure size on each file with --module m8 --precision <label>."
+    },
+    {
+      "id": "m8-fallback",
+      "describe": "The Q4_K_M file keeps its 896-value-row matrices in a 32-value legacy type, with Q4_K elsewhere",
+      "run": "cd labs && uv run python m8/verify.py fallback 2>&1",
+      "assert": {
+        "matches": "^ok fallback"
+      },
+      "hint": "Quantize with the type name Q4_K_M from the F16 file made from this checkpoint (hidden size 896, not a multiple of 256)."
+    },
+    {
+      "id": "m8-prediction-bytes",
+      "describe": "The prediction m8-q4-bytes has its observed value",
+      "run": "cd labs && jq -r 'select(.step==\"m8-q4-bytes\" and .observed!=null) | \"observed \" + .observed' m8/work/predictions.jsonl | tail -1",
+      "assert": {
+        "matches": "^observed \\d+"
+      },
+      "hint": "Run qk predict m8-q4-bytes --observed with the byte count you measured."
+    },
+    {
+      "id": "m8-memory-speed",
+      "describe": "Peak memory above the file size for four files (F16 above Q4_K_M); speed records exist with n 3; no value asserted",
+      "run": "cd labs && uv run python m8/verify.py memory-speed 2>&1",
+      "assert": {
+        "matches": "^ok memory-speed"
+      },
+      "hint": "Keep -lm none in the qk measure memory command (with the default load the figure depends on the system's file cache), and run qk measure speed on each file; it needs llama-bench on PATH."
+    },
+    {
+      "id": "m8-extraction",
+      "describe": "F16 scores between 0.85 and 0.97; four files have 24 replies and a reason on every failing record",
+      "run": "cd labs && uv run python m8/verify.py extraction 2>&1",
+      "assert": {
+        "matches": "^ok extraction"
+      },
+      "hint": "Run qk measure extraction on each of the four files after qk manifest init with --runtime llama.cpp. One record moves the score by 0.04, so the check allows a range for F16; another processor can flip a borderline token."
+    },
+    {
+      "id": "m8-reader",
+      "describe": "The finished read_invoice.py reads the flat reply, and refuses the nested one by naming what is missing",
+      "run": "cd labs && uv run python m8/solution/read_invoice.py m8/fixtures/reply-flat.jsonl 3 2>&1; echo \"flat exit $?\"; uv run python m8/solution/read_invoice.py m8/fixtures/reply-nested.jsonl 3 2>&1; echo \"nested exit $?\"",
+      "assert": {
+        "matches": "INV-9062  240\\.75 EUR  due 2026-03-13\\nflat exit 0\\nreply 3: missing amount[\\s\\S]*nested exit 1$"
+      },
+      "hint": "Check for the four keys before reading them, print which are missing, and exit 1. The check uses the two saved replies in m8/fixtures, not a model run."
+    },
+    {
+      "id": "m8-comparison",
+      "describe": "The comparison joins four files and carries a failure example whose reason is not `value`",
+      "run": "cd labs && uv run qk compare m8/work/llm-f16.gguf m8/work/llm-q8_0.gguf m8/work/llm-q5_k_m.gguf m8/work/llm-q4_k_m.gguf --module m8 --failure-example 3:llm-q5_k_m.gguf >/dev/null 2>&1; uv run python m8/verify.py comparison 2>&1",
+      "assert": {
+        "matches": "^ok comparison"
+      },
+      "hint": "Pass --failure-example ID:ARTIFACT with a record that fails for that file by structure (record 3 of llm-q5_k_m.gguf on the course machine). If your Q5_K_M reply for record 3 is correct, pick a record from the list qk measure extraction printed under nested or missing-key."
+    },
+    {
+      "id": "m8-work-complete",
+      "describe": "qk check m8 passes (manifest with decoding, records, replies, comparison, both predictions)",
+      "run": "cd labs && uv run qk check m8 2>&1; echo \"exit code: $?\"",
+      "assert": {
+        "matches": "PASS[\\s\\S]*exit code: 0"
+      },
+      "hint": "Run the steps you skipped; qk check m8 names the first thing that is missing."
+    }
+  ]
+}

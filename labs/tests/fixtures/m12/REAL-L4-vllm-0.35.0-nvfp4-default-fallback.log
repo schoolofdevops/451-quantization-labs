@@ -1,0 +1,2 @@
+(EngineCore pid=1346) WARNING 12-25 14:08:14 [quant_utils.py:388] MarlinNvFp4LinearKernel runs QuantKey(u8,scale(f8e4m3fn,dynamic,GroupShape(row=1, col=16)),scale2(f32,static,per_tensor),symmetric) activations as unquantized. Set VLLM_STRICT_QUANT_SCHEME=1 to forbid this fallback.
+(EngineCore pid=1346) WARNING 12-25 14:08:50 [marlin.py:41] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.

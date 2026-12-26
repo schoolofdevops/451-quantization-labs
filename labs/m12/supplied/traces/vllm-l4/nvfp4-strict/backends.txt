@@ -1,0 +1,5 @@
+(EngineCore pid=1658) INFO 12-25 14:09:54 [utils.py:415] Backends selected for Qwen3ForCausalLM (nvidia/Qwen3-8B-NVFP4):
+(EngineCore pid=1658) INFO 12-25 14:09:54 [utils.py:415]   layer     | count | backend                        | modules
+(EngineCore pid=1658) INFO 12-25 14:09:54 [utils.py:415]   attention |    36 | FLASHINFER [kv_cache=fp8_e4m3] | model.layers.[0-35].self_attn.attn
+(EngineCore pid=1658) INFO 12-25 14:09:54 [utils.py:415]   linear    |     2 | unquantized [w=bfloat16]       | model.embed_tokens, lm_head
+(EngineCore pid=1658) INFO 12-25 14:09:54 [utils.py:415]   linear    |   144 | EmulationNvFp4LinearKernel     | model.layers.[0-35].self_attn.{qkv_proj,o_proj}, model.layers.[0-35].mlp.{gate_up_proj,down_proj}

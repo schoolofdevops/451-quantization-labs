@@ -1,0 +1,20 @@
+# The offline visual classifier (module 5): which INT8 file, if any, replaces the FP32 file?
+# Written before any result is read. Declare it:
+#   uv run qk decide --declare m13/starter/visual-thresholds.toml --module m13 --brief visual-classifier
+# The worst class is disclosed by qk decide, not gated here.
+
+brief = "visual-classifier"
+baseline = "cnn-fp32.onnx"
+alternatives = ["cnn-int8-static.onnx", "cnn-int8-narrow.onnx"]
+
+[[threshold]]
+# At least half the bytes saved.
+metric = "file_bytes"
+rule = "reduction_at_least"
+value = 0.5
+
+[[threshold]]
+# Overall accuracy may drop by at most 1 point (one image is 0.0001 on 10,000 test images).
+metric = "accuracy"
+rule = "drop_at_most"
+value = 0.01

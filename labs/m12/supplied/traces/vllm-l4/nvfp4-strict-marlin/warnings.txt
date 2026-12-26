@@ -1,0 +1,126 @@
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808] EngineCore failed to start.
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808] Traceback (most recent call last):
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1779, in run_engine_core
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1443, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     super().__init__(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 167, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.model_executor = executor_class(vllm_config)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 123, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self._init_executor()
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 74, in _init_executor
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.driver_worker.load_model()
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 664, in load_model
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.model_runner.load_model(load_dummy_weights=load_dummy_weights)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/worker/gpu/model_runner.py", line 425, in load_model
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.model = model or model_loader.load_model(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                           ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 143, in load_model
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     model = self.create_model(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]             ^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/base_loader.py", line 108, in create_model
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     model = initialize_model(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]             ^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     return func(*args, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/model_loader/utils.py", line 107, in initialize_model
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     model = model_class(vllm_config=vllm_config, prefix=prefix)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 467, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.model = Qwen3Model(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                  ^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/compilation/decorators.py", line 407, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     old_init(self, *args, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 364, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.start_layer, self.end_layer, self.layers = make_layers(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                                                     ^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 1002, in make_layers
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     + get_offloader().wrap_modules(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/offloader/base.py", line 120, in wrap_modules
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     return list(modules_generator)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/utils.py", line 1003, in <genexpr>
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     layer_fn(prefix=f"{prefix}.{idx}") for idx in range(start_layer, end_layer)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 366, in <lambda>
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     lambda prefix: self.decoder_layer_type(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                    ^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 258, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.self_attn = Qwen3Attention(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                      ^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/models/qwen3.py", line 173, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.qkv_proj = QKVParallelLinear(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                     ^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/linear.py", line 1164, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     super().__init__(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/linear.py", line 710, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     super().__init__(*args, **kwargs)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/linear.py", line 547, in __init__
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.quant_method.create_weights(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py", line 3320, in create_weights
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     self.kernel = select_linear_kernel(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]                   ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/layers/quantization/modelopt.py", line 3108, in select_linear_kernel
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     return init_nvfp4_linear_kernel(use_a16=spec.activation is None)
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py", line 1432, in init_nvfp4_linear_kernel
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     raise ValueError(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808] ValueError: Failed to find a kernel that can implement the NVFP4 linear layer. Reasons: 
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808] MarlinNvFp4LinearKernel runs QuantKey(u8,scale(f8e4m3fn,dynamic,GroupShape(row=1, col=16)),scale2(f32,static,per_tensor),symmetric) activations as unquantized, which VLLM_STRICT_QUANT_SCHEME=1 forbids
+Process EngineCore:
+Traceback (most recent call last):
+  File "<home>/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "<home>/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1812, in run_engine_core
+    raise e
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1779, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1443, in __init__
+    super().__init__(
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 167, in __init__
+    self.model_executor = executor_class(vllm_config)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+MarlinNvFp4LinearKernel runs QuantKey(u8,scale(f8e4m3fn,dynamic,GroupShape(row=1, col=16)),scale2(f32,static,per_tensor),symmetric) activations as unquantized, which VLLM_STRICT_QUANT_SCHEME=1 forbids
+Traceback (most recent call last):
+  File "<home>/qg/envs/vllm/.venv/bin/vllm", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/main.py", line 117, in main
+    args.dispatch_function(args)
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/entrypoints/cli/serve.py", line 157, in cmd
+    uvloop.run(run_server(args))
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 93, in run
+    return __asyncio.run(
+           ^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "<home>/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1514, in uvloop.loop.Loop.run_until_complete
+  File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/uvloop/__init__.py", line 48, in wrapper
+    return await main
+           ^^^^^^^^^^

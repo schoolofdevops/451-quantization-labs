@@ -1,0 +1,57 @@
+{
+  "schema": "manifest/1",
+  "module": "m13",
+  "created": "2026-12-26T18:02:20Z",
+  "model": {
+    "key": "qwen2.5-0.5b-instruct",
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "parameters": null
+  },
+  "data": {
+    "key": "invoices",
+    "revision": "dbfe7a60d766b4000ca14473f6b00f2167b07a55d35a8fdab227cadc82942444",
+    "calibration": null,
+    "tuning": null,
+    "test": {
+      "split": "all",
+      "count": 24
+    }
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "version": "1.2.0",
+    "provider": null,
+    "build": "build 13368, commit 7b923e60a",
+    "packages": null
+  },
+  "device": {
+    "id": "course-laptop",
+    "class": "cpu",
+    "cpu": "Apple M4",
+    "arch": "arm64",
+    "cores": 10,
+    "ram_bytes": 17179869184,
+    "accelerator": null,
+    "os": "Darwin 25.3.0"
+  },
+  "protocol": {
+    "threads": 4,
+    "batch": 1,
+    "sequence_lengths": null,
+    "warmup": 20,
+    "repetitions": 200,
+    "seed": 451
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 451,
+    "top_k": null,
+    "top_p": null,
+    "max_tokens": 96,
+    "context": 2048,
+    "load_mode": "none",
+    "chat_template": "from-gguf",
+    "chat_template_sha256": null
+  }
+}

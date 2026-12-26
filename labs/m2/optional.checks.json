@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "m2-number-line",
+      "describe": "The number line draws 15 grid points for row 0 at 4 bits",
+      "run": "cd labs && uv run qk ref line shared/data/shared-tensor.npz --key W --row 0 --bits 4",
+      "assert": { "contains": "(15 grid points)" },
+      "hint": "Run the command from the labs folder; the shared tensor is in shared/data."
+    },
+    {
+      "id": "m2-outlier-clipped",
+      "describe": "With the range clipped, exactly one value of the row is clamped",
+      "run": "cd labs && uv run python m2/solution/outlier.py",
+      "assert": { "contains": "clipped_count 1" },
+      "hint": "Pass clip=(-0.52, 0.52) to choose_qparams and keep the line that sets row[3] to 7.56."
+    },
+    {
+      "id": "m2-real-layer-clipped",
+      "describe": "Clipping the real layer to -0.17..0.17 at 4 bits clamps 463 weights",
+      "run": "cd labs && uv run qk ref quantize m2/supplied/classifier-layer.npz --key weight --bits 4 --scheme symmetric --clip -0.17 0.17 --impl m2/solution/affine.py",
+      "assert": { "contains": "clipped_count 463" },
+      "hint": "Write the range as two numbers after --clip: -0.17 0.17."
+    }
+  ]
+}

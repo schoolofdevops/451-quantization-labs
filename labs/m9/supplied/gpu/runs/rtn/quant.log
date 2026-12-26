@@ -1,0 +1,26 @@
+MAIN_DEVICE cuda:0 threads 4
+Map:   0%|          | 0/32 [00:00<?, ? examples/s]Map: 100%|██████████| 32/32 [00:00<00:00, 1465.84 examples/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 79/290 [00:00<00:00, 789.64it/s]Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 1044.48it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 763.16it/s] 
+Dispatching model:   0%|          | 0/319 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 319/319 [00:00<00:00, 29634.17it/s]
+Plese run `pip install -U fla-core einops tiktoken`
+[transformers] The `check_model_inputs` decorator is deprecated in favor of `merge_with_config_defaults`.
+2026-12-25T10:21:28.2298 | __init__ | WARNING - Disabling tokenizer parallelism due to threading conflict between FastTokenizer and Datasets. Set TOKENIZERS_PARALLELISM=false to suppress this warning.
+2026-12-25T10:21:28.6237 | reset | INFO - Compression lifecycle reset
+2026-12-25T10:21:28.6401 | from_modifiers | INFO - Creating recipe from modifiers
+2026-12-25T10:21:28.6403 | _log_observer_default_override | INFO - Overriding default weight observer 'imatrix_mse' with 'memoryless_minmax'
+Applying quantization config:   0%|          | 0/168 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 168/168 [00:00<00:00, 6595.00it/s]
+2026-12-25T10:21:28.6722 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+2026-12-25T10:21:28.6724 | IndependentPipeline | INFO - Inferred `DataFreePipeline` for `QuantizationModifier`
+Compressing modules:   0%|          | 0/168 [00:00<?, ?it/s]<home>/qg/envs/llmc-cuda/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+Compressing modules:   1%|          | 1/168 [00:02<07:06,  2.55s/it]Compressing modules:  20%|█▉        | 33/168 [00:02<00:07, 17.32it/s]Compressing modules:  38%|███▊      | 63/168 [00:02<00:02, 37.20it/s]Compressing modules:  58%|█████▊    | 97/168 [00:02<00:01, 64.54it/s]Compressing modules:  78%|███████▊  | 131/168 [00:02<00:00, 95.63it/s]Compressing modules:  96%|█████████▋| 162/168 [00:03<00:00, 125.57it/s]Compressing modules: 100%|██████████| 168/168 [00:03<00:00, 54.45it/s] 
+2026-12-25T10:21:35.0935 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+Compressing model: 0it [00:00, ?it/s]Compressing model: 0it [00:00, ?it/s]
+2026-12-25T10:21:35.3641 | _retie_embeddings | INFO - Re-tied input/output embeddings; saving a single shared table.
+<home>/qg/envs/llmc-cuda/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3512: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+  warnings.warn(
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.94it/s]
+2026-12-25T10:21:36.3657 | resave_config | INFO - Resaved original config with patched fields to <home>/qg/ckpt-m9/rtn/config.json
+Dispatching model:   0%|          | 0/319 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 319/319 [00:00<00:00, 19798.80it/s]
+QUANT method=rtn samples=32 seconds=7 out=<home>/qg/ckpt-m9/rtn
+PEAK_GPU_BYTES 1226837504

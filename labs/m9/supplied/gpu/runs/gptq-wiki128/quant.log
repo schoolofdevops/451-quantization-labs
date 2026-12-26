@@ -1,0 +1,703 @@
+MAIN_DEVICE cuda:0 threads 4
+Map:   0%|          | 0/128 [00:00<?, ? examples/s]Map:  93%|█████████▎| 119/128 [00:00<00:00, 1174.71 examples/s]Map: 100%|██████████| 128/128 [00:00<00:00, 1011.27 examples/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 77/290 [00:00<00:00, 769.93it/s]Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 1029.17it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1125.83it/s]
+Dispatching model:   0%|          | 0/319 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 319/319 [00:00<00:00, 30736.33it/s]
+Plese run `pip install -U fla-core einops tiktoken`
+[transformers] The `check_model_inputs` decorator is deprecated in favor of `merge_with_config_defaults`.
+2026-12-25T10:23:05.0612 | __init__ | WARNING - Disabling tokenizer parallelism due to threading conflict between FastTokenizer and Datasets. Set TOKENIZERS_PARALLELISM=false to suppress this warning.
+2026-12-25T10:23:05.4401 | reset | INFO - Compression lifecycle reset
+2026-12-25T10:23:05.4565 | from_modifiers | INFO - Creating recipe from modifiers
+Applying quantization config:   0%|          | 0/168 [00:00<?, ?it/s]Applying quantization config: 100%|██████████| 168/168 [00:00<00:00, 6748.61it/s]
+2026-12-25T10:23:05.4896 | initialize | INFO - Compression lifecycle initialized for 1 modifiers
+W1225 10:23:05.518000 5899 torch/fx/_symbolic_trace.py:57] is_fx_tracing will return true for both fx.symbolic_trace and torch.export. Please use is_fx_tracing_symbolic_tracing() for specifically fx.symbolic_trace or torch.compiler.is_compiling() for specifically torch.export/compile.
+<home>/qg/envs/llmc-cuda/.venv/lib/python3.12/site-packages/llmcompressor/pipelines/sequential/helpers.py:906: FutureWarning: Found persistent modules outside of subgraphs. This feature will be deprecated in a future release.
+  return func(*args, **kwargs)
+Preparing cache:   0%|          | 0/128 [00:00<?, ?it/s]Preparing cache: 100%|██████████| 128/128 [00:00<00:00, 3570.95it/s]
+(1/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](1/25): Calibrating:   3%|▎         | 4/128 [00:00<00:03, 39.97it/s](1/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 741.51it/s]
+(1/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](1/25): Propagating:  40%|███▉      | 51/128 [00:00<00:00, 501.83it/s](1/25): Propagating:  80%|███████▉  | 102/128 [00:00<00:00, 212.79it/s](1/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 263.77it/s]
+Compressing modules: 0it [00:00, ?it/s]Compressing modules: 0it [00:00, ?it/s]
+(2/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](2/25): Calibrating:   1%|          | 1/128 [00:00<00:26,  4.84it/s](2/25): Calibrating:  23%|██▎       | 29/128 [00:00<00:00, 116.47it/s](2/25): Calibrating:  44%|████▍     | 56/128 [00:00<00:00, 171.88it/s](2/25): Calibrating:  65%|██████▍   | 83/128 [00:00<00:00, 204.47it/s](2/25): Calibrating:  86%|████████▌ | 110/128 [00:00<00:00, 224.06it/s](2/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 187.66it/s]
+<home>/qg/envs/llmc-cuda/.venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+2026-12-25T10:23:09.3900 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.0.self_attn.q_proj', 'model.layers.0.self_attn.o_proj']
+2026-12-25T10:23:09.5067 | GPTQ | METRIC - time 0.12s
+2026-12-25T10:23:09.5069 | GPTQ | METRIC - error 0.00
+2026-12-25T10:23:09.5072 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:09.5073 | GPTQ | METRIC - time 0.12s
+2026-12-25T10:23:09.5073 | GPTQ | METRIC - error 0.14
+2026-12-25T10:23:09.5075 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:09.5087 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.0.self_attn.k_proj', 'model.layers.0.self_attn.v_proj']
+2026-12-25T10:23:09.5179 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:09.5180 | GPTQ | METRIC - error 0.00
+2026-12-25T10:23:09.5183 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:09.5184 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:09.5184 | GPTQ | METRIC - error 0.02
+2026-12-25T10:23:09.5186 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:09.5197 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.0.mlp.gate_proj', 'model.layers.0.mlp.up_proj']
+2026-12-25T10:23:09.5311 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:09.5312 | GPTQ | METRIC - error 2.99
+2026-12-25T10:23:09.5315 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:09.5315 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:09.5316 | GPTQ | METRIC - error 4.71
+2026-12-25T10:23:09.5318 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:09.5325 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.0.mlp.down_proj']
+2026-12-25T10:23:09.6292 | GPTQ | METRIC - time 0.10s
+2026-12-25T10:23:09.6294 | GPTQ | METRIC - error 0.05
+2026-12-25T10:23:09.6297 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(2/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](2/25): Propagating:  26%|██▌       | 33/128 [00:00<00:00, 329.01it/s](2/25): Propagating:  59%|█████▊    | 75/128 [00:00<00:00, 379.48it/s](2/25): Propagating:  91%|█████████▏| 117/128 [00:00<00:00, 396.81it/s](2/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 390.26it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 149.61it/s]
+(3/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](3/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 271.88it/s](3/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 276.64it/s](3/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 279.32it/s](3/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 279.52it/s](3/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 279.28it/s]
+2026-12-25T10:23:10.5498 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.1.self_attn.q_proj', 'model.layers.1.self_attn.o_proj']
+2026-12-25T10:23:10.5603 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:10.5604 | GPTQ | METRIC - error 0.01
+2026-12-25T10:23:10.5607 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:10.5608 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:10.5608 | GPTQ | METRIC - error 0.91
+2026-12-25T10:23:10.5611 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:10.5621 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.1.self_attn.k_proj', 'model.layers.1.self_attn.v_proj']
+2026-12-25T10:23:10.5722 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:10.5723 | GPTQ | METRIC - error 0.03
+2026-12-25T10:23:10.5725 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:10.5726 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:10.5726 | GPTQ | METRIC - error 0.26
+2026-12-25T10:23:10.5728 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:10.5739 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.1.mlp.gate_proj', 'model.layers.1.mlp.up_proj']
+2026-12-25T10:23:10.5861 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:10.5862 | GPTQ | METRIC - error 4.16
+2026-12-25T10:23:10.5865 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:10.5866 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:10.5866 | GPTQ | METRIC - error 8.01
+2026-12-25T10:23:10.5868 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:10.5875 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.1.mlp.down_proj']
+2026-12-25T10:23:10.6670 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:10.6671 | GPTQ | METRIC - error 0.06
+2026-12-25T10:23:10.6674 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(3/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](3/25): Propagating:  27%|██▋       | 35/128 [00:00<00:00, 343.83it/s](3/25): Propagating:  59%|█████▉    | 76/128 [00:00<00:00, 379.55it/s](3/25): Propagating:  92%|█████████▏| 118/128 [00:00<00:00, 396.48it/s](3/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 391.12it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1322.71it/s]
+(4/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](4/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 275.23it/s](4/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.43it/s](4/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.15it/s](4/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.10it/s](4/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 282.45it/s]
+2026-12-25T10:23:11.5477 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.2.self_attn.q_proj', 'model.layers.2.self_attn.o_proj']
+2026-12-25T10:23:11.5582 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:11.5584 | GPTQ | METRIC - error 0.02
+2026-12-25T10:23:11.5587 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:11.5587 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:11.5588 | GPTQ | METRIC - error 2.03
+2026-12-25T10:23:11.5590 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:11.5600 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.2.self_attn.k_proj', 'model.layers.2.self_attn.v_proj']
+2026-12-25T10:23:11.5702 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:11.5703 | GPTQ | METRIC - error 0.08
+2026-12-25T10:23:11.5705 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:11.5706 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:11.5706 | GPTQ | METRIC - error 0.57
+2026-12-25T10:23:11.5708 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:11.5719 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.2.mlp.gate_proj', 'model.layers.2.mlp.up_proj']
+2026-12-25T10:23:11.5841 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:11.5842 | GPTQ | METRIC - error 5.98
+2026-12-25T10:23:11.5845 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:11.5846 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:11.5847 | GPTQ | METRIC - error 11.13
+2026-12-25T10:23:11.5849 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:11.5856 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.2.mlp.down_proj']
+2026-12-25T10:23:11.6652 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:11.6654 | GPTQ | METRIC - error 0.65
+2026-12-25T10:23:11.6657 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(4/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](4/25): Propagating:  30%|██▉       | 38/128 [00:00<00:00, 378.95it/s](4/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 398.24it/s](4/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.29it/s](4/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 403.82it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1329.05it/s]
+(5/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](5/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 276.14it/s](5/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.53it/s](5/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.60it/s](5/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 284.33it/s](5/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 283.57it/s]
+2026-12-25T10:23:12.5316 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.3.self_attn.q_proj', 'model.layers.3.self_attn.o_proj']
+2026-12-25T10:23:12.5420 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:12.5421 | GPTQ | METRIC - error 0.02
+2026-12-25T10:23:12.5424 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:12.5425 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:12.5425 | GPTQ | METRIC - error 2.61
+2026-12-25T10:23:12.5428 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:12.5438 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.3.self_attn.k_proj', 'model.layers.3.self_attn.v_proj']
+2026-12-25T10:23:12.5537 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:12.5538 | GPTQ | METRIC - error 0.15
+2026-12-25T10:23:12.5541 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:12.5542 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:12.5542 | GPTQ | METRIC - error 0.64
+2026-12-25T10:23:12.5544 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:12.5555 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.3.mlp.gate_proj', 'model.layers.3.mlp.up_proj']
+2026-12-25T10:23:12.5676 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:12.5677 | GPTQ | METRIC - error 11.49
+2026-12-25T10:23:12.5680 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:12.5681 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:12.5681 | GPTQ | METRIC - error 15.86
+2026-12-25T10:23:12.5683 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:12.5690 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.3.mlp.down_proj']
+2026-12-25T10:23:12.6482 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:12.6484 | GPTQ | METRIC - error 0.80
+2026-12-25T10:23:12.6487 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(5/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](5/25): Propagating:  30%|██▉       | 38/128 [00:00<00:00, 377.55it/s](5/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 397.96it/s](5/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.49it/s](5/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 403.90it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1321.58it/s]
+(6/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](6/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 276.59it/s](6/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 281.17it/s](6/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.65it/s](6/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 284.28it/s](6/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 283.61it/s]
+2026-12-25T10:23:13.5152 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.4.self_attn.q_proj', 'model.layers.4.self_attn.o_proj']
+2026-12-25T10:23:13.5256 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:13.5258 | GPTQ | METRIC - error 0.05
+2026-12-25T10:23:13.5261 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:13.5262 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:13.5263 | GPTQ | METRIC - error 1.85
+2026-12-25T10:23:13.5265 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:13.5275 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.4.self_attn.k_proj', 'model.layers.4.self_attn.v_proj']
+2026-12-25T10:23:13.5373 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:13.5373 | GPTQ | METRIC - error 0.18
+2026-12-25T10:23:13.5376 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:13.5377 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:13.5377 | GPTQ | METRIC - error 0.39
+2026-12-25T10:23:13.5380 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:13.5390 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.4.mlp.gate_proj', 'model.layers.4.mlp.up_proj']
+2026-12-25T10:23:13.5517 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:13.5518 | GPTQ | METRIC - error 9.11
+2026-12-25T10:23:13.5521 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:13.5522 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:13.5522 | GPTQ | METRIC - error 13.85
+2026-12-25T10:23:13.5525 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:13.5532 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.4.mlp.down_proj']
+2026-12-25T10:23:13.6330 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:13.6332 | GPTQ | METRIC - error 0.18
+2026-12-25T10:23:13.6335 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(6/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](6/25): Propagating:  30%|██▉       | 38/128 [00:00<00:00, 371.15it/s](6/25): Propagating:  62%|██████▏   | 79/128 [00:00<00:00, 393.14it/s](6/25): Propagating:  95%|█████████▍| 121/128 [00:00<00:00, 404.13it/s](6/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 400.42it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1319.26it/s]
+(7/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](7/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 275.63it/s](7/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.62it/s](7/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.23it/s](7/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.87it/s](7/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 283.22it/s]
+2026-12-25T10:23:14.5043 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.5.self_attn.q_proj', 'model.layers.5.self_attn.o_proj']
+2026-12-25T10:23:14.5148 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:14.5149 | GPTQ | METRIC - error 0.04
+2026-12-25T10:23:14.5153 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:14.5153 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:14.5154 | GPTQ | METRIC - error 2.37
+2026-12-25T10:23:14.5156 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:14.5166 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.5.self_attn.k_proj', 'model.layers.5.self_attn.v_proj']
+2026-12-25T10:23:14.5267 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:14.5267 | GPTQ | METRIC - error 0.23
+2026-12-25T10:23:14.5271 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:14.5271 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:14.5272 | GPTQ | METRIC - error 0.49
+2026-12-25T10:23:14.5274 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:14.5284 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.5.mlp.gate_proj', 'model.layers.5.mlp.up_proj']
+2026-12-25T10:23:14.5407 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:14.5407 | GPTQ | METRIC - error 10.68
+2026-12-25T10:23:14.5410 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:14.5411 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:14.5411 | GPTQ | METRIC - error 20.99
+2026-12-25T10:23:14.5414 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:14.5421 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.5.mlp.down_proj']
+2026-12-25T10:23:14.6223 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:14.6224 | GPTQ | METRIC - error 0.17
+2026-12-25T10:23:14.6228 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(7/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](7/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 385.16it/s](7/25): Propagating:  63%|██████▎   | 81/128 [00:00<00:00, 401.31it/s](7/25): Propagating:  96%|█████████▌| 123/128 [00:00<00:00, 407.85it/s](7/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 405.30it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1315.18it/s]
+(8/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](8/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 275.22it/s](8/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.14it/s](8/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.00it/s](8/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.45it/s](8/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 282.71it/s]
+2026-12-25T10:23:15.4900 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.6.self_attn.q_proj', 'model.layers.6.self_attn.o_proj']
+2026-12-25T10:23:15.5003 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:15.5005 | GPTQ | METRIC - error 0.03
+2026-12-25T10:23:15.5008 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:15.5009 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:15.5009 | GPTQ | METRIC - error 1.97
+2026-12-25T10:23:15.5011 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:15.5022 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.6.self_attn.k_proj', 'model.layers.6.self_attn.v_proj']
+2026-12-25T10:23:15.5123 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:15.5124 | GPTQ | METRIC - error 0.13
+2026-12-25T10:23:15.5127 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:15.5127 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:15.5128 | GPTQ | METRIC - error 0.46
+2026-12-25T10:23:15.5130 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:15.5140 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.6.mlp.gate_proj', 'model.layers.6.mlp.up_proj']
+2026-12-25T10:23:15.5263 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:15.5264 | GPTQ | METRIC - error 8.87
+2026-12-25T10:23:15.5267 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:15.5267 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:15.5268 | GPTQ | METRIC - error 12.73
+2026-12-25T10:23:15.5270 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:15.5277 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.6.mlp.down_proj']
+2026-12-25T10:23:15.6074 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:15.6075 | GPTQ | METRIC - error 0.17
+2026-12-25T10:23:15.6079 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(8/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](8/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 381.77it/s](8/25): Propagating:  63%|██████▎   | 81/128 [00:00<00:00, 398.61it/s](8/25): Propagating:  96%|█████████▌| 123/128 [00:00<00:00, 407.49it/s](8/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 404.36it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1320.21it/s]
+(9/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](9/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 275.10it/s](9/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 279.41it/s](9/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 281.01it/s](9/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 282.38it/s](9/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 281.73it/s]
+2026-12-25T10:23:16.4739 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.7.self_attn.q_proj', 'model.layers.7.self_attn.o_proj']
+2026-12-25T10:23:16.4843 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:16.4844 | GPTQ | METRIC - error 0.06
+2026-12-25T10:23:16.4848 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:16.4848 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:16.4849 | GPTQ | METRIC - error 2.63
+2026-12-25T10:23:16.4851 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:16.4861 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.7.self_attn.k_proj', 'model.layers.7.self_attn.v_proj']
+2026-12-25T10:23:16.4959 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:16.4960 | GPTQ | METRIC - error 0.21
+2026-12-25T10:23:16.4963 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:16.4963 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:16.4964 | GPTQ | METRIC - error 0.66
+2026-12-25T10:23:16.4966 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:16.4976 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.7.mlp.gate_proj', 'model.layers.7.mlp.up_proj']
+2026-12-25T10:23:16.5103 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:16.5104 | GPTQ | METRIC - error 9.11
+2026-12-25T10:23:16.5107 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:16.5108 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:16.5108 | GPTQ | METRIC - error 11.67
+2026-12-25T10:23:16.5110 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:16.5117 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.7.mlp.down_proj']
+2026-12-25T10:23:16.5921 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:16.5922 | GPTQ | METRIC - error 0.20
+2026-12-25T10:23:16.5926 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(9/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](9/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 386.75it/s](9/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 399.53it/s](9/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.53it/s](9/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 404.95it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1315.95it/s]
+(10/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](10/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 272.92it/s](10/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 277.50it/s](10/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 279.23it/s](10/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 280.13it/s](10/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 279.83it/s]
+2026-12-25T10:23:17.4604 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.8.self_attn.q_proj', 'model.layers.8.self_attn.o_proj']
+2026-12-25T10:23:17.4710 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:17.4711 | GPTQ | METRIC - error 0.09
+2026-12-25T10:23:17.4715 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:17.4715 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:17.4716 | GPTQ | METRIC - error 2.20
+2026-12-25T10:23:17.4718 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:17.4728 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.8.self_attn.k_proj', 'model.layers.8.self_attn.v_proj']
+2026-12-25T10:23:17.4828 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:17.4830 | GPTQ | METRIC - error 0.17
+2026-12-25T10:23:17.4832 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:17.4833 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:17.4833 | GPTQ | METRIC - error 0.43
+2026-12-25T10:23:17.4836 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:17.4846 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.8.mlp.gate_proj', 'model.layers.8.mlp.up_proj']
+2026-12-25T10:23:17.4972 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:17.4973 | GPTQ | METRIC - error 7.50
+2026-12-25T10:23:17.4976 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:17.4977 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:17.4977 | GPTQ | METRIC - error 9.71
+2026-12-25T10:23:17.4979 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:17.4986 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.8.mlp.down_proj']
+2026-12-25T10:23:17.5795 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:17.5797 | GPTQ | METRIC - error 0.13
+2026-12-25T10:23:17.5801 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(10/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](10/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 384.89it/s](10/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 398.63it/s](10/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.24it/s](10/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 404.57it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1318.31it/s]
+(11/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](11/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 273.99it/s](11/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 278.11it/s](11/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 280.06it/s](11/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 281.68it/s](11/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 281.06it/s]
+2026-12-25T10:23:18.4476 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.9.self_attn.q_proj', 'model.layers.9.self_attn.o_proj']
+2026-12-25T10:23:18.4580 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:18.4581 | GPTQ | METRIC - error 0.05
+2026-12-25T10:23:18.4585 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:18.4585 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:18.4586 | GPTQ | METRIC - error 4.99
+2026-12-25T10:23:18.4588 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:18.4598 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.9.self_attn.k_proj', 'model.layers.9.self_attn.v_proj']
+2026-12-25T10:23:18.4699 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:18.4700 | GPTQ | METRIC - error 0.33
+2026-12-25T10:23:18.4703 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:18.4704 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:18.4704 | GPTQ | METRIC - error 1.21
+2026-12-25T10:23:18.4706 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:18.4716 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.9.mlp.gate_proj', 'model.layers.9.mlp.up_proj']
+2026-12-25T10:23:18.4840 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:18.4841 | GPTQ | METRIC - error 7.66
+2026-12-25T10:23:18.4844 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:18.4845 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:18.4845 | GPTQ | METRIC - error 8.91
+2026-12-25T10:23:18.4847 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:18.4854 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.9.mlp.down_proj']
+2026-12-25T10:23:18.5650 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:18.5651 | GPTQ | METRIC - error 0.15
+2026-12-25T10:23:18.5655 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(11/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](11/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 384.40it/s](11/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 399.14it/s](11/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.82it/s](11/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 404.76it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1313.59it/s]
+(12/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](12/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 275.96it/s](12/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 278.69it/s](12/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 280.17it/s](12/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 281.46it/s](12/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 281.10it/s]
+2026-12-25T10:23:19.4322 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.10.self_attn.q_proj', 'model.layers.10.self_attn.o_proj']
+2026-12-25T10:23:19.4426 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:19.4427 | GPTQ | METRIC - error 0.09
+2026-12-25T10:23:19.4431 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:19.4431 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:19.4432 | GPTQ | METRIC - error 1.82
+2026-12-25T10:23:19.4434 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:19.4444 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.10.self_attn.k_proj', 'model.layers.10.self_attn.v_proj']
+2026-12-25T10:23:19.4542 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:19.4543 | GPTQ | METRIC - error 0.27
+2026-12-25T10:23:19.4546 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:19.4547 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:19.4547 | GPTQ | METRIC - error 0.36
+2026-12-25T10:23:19.4549 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:19.4560 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.10.mlp.gate_proj', 'model.layers.10.mlp.up_proj']
+2026-12-25T10:23:19.4686 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:19.4687 | GPTQ | METRIC - error 6.40
+2026-12-25T10:23:19.4690 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:19.4690 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:19.4691 | GPTQ | METRIC - error 8.24
+2026-12-25T10:23:19.4693 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:19.4700 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.10.mlp.down_proj']
+2026-12-25T10:23:19.5499 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:19.5501 | GPTQ | METRIC - error 0.11
+2026-12-25T10:23:19.5504 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(12/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](12/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 381.76it/s](12/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 393.97it/s](12/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 405.33it/s](12/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 402.19it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1309.38it/s]
+(13/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](13/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 273.41it/s](13/25): Calibrating:  44%|████▍     | 56/128 [00:00<00:00, 276.89it/s](13/25): Calibrating:  66%|██████▋   | 85/128 [00:00<00:00, 278.83it/s](13/25): Calibrating:  89%|████████▉ | 114/128 [00:00<00:00, 279.85it/s](13/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 279.33it/s]
+2026-12-25T10:23:20.4200 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.11.self_attn.q_proj', 'model.layers.11.self_attn.o_proj']
+2026-12-25T10:23:20.4306 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:20.6579 | GPTQ | METRIC - error 0.03
+2026-12-25T10:23:20.6584 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:20.6585 | GPTQ | METRIC - time 0.24s
+2026-12-25T10:23:20.6586 | GPTQ | METRIC - error 4.85
+2026-12-25T10:23:20.6588 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:20.6603 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.11.self_attn.k_proj', 'model.layers.11.self_attn.v_proj']
+2026-12-25T10:23:20.6699 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:20.6700 | GPTQ | METRIC - error 0.34
+2026-12-25T10:23:20.6703 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:20.6704 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:20.6705 | GPTQ | METRIC - error 1.33
+2026-12-25T10:23:20.6707 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:20.6718 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.11.mlp.gate_proj', 'model.layers.11.mlp.up_proj']
+2026-12-25T10:23:20.6833 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:20.6834 | GPTQ | METRIC - error 7.16
+2026-12-25T10:23:20.6837 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:20.6838 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:20.6838 | GPTQ | METRIC - error 7.78
+2026-12-25T10:23:20.6840 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:20.6848 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.11.mlp.down_proj']
+2026-12-25T10:23:20.7639 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:20.7640 | GPTQ | METRIC - error 0.15
+2026-12-25T10:23:20.7644 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(13/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](13/25): Propagating:  30%|██▉       | 38/128 [00:00<00:00, 374.78it/s](13/25): Propagating:  62%|██████▏   | 79/128 [00:00<00:00, 390.59it/s](13/25): Propagating:  95%|█████████▍| 121/128 [00:00<00:00, 400.44it/s](13/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 397.15it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1274.26it/s]
+(14/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](14/25): Calibrating:  21%|██        | 27/128 [00:00<00:00, 261.57it/s](14/25): Calibrating:  42%|████▏     | 54/128 [00:00<00:00, 262.93it/s](14/25): Calibrating:  64%|██████▍   | 82/128 [00:00<00:00, 267.61it/s](14/25): Calibrating:  86%|████████▌ | 110/128 [00:00<00:00, 270.72it/s](14/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 269.72it/s]
+2026-12-25T10:23:21.6428 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.12.self_attn.q_proj', 'model.layers.12.self_attn.o_proj']
+2026-12-25T10:23:21.6545 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:21.6546 | GPTQ | METRIC - error 0.08
+2026-12-25T10:23:21.6549 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:21.6550 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:21.6550 | GPTQ | METRIC - error 1.88
+2026-12-25T10:23:21.6553 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:21.6563 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.12.self_attn.k_proj', 'model.layers.12.self_attn.v_proj']
+2026-12-25T10:23:21.6666 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:21.6667 | GPTQ | METRIC - error 0.23
+2026-12-25T10:23:21.6670 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:21.6671 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:21.6671 | GPTQ | METRIC - error 0.35
+2026-12-25T10:23:21.6674 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:21.6684 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.12.mlp.gate_proj', 'model.layers.12.mlp.up_proj']
+2026-12-25T10:23:21.6808 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:21.6809 | GPTQ | METRIC - error 6.20
+2026-12-25T10:23:21.6812 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:21.6813 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:21.6813 | GPTQ | METRIC - error 6.90
+2026-12-25T10:23:21.6815 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:21.6822 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.12.mlp.down_proj']
+2026-12-25T10:23:21.7629 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:21.7630 | GPTQ | METRIC - error 0.11
+2026-12-25T10:23:21.7634 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(14/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](14/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 386.14it/s](14/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 398.30it/s](14/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 406.29it/s](14/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 403.89it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1288.35it/s]
+(15/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](15/25): Calibrating:  21%|██        | 27/128 [00:00<00:00, 269.38it/s](15/25): Calibrating:  43%|████▎     | 55/128 [00:00<00:00, 273.96it/s](15/25): Calibrating:  65%|██████▍   | 83/128 [00:00<00:00, 274.55it/s](15/25): Calibrating:  87%|████████▋ | 111/128 [00:00<00:00, 275.68it/s](15/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 274.91it/s]
+2026-12-25T10:23:22.6318 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.13.self_attn.q_proj', 'model.layers.13.self_attn.o_proj']
+2026-12-25T10:23:22.6424 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:22.6426 | GPTQ | METRIC - error 0.05
+2026-12-25T10:23:22.6429 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:22.6430 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:22.6431 | GPTQ | METRIC - error 3.10
+2026-12-25T10:23:22.6433 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:22.6444 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.13.self_attn.k_proj', 'model.layers.13.self_attn.v_proj']
+2026-12-25T10:23:22.6544 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:22.6545 | GPTQ | METRIC - error 0.25
+2026-12-25T10:23:22.6548 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:22.6549 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:22.6550 | GPTQ | METRIC - error 0.61
+2026-12-25T10:23:22.6552 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:22.6563 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.13.mlp.gate_proj', 'model.layers.13.mlp.up_proj']
+2026-12-25T10:23:22.6689 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:22.6690 | GPTQ | METRIC - error 6.80
+2026-12-25T10:23:22.6693 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:22.6694 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:22.6694 | GPTQ | METRIC - error 6.90
+2026-12-25T10:23:22.6698 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:22.6706 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.13.mlp.down_proj']
+2026-12-25T10:23:22.7518 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:22.7519 | GPTQ | METRIC - error 0.14
+2026-12-25T10:23:22.7523 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(15/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](15/25): Propagating:  29%|██▉       | 37/128 [00:00<00:00, 369.44it/s](15/25): Propagating:  60%|██████    | 77/128 [00:00<00:00, 387.25it/s](15/25): Propagating:  91%|█████████▏| 117/128 [00:00<00:00, 391.33it/s](15/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 390.47it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1264.92it/s]
+(16/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](16/25): Calibrating:  21%|██        | 27/128 [00:00<00:00, 265.95it/s](16/25): Calibrating:  43%|████▎     | 55/128 [00:00<00:00, 270.11it/s](16/25): Calibrating:  65%|██████▍   | 83/128 [00:00<00:00, 270.67it/s](16/25): Calibrating:  87%|████████▋ | 111/128 [00:00<00:00, 272.74it/s](16/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 272.85it/s]
+2026-12-25T10:23:23.6320 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.14.self_attn.q_proj', 'model.layers.14.self_attn.o_proj']
+2026-12-25T10:23:23.6425 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:23.6426 | GPTQ | METRIC - error 0.14
+2026-12-25T10:23:23.6430 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:23.6430 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:23.6431 | GPTQ | METRIC - error 2.59
+2026-12-25T10:23:23.6433 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:23.6444 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.14.self_attn.k_proj', 'model.layers.14.self_attn.v_proj']
+2026-12-25T10:23:23.6541 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:23.6542 | GPTQ | METRIC - error 0.38
+2026-12-25T10:23:23.6545 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:23.6546 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:23.6546 | GPTQ | METRIC - error 0.42
+2026-12-25T10:23:23.6548 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:23.6559 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.14.mlp.gate_proj', 'model.layers.14.mlp.up_proj']
+2026-12-25T10:23:23.6685 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:23.6686 | GPTQ | METRIC - error 6.36
+2026-12-25T10:23:23.6689 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:23.6690 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:23.6690 | GPTQ | METRIC - error 7.29
+2026-12-25T10:23:23.6692 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:23.6699 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.14.mlp.down_proj']
+2026-12-25T10:23:23.7506 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:23.7507 | GPTQ | METRIC - error 0.15
+2026-12-25T10:23:23.7510 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(16/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](16/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 389.64it/s](16/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 400.78it/s](16/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 408.20it/s](16/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 405.91it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1296.54it/s]
+(17/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](17/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 277.44it/s](17/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 281.14it/s](17/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.71it/s](17/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.26it/s](17/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 282.75it/s]
+2026-12-25T10:23:24.6206 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.15.self_attn.q_proj', 'model.layers.15.self_attn.o_proj']
+2026-12-25T10:23:24.6312 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:24.6313 | GPTQ | METRIC - error 0.07
+2026-12-25T10:23:24.6317 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:24.6317 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:24.6318 | GPTQ | METRIC - error 2.19
+2026-12-25T10:23:24.6320 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:24.6331 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.15.self_attn.k_proj', 'model.layers.15.self_attn.v_proj']
+2026-12-25T10:23:24.6430 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:24.6431 | GPTQ | METRIC - error 0.29
+2026-12-25T10:23:24.6434 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:24.6434 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:24.6435 | GPTQ | METRIC - error 0.42
+2026-12-25T10:23:24.6437 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:24.6447 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.15.mlp.gate_proj', 'model.layers.15.mlp.up_proj']
+2026-12-25T10:23:24.6571 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:24.6572 | GPTQ | METRIC - error 8.23
+2026-12-25T10:23:24.6574 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:24.6575 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:24.6575 | GPTQ | METRIC - error 8.64
+2026-12-25T10:23:24.6577 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:24.6584 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.15.mlp.down_proj']
+2026-12-25T10:23:24.7391 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:24.7392 | GPTQ | METRIC - error 0.22
+2026-12-25T10:23:24.7395 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(17/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](17/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 381.78it/s](17/25): Propagating:  63%|██████▎   | 81/128 [00:00<00:00, 398.91it/s](17/25): Propagating:  96%|█████████▌| 123/128 [00:00<00:00, 407.69it/s](17/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 404.55it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1294.25it/s]
+(18/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](18/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 278.79it/s](18/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 281.76it/s](18/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.80it/s](18/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.48it/s](18/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 283.02it/s]
+2026-12-25T10:23:25.6061 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.16.self_attn.q_proj', 'model.layers.16.self_attn.o_proj']
+2026-12-25T10:23:25.6166 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:25.6167 | GPTQ | METRIC - error 0.07
+2026-12-25T10:23:25.6171 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:25.6171 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:25.6172 | GPTQ | METRIC - error 4.74
+2026-12-25T10:23:25.6174 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:25.6184 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.16.self_attn.k_proj', 'model.layers.16.self_attn.v_proj']
+2026-12-25T10:23:25.6286 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:25.6287 | GPTQ | METRIC - error 0.82
+2026-12-25T10:23:25.6290 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:25.6291 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:25.6291 | GPTQ | METRIC - error 0.85
+2026-12-25T10:23:25.6293 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:25.6303 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.16.mlp.gate_proj', 'model.layers.16.mlp.up_proj']
+2026-12-25T10:23:25.6441 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:25.6442 | GPTQ | METRIC - error 9.86
+2026-12-25T10:23:25.6444 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:25.6445 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:25.6445 | GPTQ | METRIC - error 12.66
+2026-12-25T10:23:25.6448 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:25.6455 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.16.mlp.down_proj']
+2026-12-25T10:23:25.7253 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:25.7254 | GPTQ | METRIC - error 0.43
+2026-12-25T10:23:25.7257 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(18/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](18/25): Propagating:  31%|███▏      | 40/128 [00:00<00:00, 393.27it/s](18/25): Propagating:  64%|██████▍   | 82/128 [00:00<00:00, 405.60it/s](18/25): Propagating:  98%|█████████▊| 125/128 [00:00<00:00, 412.58it/s](18/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 410.00it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1283.28it/s]
+(19/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](19/25): Calibrating:  23%|██▎       | 29/128 [00:00<00:00, 280.31it/s](19/25): Calibrating:  45%|████▌     | 58/128 [00:00<00:00, 283.43it/s](19/25): Calibrating:  68%|██████▊   | 87/128 [00:00<00:00, 284.20it/s](19/25): Calibrating:  91%|█████████ | 116/128 [00:00<00:00, 285.21it/s](19/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 284.84it/s]
+2026-12-25T10:23:26.5877 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.17.self_attn.q_proj', 'model.layers.17.self_attn.o_proj']
+2026-12-25T10:23:26.5981 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:26.5982 | GPTQ | METRIC - error 0.06
+2026-12-25T10:23:26.5986 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:26.5986 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:26.5987 | GPTQ | METRIC - error 3.34
+2026-12-25T10:23:26.5989 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:26.6000 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.17.self_attn.k_proj', 'model.layers.17.self_attn.v_proj']
+2026-12-25T10:23:26.6099 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:26.6100 | GPTQ | METRIC - error 0.50
+2026-12-25T10:23:26.6103 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:26.6103 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:26.6104 | GPTQ | METRIC - error 0.50
+2026-12-25T10:23:26.6106 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:26.6116 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.17.mlp.gate_proj', 'model.layers.17.mlp.up_proj']
+2026-12-25T10:23:26.6241 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:26.6241 | GPTQ | METRIC - error 11.56
+2026-12-25T10:23:26.6244 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:26.6245 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:26.6245 | GPTQ | METRIC - error 18.12
+2026-12-25T10:23:26.6247 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:26.6254 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.17.mlp.down_proj']
+2026-12-25T10:23:26.7051 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:26.7053 | GPTQ | METRIC - error 0.38
+2026-12-25T10:23:26.7056 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(19/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](19/25): Propagating:  31%|███▏      | 40/128 [00:00<00:00, 394.56it/s](19/25): Propagating:  64%|██████▍   | 82/128 [00:00<00:00, 404.81it/s](19/25): Propagating:  97%|█████████▋| 124/128 [00:00<00:00, 411.14it/s](19/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 409.00it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1295.45it/s]
+(20/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](20/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 278.93it/s](20/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 281.74it/s](20/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 283.17it/s](20/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 284.40it/s](20/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 283.69it/s]
+2026-12-25T10:23:27.5694 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.18.self_attn.q_proj', 'model.layers.18.self_attn.o_proj']
+2026-12-25T10:23:27.5798 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:27.5799 | GPTQ | METRIC - error 0.09
+2026-12-25T10:23:27.5803 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:27.5803 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:27.5804 | GPTQ | METRIC - error 3.53
+2026-12-25T10:23:27.5806 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:27.5816 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.18.self_attn.k_proj', 'model.layers.18.self_attn.v_proj']
+2026-12-25T10:23:27.5914 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:27.5915 | GPTQ | METRIC - error 0.50
+2026-12-25T10:23:27.5918 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:27.5919 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:27.5920 | GPTQ | METRIC - error 0.64
+2026-12-25T10:23:27.5922 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:27.5933 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.18.mlp.gate_proj', 'model.layers.18.mlp.up_proj']
+2026-12-25T10:23:27.6059 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:27.6060 | GPTQ | METRIC - error 12.00
+2026-12-25T10:23:27.6063 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:27.6063 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:27.6064 | GPTQ | METRIC - error 15.06
+2026-12-25T10:23:27.6066 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:27.6073 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.18.mlp.down_proj']
+2026-12-25T10:23:27.6872 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:27.6873 | GPTQ | METRIC - error 0.40
+2026-12-25T10:23:27.6877 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(20/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](20/25): Propagating:  31%|███▏      | 40/128 [00:00<00:00, 393.27it/s](20/25): Propagating:  64%|██████▍   | 82/128 [00:00<00:00, 404.26it/s](20/25): Propagating:  97%|█████████▋| 124/128 [00:00<00:00, 411.34it/s](20/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 409.00it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1291.01it/s]
+(21/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](21/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 278.80it/s](21/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.96it/s](21/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 282.28it/s](21/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.45it/s](21/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 282.81it/s]
+2026-12-25T10:23:28.5549 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.19.self_attn.q_proj', 'model.layers.19.self_attn.o_proj']
+2026-12-25T10:23:28.5656 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:28.5657 | GPTQ | METRIC - error 0.10
+2026-12-25T10:23:28.5661 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:28.5662 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:28.5662 | GPTQ | METRIC - error 2.79
+2026-12-25T10:23:28.5664 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:28.5675 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.19.self_attn.k_proj', 'model.layers.19.self_attn.v_proj']
+2026-12-25T10:23:28.5774 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:28.5775 | GPTQ | METRIC - error 0.43
+2026-12-25T10:23:28.5777 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:28.5778 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:28.5779 | GPTQ | METRIC - error 0.47
+2026-12-25T10:23:28.5781 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:28.5791 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.19.mlp.gate_proj', 'model.layers.19.mlp.up_proj']
+2026-12-25T10:23:28.5919 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:28.5920 | GPTQ | METRIC - error 17.39
+2026-12-25T10:23:28.5923 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:28.5924 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:28.5924 | GPTQ | METRIC - error 20.75
+2026-12-25T10:23:28.5926 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:28.5933 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.19.mlp.down_proj']
+2026-12-25T10:23:28.6743 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:28.6745 | GPTQ | METRIC - error 0.79
+2026-12-25T10:23:28.6748 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(21/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](21/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 385.16it/s](21/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 397.62it/s](21/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 405.45it/s](21/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 403.08it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1296.14it/s]
+(22/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](22/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 278.40it/s](22/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.15it/s](22/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 281.38it/s](22/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 282.26it/s](22/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 281.91it/s]
+2026-12-25T10:23:29.5460 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.20.self_attn.q_proj', 'model.layers.20.self_attn.o_proj']
+2026-12-25T10:23:29.5564 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:29.5565 | GPTQ | METRIC - error 0.16
+2026-12-25T10:23:29.5568 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:29.5569 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:29.5569 | GPTQ | METRIC - error 4.58
+2026-12-25T10:23:29.5572 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:29.5582 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.20.self_attn.k_proj', 'model.layers.20.self_attn.v_proj']
+2026-12-25T10:23:29.5682 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:29.5683 | GPTQ | METRIC - error 1.78
+2026-12-25T10:23:29.5685 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:29.5686 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:29.5687 | GPTQ | METRIC - error 0.68
+2026-12-25T10:23:29.5689 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:29.5699 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.20.mlp.gate_proj', 'model.layers.20.mlp.up_proj']
+2026-12-25T10:23:29.5822 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:29.5823 | GPTQ | METRIC - error 20.12
+2026-12-25T10:23:29.5826 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:29.5826 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:29.5827 | GPTQ | METRIC - error 22.08
+2026-12-25T10:23:29.5829 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:29.5836 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.20.mlp.down_proj']
+2026-12-25T10:23:29.6630 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:29.6631 | GPTQ | METRIC - error 1.18
+2026-12-25T10:23:29.6635 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(22/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](22/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 387.59it/s](22/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 399.89it/s](22/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.97it/s](22/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 405.61it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1285.98it/s]
+(23/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](23/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 278.45it/s](23/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.77it/s](23/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 281.78it/s](23/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 282.02it/s](23/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 281.96it/s]
+2026-12-25T10:23:30.5340 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.21.self_attn.q_proj', 'model.layers.21.self_attn.o_proj']
+2026-12-25T10:23:30.5445 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:30.5447 | GPTQ | METRIC - error 0.56
+2026-12-25T10:23:30.5450 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:30.5456 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:30.5457 | GPTQ | METRIC - error 5.36
+2026-12-25T10:23:30.5460 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:30.5470 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.21.self_attn.k_proj', 'model.layers.21.self_attn.v_proj']
+2026-12-25T10:23:30.5569 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:30.5570 | GPTQ | METRIC - error 2.55
+2026-12-25T10:23:30.5573 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:30.5574 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:30.5574 | GPTQ | METRIC - error 0.77
+2026-12-25T10:23:30.5576 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:30.5586 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.21.mlp.gate_proj', 'model.layers.21.mlp.up_proj']
+2026-12-25T10:23:30.5714 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:30.5715 | GPTQ | METRIC - error 22.39
+2026-12-25T10:23:30.5717 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:30.5718 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:30.5718 | GPTQ | METRIC - error 22.02
+2026-12-25T10:23:30.5721 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:30.5727 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.21.mlp.down_proj']
+2026-12-25T10:23:30.6535 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:30.6537 | GPTQ | METRIC - error 26.62
+2026-12-25T10:23:30.6541 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(23/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](23/25): Propagating:  30%|██▉       | 38/128 [00:00<00:00, 372.91it/s](23/25): Propagating:  61%|██████    | 78/128 [00:00<00:00, 388.42it/s](23/25): Propagating:  94%|█████████▍| 120/128 [00:00<00:00, 399.46it/s](23/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 396.51it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1296.65it/s]
+(24/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](24/25): Calibrating:  22%|██▏       | 28/128 [00:00<00:00, 277.20it/s](24/25): Calibrating:  45%|████▍     | 57/128 [00:00<00:00, 280.68it/s](24/25): Calibrating:  67%|██████▋   | 86/128 [00:00<00:00, 283.07it/s](24/25): Calibrating:  90%|████████▉ | 115/128 [00:00<00:00, 283.98it/s](24/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 283.28it/s]
+2026-12-25T10:23:31.5309 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.22.self_attn.q_proj', 'model.layers.22.self_attn.o_proj']
+2026-12-25T10:23:31.5414 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:31.5416 | GPTQ | METRIC - error 0.20
+2026-12-25T10:23:31.5419 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:31.5420 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:31.5420 | GPTQ | METRIC - error 5.11
+2026-12-25T10:23:31.5423 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:31.5433 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.22.self_attn.k_proj', 'model.layers.22.self_attn.v_proj']
+2026-12-25T10:23:31.5530 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:31.5531 | GPTQ | METRIC - error 2.33
+2026-12-25T10:23:31.5534 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:31.5535 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:31.5535 | GPTQ | METRIC - error 0.71
+2026-12-25T10:23:31.5537 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:31.5548 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.22.mlp.gate_proj', 'model.layers.22.mlp.up_proj']
+2026-12-25T10:23:31.5676 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:31.5677 | GPTQ | METRIC - error 18.83
+2026-12-25T10:23:31.5680 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:31.5681 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:31.5681 | GPTQ | METRIC - error 17.88
+2026-12-25T10:23:31.5683 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+2026-12-25T10:23:31.5691 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.22.mlp.down_proj']
+2026-12-25T10:23:31.6504 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:31.6506 | GPTQ | METRIC - error 1.81
+2026-12-25T10:23:31.6510 | GPTQ | METRIC - Accelerator 0 | usage: 2.32% | total memory: 23.7 Gb
+(24/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](24/25): Propagating:  30%|███       | 39/128 [00:00<00:00, 387.87it/s](24/25): Propagating:  62%|██████▎   | 80/128 [00:00<00:00, 400.69it/s](24/25): Propagating:  95%|█████████▌| 122/128 [00:00<00:00, 407.57it/s](24/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 405.22it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1312.89it/s]
+(25/25): Calibrating:   0%|          | 0/128 [00:00<?, ?it/s](25/25): Calibrating:  20%|██        | 26/128 [00:00<00:00, 251.60it/s](25/25): Calibrating:  41%|████▏     | 53/128 [00:00<00:00, 257.92it/s](25/25): Calibrating:  62%|██████▏   | 79/128 [00:00<00:00, 258.52it/s](25/25): Calibrating:  83%|████████▎ | 106/128 [00:00<00:00, 262.09it/s](25/25): Calibrating: 100%|██████████| 128/128 [00:00<00:00, 261.92it/s]
+2026-12-25T10:23:32.6693 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.23.self_attn.q_proj', 'model.layers.23.self_attn.o_proj']
+2026-12-25T10:23:32.6800 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:32.6802 | GPTQ | METRIC - error 0.73
+2026-12-25T10:23:32.6805 | GPTQ | METRIC - Accelerator 0 | usage: 3.55% | total memory: 23.7 Gb
+2026-12-25T10:23:32.6806 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:32.6806 | GPTQ | METRIC - error 6.03
+2026-12-25T10:23:32.6809 | GPTQ | METRIC - Accelerator 0 | usage: 3.55% | total memory: 23.7 Gb
+2026-12-25T10:23:32.6820 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.23.self_attn.k_proj', 'model.layers.23.self_attn.v_proj']
+2026-12-25T10:23:32.6918 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:32.6919 | GPTQ | METRIC - error 1.85
+2026-12-25T10:23:32.6922 | GPTQ | METRIC - Accelerator 0 | usage: 3.55% | total memory: 23.7 Gb
+2026-12-25T10:23:32.6923 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:32.6923 | GPTQ | METRIC - error 0.87
+2026-12-25T10:23:32.6925 | GPTQ | METRIC - Accelerator 0 | usage: 3.55% | total memory: 23.7 Gb
+2026-12-25T10:23:32.6936 | compress_module_list | INFO - Quantizing 2 module(s): ['model.layers.23.mlp.gate_proj', 'model.layers.23.mlp.up_proj']
+2026-12-25T10:23:32.7062 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:32.7063 | GPTQ | METRIC - error 21.27
+2026-12-25T10:23:32.7066 | GPTQ | METRIC - Accelerator 0 | usage: 3.55% | total memory: 23.7 Gb
+2026-12-25T10:23:32.7066 | GPTQ | METRIC - time 0.01s
+2026-12-25T10:23:32.7067 | GPTQ | METRIC - error 22.06
+2026-12-25T10:23:32.7069 | GPTQ | METRIC - Accelerator 0 | usage: 3.55% | total memory: 23.7 Gb
+2026-12-25T10:23:32.7076 | compress_module_list | INFO - Quantizing 1 module(s): ['model.layers.23.mlp.down_proj']
+2026-12-25T10:23:32.7887 | GPTQ | METRIC - time 0.08s
+2026-12-25T10:23:32.7889 | GPTQ | METRIC - error 3.15
+2026-12-25T10:23:32.7892 | GPTQ | METRIC - Accelerator 0 | usage: 4.39% | total memory: 23.7 Gb
+(25/25): Propagating:   0%|          | 0/128 [00:00<?, ?it/s](25/25): Propagating:  38%|███▊      | 48/128 [00:00<00:00, 476.62it/s](25/25): Propagating:  76%|███████▌  | 97/128 [00:00<00:00, 480.22it/s](25/25): Propagating: 100%|██████████| 128/128 [00:00<00:00, 483.82it/s]
+Compressing modules:   0%|          | 0/7 [00:00<?, ?it/s]Compressing modules: 100%|██████████| 7/7 [00:00<00:00, 1265.03it/s]
+Compressing modules: 0it [00:00, ?it/s]Compressing modules: 0it [00:00, ?it/s]
+2026-12-25T10:23:33.4899 | finalize | INFO - Compression lifecycle finalized for 1 modifiers
+Compressing model: 0it [00:00, ?it/s]Compressing model: 0it [00:00, ?it/s]
+2026-12-25T10:23:33.7609 | _retie_embeddings | INFO - Re-tied input/output embeddings; saving a single shared table.
+<home>/qg/envs/llmc-cuda/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3512: UserWarning: Attempting to save a model with offloaded modules. Ensure that unallocated cpu memory exceeds the `shard_size` (50GB default)
+  warnings.warn(
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.99it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  1.99it/s]
+2026-12-25T10:23:34.2939 | resave_config | INFO - Resaved original config with patched fields to <home>/qg/ckpt-m9/gptq-wiki128/config.json
+Dispatching model:   0%|          | 0/319 [00:00<?, ?it/s]Dispatching model: 100%|██████████| 319/319 [00:00<00:00, 20153.38it/s]
+QUANT method=gptq samples=128 seconds=28 out=<home>/qg/ckpt-m9/gptq-wiki128
+PEAK_GPU_BYTES 1226837504

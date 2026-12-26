@@ -1,0 +1,6 @@
+qwen2.5-7b-instruct.config.json is the config.json of Qwen/Qwen2.5-7B-Instruct, unchanged.
+
+URL:      https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json
+Fetched:  2026-12-24 (re-read on 2026-12-25: identical)
+Licence:  Apache-2.0 (the model card's front matter: license: apache-2.0), which allows a copy of the file.
+Used by:  qk estimate memory --config, for the estimated 7B rows. Only the layer, head and size numbers are read.

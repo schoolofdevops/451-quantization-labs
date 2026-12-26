@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "result/1",
+  "type": "object",
+  "required": ["schema", "manifest_sha256", "artifact", "metric", "value", "unit", "stats", "slice", "evidence", "note"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "result/1" },
+    "manifest_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "artifact": {
+      "type": "object",
+      "required": ["name", "precision", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "precision": { "type": "string" },
+        "sha256": { "type": ["string", "null"] }
+      }
+    },
+    "metric": {
+      "enum": [
+        "file_bytes", "weight_bytes_estimated", "bits_per_weight", "peak_rss_bytes", "load_ms", "latency_ms",
+        "encode_ms", "ttft_ms", "itl_ms", "prompt_tokens_per_s", "gen_tokens_per_s", "throughput_rps",
+        "accuracy", "macro_f1", "recall_at_5", "exact_field", "perplexity", "weight_mse", "output_mse",
+        "sqnr_db", "clipped_count", "rounding_error_max", "kv_cache_bytes", "index_bytes", "train_wall_s", "loss", "runtime_weights_bytes",
+        "compute_buffer_bytes", "throughput_tokens_per_s", "needle_found"
+      ]
+    },
+    "value": { "type": "number" },
+    "unit": { "enum": ["bytes", "bits", "ms", "tokens/s", "requests/s", "fraction", "ppl", "mse", "dB", "count", "value", "s", "nats"] },
+    "stats": {
+      "type": ["object", "null"],
+      "required": ["n"],
+      "additionalProperties": false,
+      "properties": {
+        "n": { "type": "integer", "minimum": 1 },
+        "median": { "type": "number" },
+        "p95": { "type": ["number", "null"] },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "stdev": { "type": "number" },
+        "mean": { "type": ["number", "null"] }
+      }
+    },
+    "slice": { "type": ["string", "null"] },
+    "evidence": { "enum": ["measured", "simulated", "estimated", "supplied-trace"] },
+    "note": { "type": ["string", "null"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "evidence": { "const": "simulated" } } },
+      "then": {
+        "properties": {
+          "metric": {
+            "not": {
+              "enum": ["load_ms", "latency_ms", "encode_ms", "ttft_ms", "itl_ms", "prompt_tokens_per_s", "gen_tokens_per_s", "throughput_rps", "throughput_tokens_per_s"]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "metric": { "const": "loss" } } },
+      "then": { "properties": { "evidence": { "const": "supplied-trace" } } }
+    }
+  ]
+}

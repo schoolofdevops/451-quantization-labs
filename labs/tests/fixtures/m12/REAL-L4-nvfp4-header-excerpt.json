@@ -1,0 +1,86 @@
+{
+ "model.layers.0.self_attn.k_proj.input_scale": {
+  "dtype": "F32",
+  "shape": [],
+  "data_offsets": [
+   24,
+   28
+  ]
+ },
+ "model.layers.0.self_attn.k_proj.k_scale": {
+  "dtype": "F32",
+  "shape": [],
+  "data_offsets": [
+   28,
+   32
+  ]
+ },
+ "model.layers.0.self_attn.k_proj.weight_scale_2": {
+  "dtype": "F32",
+  "shape": [],
+  "data_offsets": [
+   32,
+   36
+  ]
+ },
+ "model.layers.0.self_attn.q_proj.input_scale": {
+  "dtype": "F32",
+  "shape": [],
+  "data_offsets": [
+   44,
+   48
+  ]
+ },
+ "model.layers.0.self_attn.q_proj.weight_scale_2": {
+  "dtype": "F32",
+  "shape": [],
+  "data_offsets": [
+   48,
+   52
+  ]
+ },
+ "model.layers.0.self_attn.k_proj.weight_scale": {
+  "dtype": "F8_E4M3",
+  "shape": [
+   1024,
+   256
+  ],
+  "data_offsets": [
+   1254674096,
+   1254936240
+  ]
+ },
+ "model.layers.0.self_attn.q_proj.weight_scale": {
+  "dtype": "F8_E4M3",
+  "shape": [
+   4096,
+   256
+  ],
+  "data_offsets": [
+   1255984816,
+   1257033392
+  ]
+ },
+ "model.layers.0.self_attn.k_proj.weight": {
+  "dtype": "U8",
+  "shape": [
+   1024,
+   2048
+  ],
+  "data_offsets": [
+   1736494768,
+   1738591920
+  ]
+ },
+ "model.layers.0.self_attn.q_proj.weight": {
+  "dtype": "U8",
+  "shape": [
+   4096,
+   2048
+  ],
+  "data_offsets": [
+   1746980528,
+   1755369136
+  ]
+ }
+}

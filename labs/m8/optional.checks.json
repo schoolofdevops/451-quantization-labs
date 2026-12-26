@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "m8-opt-perplexity",
+      "describe": "Perplexity records for the four files (F16 between 13.0 and 14.5), and the prediction m8-ppl-order has its observed value",
+      "run": "cd labs && uv run python m8/verify.py perplexity 2>&1; jq -r 'select(.step==\"m8-ppl-order\" and .observed!=null) | \"ppl observed\"' m8/work/predictions.jsonl | tail -1",
+      "assert": {
+        "matches": "^ok perplexity[\\s\\S]*ppl observed"
+      },
+      "hint": "Run bash m8/get-text.sh, then qk measure perplexity on the four files, then qk predict m8-ppl-order --observed."
+    },
+    {
+      "id": "m8-opt-lowbit",
+      "describe": "Q2_K < Q3_K_M < Q4_K_M in bytes and in score, Q2_K below 0.5",
+      "run": "cd labs && uv run python m8/verify.py lowbit 2>&1",
+      "assert": {
+        "matches": "^ok lowbit"
+      },
+      "hint": "Quantize Q3_K_M and Q2_K from llm-f16.gguf, measure their size and run qk measure extraction on both."
+    },
+    {
+      "id": "m8-opt-mmap",
+      "describe": "The prediction m8-mmap has its observed value",
+      "run": "cd labs && jq -r 'select(.step==\"m8-mmap\" and .observed!=null) | \"observed \" + .observed' m8/work/predictions.jsonl | tail -1",
+      "assert": {
+        "matches": "^observed "
+      },
+      "hint": "Run qk predict m8-mmap --observed with what the two /usr/bin/time runs printed."
+    }
+  ]
+}

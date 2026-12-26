@@ -1,0 +1,5 @@
+bitsandbytes 0.51.0
+torch 2.15.0+cu132 cuda 13.2
+device NVIDIA L4
+nf4 round trip max abs error 0.515625
+result ok

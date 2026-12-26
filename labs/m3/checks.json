@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "id": "m3-setup",
+      "describe": "The setup script finishes and the real layer, one input and the runtime's sums are in place",
+      "run": "cd labs && bash m3/setup.sh",
+      "assert": { "contains": "setup: module 3 is ready" },
+      "hint": "The first run needs a network connection and about 335 MB of disk. Run it from the labs folder."
+    },
+    {
+      "id": "m3-trace",
+      "describe": "The trace of one output ends in an INT32 sum of 3743",
+      "run": "cd labs && uv run python m3/solution/trace_one.py",
+      "assert": { "matches": "accumulator\\s+3743\\s+int32" },
+      "hint": "In trace_one.py, both codes are cast with .astype(np.int32) before the zero point is subtracted."
+    },
+    {
+      "id": "m3-layer-equals-float",
+      "describe": "Every output code of the integer layer equals float arithmetic on the rebuilt values",
+      "run": "cd labs && uv run python m3/solution/layer_check.py",
+      "assert": { "contains": "identical codes  64 of 64" },
+      "hint": "The bias is np.round(bias / (x_scale * w_scale)).astype(np.int32), not an 8-bit code of its own."
+    },
+    {
+      "id": "m3-pack-odd",
+      "describe": "Five 4-bit codes are stored in three bytes and come back with their signs",
+      "run": "cd labs && uv run python m3/solution/pack_try.py",
+      "assert": { "matches": "packed\\s+f2 70 00\\s+3 bytes\\n\\s+unpacked\\s+\\[ 2 -1  0  7  0\\]" },
+      "hint": "pack_int4 appends one zero when the count is odd; unpack_int4 turns 8 to 15 back into -8 to -1."
+    },
+    {
+      "id": "m3-agrees-with-reference",
+      "describe": "The completed integer functions agree with the kit's reference on all eleven cases",
+      "run": "cd labs && uv run qk ref verify m3/solution/intlayer.py",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk ref verify on your own file and read each FAIL line; it names the case and what differs."
+    },
+    {
+      "id": "m3-runtime-sums",
+      "describe": "The integer sums equal the ones ONNX Runtime computed for the real layer",
+      "run": "cd labs && uv run qk ref linear m3/supplied/classifier-layer.npz --impl m3/solution/intlayer.py",
+      "assert": { "contains": "identical sums  9984 of 9984" },
+      "hint": "accumulate must widen the codes to INT32 before it subtracts the zero point. If the file is missing, run bash m3/setup.sh again."
+    },
+    {
+      "id": "m3-work-complete",
+      "describe": "Manifest, recorded results and the prediction are in place",
+      "run": "cd labs && uv run qk check m3",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk check m3 and read each FAIL line; it names the file and what is missing."
+    },
+    {
+      "id": "m3-output-recorded",
+      "describe": "The output error of the real layer was recorded",
+      "run": "cd labs && grep -c sqnr_db m3/work/results.jsonl",
+      "assert": { "matches": "^[1-9][0-9]*$" },
+      "hint": "Run the qk ref linear command of Part D with --module m3."
+    }
+  ]
+}

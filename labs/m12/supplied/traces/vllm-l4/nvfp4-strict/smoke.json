@@ -1,0 +1,39 @@
+{
+ "id": "chatcmpl-8dddc458a7afd184",
+ "object": "chat.completion",
+ "created": 1798207950,
+ "model": "nvidia/Qwen3-8B-NVFP4",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "<think>\nOkay, the user is asking",
+    "refusal": null,
+    "audio": null,
+    "function_call": null,
+    "reasoning": null
+   },
+   "logprobs": null,
+   "finish_reason": "length",
+   "stop_reason": null,
+   "token_ids": null,
+   "routed_experts": null,
+   "weight_versions": null
+  }
+ ],
+ "service_tier": null,
+ "system_fingerprint": "vllm-0.35.0-3197f0b5",
+ "usage": {
+  "prompt_tokens": 13,
+  "total_tokens": 21,
+  "completion_tokens": 8,
+  "completion_tokens_details": null
+ },
+ "prompt_logprobs": null,
+ "prompt_token_ids": null,
+ "prompt_text": null,
+ "kv_transfer_params": null,
+ "ec_transfer_params": null,
+ "metrics": null
+}

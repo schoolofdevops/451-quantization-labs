@@ -1,0 +1,1 @@
+efa51dd3af583b89c7ff47b2d8f8d9094b06c0030ff6f4efadf68bfc22e14848  35237104  adapter_model.safetensors

@@ -1,0 +1,78 @@
+step 0 val_loss 0.109646
+step 1 train_loss 0.125359 seconds 0.590
+step 2 train_loss 0.021971 seconds 0.326
+step 3 train_loss 0.007864 seconds 0.324
+step 4 train_loss 0.008185 seconds 0.325
+step 5 train_loss 0.003144 seconds 0.326
+step 6 train_loss 0.001082 seconds 0.325
+step 7 train_loss 0.001218 seconds 0.326
+step 8 train_loss 0.000641 seconds 0.325
+step 9 train_loss 0.002335 seconds 0.326
+step 10 train_loss 0.001533 seconds 0.326
+step 11 train_loss 0.022669 seconds 0.327
+step 12 train_loss 0.000320 seconds 0.325 val_loss 0.000539
+step 13 train_loss 0.000867 seconds 0.326
+step 14 train_loss 0.000856 seconds 0.325
+step 15 train_loss 0.000360 seconds 0.326
+step 16 train_loss 0.000354 seconds 0.324
+step 17 train_loss 0.000848 seconds 0.325
+step 18 train_loss 0.002489 seconds 0.325
+step 19 train_loss 0.000679 seconds 0.325
+step 20 train_loss 0.006130 seconds 0.326
+step 21 train_loss 0.000173 seconds 0.326
+step 22 train_loss 0.000219 seconds 0.322
+step 23 train_loss 0.000297 seconds 0.324
+step 24 train_loss 0.000168 seconds 0.326 val_loss 0.008622
+step 25 train_loss 0.000163 seconds 0.324
+step 26 train_loss 0.001708 seconds 0.326
+step 27 train_loss 0.000609 seconds 0.325
+step 28 train_loss 0.000195 seconds 0.326
+step 29 train_loss 0.000215 seconds 0.326
+step 30 train_loss 0.000203 seconds 0.325
+step 31 train_loss 0.000137 seconds 0.327
+step 32 train_loss 0.000193 seconds 0.325
+step 33 train_loss 0.000401 seconds 0.329
+step 34 train_loss 0.000110 seconds 0.326
+step 35 train_loss 0.000153 seconds 0.327
+step 36 train_loss 0.000076 seconds 0.325 val_loss 0.000153
+step 37 train_loss 0.000141 seconds 0.326
+step 38 train_loss 0.000256 seconds 0.325
+step 39 train_loss 0.000094 seconds 0.327
+step 40 train_loss 0.000185 seconds 0.324
+step 41 train_loss 0.000194 seconds 0.327
+step 42 train_loss 0.000094 seconds 0.326
+step 43 train_loss 0.000069 seconds 0.326
+step 44 train_loss 0.000111 seconds 0.323
+step 45 train_loss 0.000865 seconds 0.323
+step 46 train_loss 0.000089 seconds 0.323
+step 47 train_loss 0.000071 seconds 0.323
+step 48 train_loss 0.000076 seconds 0.322 val_loss 0.000062
+step 49 train_loss 0.000066 seconds 0.322
+step 50 train_loss 0.000059 seconds 0.324
+step 51 train_loss 0.000073 seconds 0.325
+step 52 train_loss 0.000056 seconds 0.323
+step 53 train_loss 0.000052 seconds 0.327
+step 54 train_loss 0.000058 seconds 0.328
+step 55 train_loss 0.000058 seconds 0.327
+step 56 train_loss 0.000053 seconds 0.328
+step 57 train_loss 0.000044 seconds 0.327
+step 58 train_loss 0.000047 seconds 0.326
+step 59 train_loss 0.000044 seconds 0.327
+step 60 train_loss 0.000052 seconds 0.326 val_loss 0.000045
+step 61 train_loss 0.000040 seconds 0.326
+step 62 train_loss 0.000049 seconds 0.326
+step 63 train_loss 0.000065 seconds 0.329
+step 64 train_loss 0.000049 seconds 0.326
+step 65 train_loss 0.000040 seconds 0.326
+step 66 train_loss 0.000037 seconds 0.327
+step 67 train_loss 0.000046 seconds 0.327
+step 68 train_loss 0.000037 seconds 0.325
+step 69 train_loss 0.000037 seconds 0.328
+step 70 train_loss 0.000043 seconds 0.326
+step 71 train_loss 0.000035 seconds 0.327
+step 72 train_loss 0.000034 seconds 0.325 val_loss 0.000037
+settings {"rank": 16, "alpha": 16, "dropout": 0.0, "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], "lr": 0.0002, "batch": 8, "passes": 3, "max_tokens": 256, "seed": 451, "steps": 72, "train_messages": 192, "val_messages": 24, "val_every": 12, "max_new_tokens": 96}
+trainable_parameters 8798208
+train_wall_s 26.9
+step_seconds_median 0.326
+PEAK_GPU_BYTES 8328131584

@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "m10-setup",
+      "describe": "Setup ends with its ready line; the torch environment holds torch 2.16.0 and torchao 0.18.0 (exact, pinned); cnn-fp32.npz holds the 8 arrays and 206,922 values written from the ONNX file with sha256 960ed66312f4 (exact)",
+      "run": "cd labs && bash m10/setup.sh 2>&1; echo \"exit $?\"; uv run python m10/verify.py setup 2>&1",
+      "assert": {
+        "matches": "setup: module 10 is ready[\\s\\S]*exit 0[\\s\\S]*ok setup"
+      },
+      "hint": "Run bash m10/setup.sh from the labs folder; it rewrites nothing that is already correct. A wrong torch or torchao version means the constraints file changed: delete .cache/torchao-0.18.0 and run setup again. The CNN is a committed file, so a different sha256 means the file was edited: restore shared/models/cnn-fp32.onnx."
+    },
+    {
+      "id": "m10-recipe",
+      "describe": "The solution recipe, prepared on the CNN, replaces layers 7 and 9 with FakeQuantizedLinear and leaves the convolutions at 0 and 3 unchanged (structural, exact)",
+      "run": "cd labs && uv run python m10/verify.py recipe 2>&1",
+      "assert": {
+        "matches": "^ok recipe"
+      },
+      "hint": "weight_config and activation_config return IntxFakeQuantizeConfig objects. torchao's QAT replaces only linear layers, so the convolutions stay float; that is expected."
+    },
+    {
+      "id": "m10-matched",
+      "describe": "Width 2 holds float, ptq, and five seeds each of float-ft, ftptq and qat; one start-weights hash for all; for each seed B and C share the batch order, 469 updates, 60,000 examples, batch 128, lr 1e-4 and Adam; every quantized arm is converted (hashes, integers and strings: exact)",
+      "run": "cd labs && uv run python m10/verify.py matched 2>&1",
+      "assert": {
+        "matches": "^ok matched"
+      },
+      "hint": "Run uv run qk arms run --recipe m10/starter/recipe.py --bits 2 --seeds 1,2,3,4,5 --module m10 with SETTINGS as written; they are fixed, do not change them."
+    },
+    {
+      "id": "m10-three-arms-w2",
+      "describe": "Accuracy records exist for every width-2 run with the right evidence (simulated for quantized arms, measured for float); the smallest C run is at least 0.05 above the largest A or B run (0.103 here); C's mean is within 0.01 of the float network (0.0002 here)",
+      "run": "cd labs && uv run python m10/verify.py three-arms-w2 2>&1",
+      "assert": {
+        "matches": "^ok three-arms-w2"
+      },
+      "hint": "Run uv run qk measure quality --runs m10/work/runs/w2 --module m10 and compare the table from qk compare --arms with the page. The check asserts the margin and the closeness to float, not the digits. The order of A against B is never asserted: it changes with the seed."
+    },
+    {
+      "id": "m10-break",
+      "describe": "Asking for the int4-only packed kernel at 2 bits makes qk arms run exit 2 with a line starting 'convert failed:' and leaves the earlier seed-1 run unchanged (the exit code is exact; the library's text is not asserted)",
+      "run": "cd labs && uv run python m10/verify.py break 2>&1",
+      "assert": {
+        "matches": "^ok break"
+      },
+      "hint": "The packed int4 kernel accepts only 4-bit weights. Put \"unpacked_to_int8\" back in deploy_config and run Part A again."
+    },
+    {
+      "id": "m10-widths",
+      "describe": "Widths 3 and 4 are run and measured; at 3 bits C's mean is above B's mean; at 4 bits C's mean minus B's mean is between -0.01 and +0.01 and A is within 0.01 of float",
+      "run": "cd labs && uv run python m10/verify.py widths 2>&1",
+      "assert": {
+        "matches": "^ok widths"
+      },
+      "hint": "Run the loop in Part D. The 4-bit row is the case where QAT has nothing to recover; the check asserts that relation with a margin, not exact accuracies."
+    },
+    {
+      "id": "m10-speed",
+      "describe": "Two latency_ms records exist (fp32 and w2a8-qat), evidence measured, n 200, the thread count named in the note; the timed run is converted; qk arms speed on a prepared run exits 2 and writes no record. No value or ordering is asserted",
+      "run": "cd labs && uv run python m10/verify.py speed 2>&1",
+      "assert": {
+        "matches": "^ok speed"
+      },
+      "hint": "Time the converted file, not the training-time model: uv run qk arms speed m10/work/runs/w2 --threads 1 --module m10."
+    },
+    {
+      "id": "m10-size",
+      "describe": "Two file_bytes records exist (fp32 and w2a8-qat) and the 2-bit file is smaller than the float file",
+      "run": "cd labs && uv run python m10/verify.py size 2>&1",
+      "assert": {
+        "matches": "^ok size"
+      },
+      "hint": "Run uv run qk measure size m10/work/runs/w2/float/model.pt --module m10 and the same for m10/work/runs/w2/qat-seed1/model.pt."
+    },
+    {
+      "id": "m10-predictions",
+      "describe": "The three core predictions have an observed value",
+      "run": "cd labs && uv run python m10/verify.py predictions m10-three-arms m10-width m10-speed 2>&1",
+      "assert": {
+        "matches": "^ok predictions"
+      },
+      "hint": "Run qk predict with --observed for m10-three-arms, m10-width and m10-speed, with what you measured."
+    },
+    {
+      "id": "m10-comparison-note",
+      "describe": "comparison.json holds 15 rows (three widths, five arms) with n, mean, min and max, quantized rows simulated; qat-note.md has its six headings and a non-empty Recommendation (the wording is not checked)",
+      "run": "cd labs && uv run python m10/verify.py comparison-note 2>&1",
+      "assert": {
+        "matches": "^ok comparison-note"
+      },
+      "hint": "Run uv run qk compare --arms m10/work/runs --module m10, then write m10/work/report/qat-note.md with the six headings from the page."
+    },
+    {
+      "id": "m10-work-complete",
+      "describe": "qk check m10 passes",
+      "run": "cd labs && uv run qk check m10 2>&1; echo \"exit $?\"",
+      "assert": {
+        "matches": "PASS[\\s\\S]*exit 0"
+      },
+      "hint": "Read the FAIL lines: each names the missing file or record and the command that writes it."
+    }
+  ]
+}

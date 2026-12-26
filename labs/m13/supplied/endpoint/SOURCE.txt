@@ -1,0 +1,9 @@
+Subset copy of labs/m11/supplied/traces/vllm-l4/ (the committed GPU capture of module 11).
+Captured: 2026-12-25 on one spot NVIDIA L4 (g2-standard-8), vLLM 0.35.0, model Qwen/Qwen2.5-7B-Instruct
+(Apache-2.0), revision a09a35458c702b33eeacc393d103063234e8bc28.
+Evidence: planning/lab-tests/gpu-batch-2026-12-25.md
+Note: the fp8 server was restarted once after a spot preemption; the fp8 cells were measured 12:14 to 12:25Z.
+Copied: manifest.json, bench/kv-{auto,fp8}_conc-{4,32}_{short,long}.json, capacity-{auto,fp8}-{budget4g,default}.txt,
+replies-{auto,fp8}-{invoices,needle}.jsonl, server-{auto,fp8}-budget4g.log.
+SHA256SUMS holds only the lines of those files, copied unchanged from the capture's SHA256SUMS.
+Not copied: results.jsonl, metrics/, gpu-mem-*.csv, timings.txt, the default logs, the bench logs.

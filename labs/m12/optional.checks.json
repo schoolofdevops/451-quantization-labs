@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "id": "m12-opt-gpu-files",
+      "describe": "The GPU capture, when present, matches its SHA256SUMS",
+      "run": "cd labs && uv run python m12/verify.py opt-gpu-files 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-gpu-files"
+      },
+      "hint": "A file in m12/supplied/traces/vllm-l4 differs from SHA256SUMS or is missing: copy the folder again from the labs repository."
+    },
+    {
+      "id": "m12-opt-l4-fp8",
+      "describe": "The FP8 audit of the L4 trace names the linear backend",
+      "run": "cd labs && uv run python m12/verify.py opt-l4-fp8 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-l4-fp8"
+      },
+      "hint": "Run qk audit m12/work/qwen2.5-0.5b-fp8-dynamic --device nvidia-l4 --trace m12/supplied/traces/vllm-l4/fp8-course --module m12 once the capture exists."
+    },
+    {
+      "id": "m12-opt-l4-nvfp4",
+      "describe": "The NVFP4 runs on the L4 show the fallback and the refusal",
+      "run": "cd labs && uv run python m12/verify.py opt-l4-nvfp4 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-l4-nvfp4"
+      },
+      "hint": "Audit the three nvfp4 runs of the L4 trace once the capture exists."
+    },
+    {
+      "id": "m12-opt-g4-nvfp4",
+      "describe": "The Blackwell NVFP4 audit file is valid, when that capture exists",
+      "run": "cd labs && uv run python m12/verify.py opt-g4-nvfp4 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-g4-nvfp4"
+      },
+      "hint": "This capture is made only if the author approves a Blackwell machine."
+    },
+    {
+      "id": "m12-opt-qdq",
+      "describe": "The INT8 CNN was audited at three optimization levels and the answer does not change",
+      "run": "cd labs && uv run python m12/verify.py opt-qdq 2>&1",
+      "assert": {
+        "matches": "^ok opt-qdq"
+      },
+      "hint": "Run the Optional 2 audit with --opt-level none basic all; the levels must be audited in one command."
+    },
+    {
+      "id": "m12-opt-latency",
+      "describe": "Three latency records exist for the three configurations",
+      "run": "cd labs && uv run python m12/verify.py opt-latency 2>&1",
+      "assert": {
+        "matches": "^ok opt-latency"
+      },
+      "hint": "Run the three qk measure latency commands of Optional 2; each needs 200 runs."
+    },
+    {
+      "id": "m12-opt-batch-path",
+      "describe": "A 200-token audit has placement rows and the supplied trace shows two backends",
+      "run": "cd labs && uv run python m12/verify.py opt-batch-path 2>&1",
+      "assert": {
+        "matches": "^ok opt-batch-path"
+      },
+      "hint": "Run qk audit m12/work/llm-q4_k_m.gguf --device cpu --run --prompt-tokens 200 --module m12, then the same with --trace m12/supplied/traces/q4km-cpu-200tok."
+    }
+  ]
+}

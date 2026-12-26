@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "id": "m2-setup",
+      "describe": "The setup script finishes and the real layer is in place",
+      "run": "cd labs && bash m2/setup.sh",
+      "assert": { "contains": "setup: module 2 is ready" },
+      "hint": "The first run needs a network connection and about 335 MB of disk. Run it from the labs folder."
+    },
+    {
+      "id": "m2-collision",
+      "describe": "At 4 bits with scale 0.27 the value 0.12 is stored as code 0",
+      "run": "cd labs && uv run python m2/solution/try_row.py",
+      "assert": { "matches": "^value\\s+0\\.12\\s+code\\s+0\\s+back\\s+0\\.00" },
+      "hint": "In try_row.py, BITS is 4 and SCALE is 0.27. In affine.py, quantize ends with np.clip."
+    },
+    {
+      "id": "m2-asymmetric-zero-point",
+      "describe": "The asymmetric scheme stores 0 as the lowest code for one-sided activations",
+      "run": "cd labs && uv run python m2/solution/compare.py",
+      "assert": { "matches": "asymmetric\\s+scale 0\\.0128\\d+\\s+zero point -128" },
+      "hint": "The zero point is round(qmin - lo / scale), and lo must be at most 0."
+    },
+    {
+      "id": "m2-all-zero",
+      "describe": "An all-zero tensor gives scale 1.0 and zero point 0",
+      "run": "cd labs && uv run python m2/solution/compare.py",
+      "assert": { "contains": "asymmetric  scale 1.000000  zero point    0" },
+      "hint": "choose_qparams returns 1.0, 0, qmin, qmax when lo equals hi, before it divides."
+    },
+    {
+      "id": "m2-agrees-with-reference",
+      "describe": "The completed quantizer agrees with the kit's reference on all ten cases",
+      "run": "cd labs && uv run qk ref verify m2/solution/affine.py",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk ref verify on your own file and read each FAIL line; it names the case and what differs."
+    },
+    {
+      "id": "m2-real-layer",
+      "describe": "The quantizer reproduces every stored code of the real INT8 layer",
+      "run": "cd labs && uv run python m2/solution/real_layer.py",
+      "assert": { "contains": "identical codes  589824 of 589824" },
+      "hint": "Use scheme symmetric at 8 bits. If the file is missing, run bash m2/setup.sh again."
+    },
+    {
+      "id": "m2-work-complete",
+      "describe": "Manifest, recorded results and the prediction are in place",
+      "run": "cd labs && uv run qk check m2",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk check m2 and read each FAIL line; it names the file and what is missing."
+    },
+    {
+      "id": "m2-error-recorded",
+      "describe": "The error report of the real layer was recorded",
+      "run": "cd labs && grep -c sqnr_db m2/work/results.jsonl",
+      "assert": { "matches": "^[1-9][0-9]*$" },
+      "hint": "Run the two qk ref quantize commands of Part C with --module m2."
+    }
+  ]
+}

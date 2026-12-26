@@ -1,0 +1,11 @@
+(EngineCore pid=1658) WARNING 12-25 14:09:49 [__init__.py:1420] NVFP4 linear falling back to the slow and unoptimized emulation backend as no optimized backend is available (unavailable reasons:
+(EngineCore pid=1658) WARNING 12-25 14:09:49 [__init__.py:1420]  - FlashInferCuteDslNvFp4W4A16LinearKernel: FlashInfer CuTe-DSL W4A16 requires sm_100 or sm_12x
+(EngineCore pid=1658) WARNING 12-25 14:09:49 [__init__.py:1420]  - MarlinNvFp4LinearKernel runs QuantKey(u8,scale(f8e4m3fn,dynamic,GroupShape(row=1, col=16)),scale2(f32,static,per_tensor),symmetric) activations as unquantized, which VLLM_STRICT_QUANT_SCHEME=1 forbids
+(EngineCore pid=1658) WARNING 12-25 14:09:49 [__init__.py:1420]  - B12xNvFp4W4A16LinearKernel: B12X NVFP4 kernels require a Blackwell 12x device
+(EngineCore pid=1658) WARNING 12-25 14:09:53 [kv_cache.py:158] Using KV cache scaling factor 1.0 for fp8_e4m3. If this is unintended, verify that k/v_scale scaling factors are properly set in the checkpoint.
+(EngineCore pid=1658) INFO 12-25 14:09:54 [model_runner.py:461] Model loading took 5.98 GiB memory and 4.316658 seconds
+(EngineCore pid=1658) INFO 12-25 14:09:54 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=1658) INFO 12-25 14:11:55 [gpu_worker.py:866] Available KV cache memory: 14.66 GiB
+(EngineCore pid=1658) INFO 12-25 14:12:26 [extensible_kv_cache.py:710] Memory after warmup: 13.86 GiB free, 0.07 GiB committed to the KV cache, 1.19 GiB kept for transient activations (1.19 GiB allocated at peak, 0.68 GiB of torch reservation growth); 2656 KV cache blocks (11.67 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 8.99 GiB.
+(EngineCore pid=1658) INFO 12-25 14:12:26 [kv_cache_utils.py:1218] GPU KV cache size: 169,984 tokens, Maximum concurrency for 4,096 tokens per request: 41.50x
+(EngineCore pid=1658) INFO 12-25 14:12:26 [extensible_kv_cache.py:546] Extended KV cache to 2656 blocks (11.67 GiB).

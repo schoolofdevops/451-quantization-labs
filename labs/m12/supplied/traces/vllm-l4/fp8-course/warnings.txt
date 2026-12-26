@@ -1,0 +1,9 @@
+(EngineCore pid=4234) INFO 12-25 14:17:00 [model_runner.py:461] Model loading took 0.59 GiB memory and 2.876595 seconds
+(EngineCore pid=4234) INFO 12-25 14:17:00 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=4234) INFO 12-25 14:17:33 [gpu_worker.py:866] Available KV cache memory: 20.59 GiB
+(EngineCore pid=4234) INFO 12-25 14:17:48 [extensible_kv_cache.py:710] Memory after warmup: 20.41 GiB free, 0.05 GiB committed to the KV cache, 0.52 GiB kept for transient activations (0.52 GiB allocated at peak, 0.37 GiB of torch reservation growth); 25792 KV cache blocks (18.89 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 1.95 GiB.
+(EngineCore pid=4234) INFO 12-25 14:17:48 [kv_cache_utils.py:1218] GPU KV cache size: 1,650,688 tokens, Maximum concurrency for 4,096 tokens per request: 403.00x
+(EngineCore pid=4234) INFO 12-25 14:17:48 [extensible_kv_cache.py:546] Extended KV cache to 25792 blocks (18.89 GiB).
+(APIServer pid=4187) INFO 12-25 14:18:00 [loggers.py:347] Engine 000: Avg prompt throughput: 222.3 tokens/s, Avg generation throughput: 111.3 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 25 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=4187) INFO 12-25 14:18:10 [loggers.py:347] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, Finished: 0 reqs, GPU KV cache usage: 0.0%
+(APIServer pid=4187) INFO 12-25 14:18:20 [loggers.py:347] Engine 000: Avg prompt throughput: 1843.1 tokens/s, Avg generation throughput: 910.5 tokens/s, Running: 4 reqs, Waiting: 0 reqs, Finished: 68 reqs, GPU KV cache usage: 0.1%

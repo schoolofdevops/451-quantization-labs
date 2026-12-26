@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "m6-opt-classifier-ops",
+      "describe": "The rebuilt INT8 classifier has 38 MatMulInteger and 26 DynamicQuantizeLinear nodes, as the published INT8 file does",
+      "run": "cd labs && uv run qk measure size m6/work/classifier-int8-dynamic.onnx --module m6 --precision int8-dynamic --by-op --ops MatMul,MatMulInteger,DynamicQuantizeLinear | tr '\\n' ' '",
+      "assert": {
+        "matches": "(?=[\\s\\S]*\\sMatMulInteger\\s+38\\s)(?=[\\s\\S]*\\sDynamicQuantizeLinear\\s+26\\s)[\\s\\S]*\\sMatMul\\s+12\\s"
+      },
+      "hint": "Run m6/starter/quantize.py on .cache/models/classifier/onnx/model.onnx and write the result to m6/work/classifier-int8-dynamic.onnx. Run shared/models/fetch.py classifier first if the FP32 file is missing."
+    },
+    {
+      "id": "m6-opt-macro-f1",
+      "describe": "macro-F1 is on record for at least two classifier files, and every record is between 0.90 and 0.95 (the recorded values are 0.9161 and, on some CPUs, 0.9373 for the published INT8 file)",
+      "run": "cd labs && jq -s -r '[.[]|select(.metric==\"macro_f1\")|.value] | \"n=\\(length) \\(if length>0 and (map(select(. < 0.90 or . > 0.95)) | length) == 0 then \"ok\" else \"off\" end)\"' m6/work/results.jsonl",
+      "assert": {
+        "matches": "n=([2-9]|[1-9]\\d+) ok"
+      },
+      "hint": "Run qk measure quality FILE --module m6 --precision P --data reviews for the FP32 classifier and for the INT8 classifier (the published one or the one you rebuilt)."
+    },
+    {
+      "id": "m6-opt-per-channel",
+      "describe": "The per-channel encoder's index has Recall@5 0.9500 (within 0.005)",
+      "run": "cd labs && jq -s -r '[.[]|select(.metric==\"recall_at_5\" and .artifact.name==\"faq-int8pc-fp32.npz\")]|last|.value|if ((. - 0.95)|fabs) < 0.005 then \"ok\" else \"off \\(.)\" end' m6/work/results.jsonl",
+      "assert": {
+        "contains": "ok"
+      },
+      "hint": "Quantize with --per-channel into m6/work/minilm-int8-dynamic-pc.onnx, encode the documents into m6/work/faq-int8pc-fp32.npz, then run qk measure quality with that encoder and index."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+0.00.062.831 I llama_model_loader: - type  f32:  121 tensors
+0.00.062.831 I llama_model_loader: - type q5_0:  132 tensors
+0.00.062.831 I llama_model_loader: - type q8_0:   13 tensors
+0.00.062.831 I llama_model_loader: - type q4_K:   12 tensors
+0.00.062.831 I llama_model_loader: - type q6_K:   12 tensors
+0.00.062.844 I llama_prepare_model_devices: using device MTL0 (Apple M4) (unknown id) - 12123 MiB free
+0.00.100.525 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+0.00.100.540 D load_tensors: layer   0 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   1 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   2 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   3 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   4 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   5 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   6 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   7 assigned to device MTL0, is_swa = 0
+0.00.100.541 D load_tensors: layer   8 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer   9 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer  10 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer  11 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer  12 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer  13 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer  14 assigned to device MTL0, is_swa = 0
+0.00.100.542 D load_tensors: layer  15 assigned to device MTL0, is_swa = 0
+0.00.100.543 D load_tensors: layer  16 assigned to device MTL0, is_swa = 0
+0.00.100.543 D load_tensors: layer  17 assigned to device MTL0, is_swa = 0
+0.00.100.543 D load_tensors: layer  18 assigned to device MTL0, is_swa = 0
+0.00.100.543 D load_tensors: layer  19 assigned to device MTL0, is_swa = 0
+0.00.100.544 D load_tensors: layer  20 assigned to device MTL0, is_swa = 0
+0.00.100.544 D load_tensors: layer  21 assigned to device MTL0, is_swa = 0
+0.00.100.545 D load_tensors: layer  22 assigned to device MTL0, is_swa = 0
+0.00.100.545 D load_tensors: layer  23 assigned to device MTL0, is_swa = 0
+0.00.100.545 D load_tensors: layer  24 assigned to device MTL0, is_swa = 0
+0.00.102.260 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 0 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.00.102.295 I load_tensors: offloading output layer to GPU
+0.00.102.296 I load_tensors: offloading 23 repeating layers to GPU
+0.00.102.296 I load_tensors: offloaded 25/25 layers to GPU
+0.00.102.296 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.102.297 I load_tensors:         MTL0 model buffer size =     0.00 MiB
+0.00.132.292 I llama_model_loader: - type  f32:  121 tensors
+0.00.132.292 I llama_model_loader: - type q5_0:  132 tensors
+0.00.132.293 I llama_model_loader: - type q8_0:   13 tensors
+0.00.132.293 I llama_model_loader: - type q4_K:   12 tensors
+0.00.132.293 I llama_model_loader: - type q6_K:   12 tensors
+0.00.132.302 I llama_prepare_model_devices: using device MTL0 (Apple M4) (unknown id) - 12123 MiB free
+0.00.167.609 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+0.00.167.612 D load_tensors: layer   0 assigned to device MTL0, is_swa = 0
+0.00.167.612 D load_tensors: layer   1 assigned to device MTL0, is_swa = 0
+0.00.167.612 D load_tensors: layer   2 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   3 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   4 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   5 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   6 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   7 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   8 assigned to device MTL0, is_swa = 0
+0.00.167.613 D load_tensors: layer   9 assigned to device MTL0, is_swa = 0
+0.00.167.614 D load_tensors: layer  10 assigned to device MTL0, is_swa = 0
+0.00.167.614 D load_tensors: layer  11 assigned to device MTL0, is_swa = 0
+0.00.167.614 D load_tensors: layer  12 assigned to device MTL0, is_swa = 0
+0.00.167.614 D load_tensors: layer  13 assigned to device MTL0, is_swa = 0
+0.00.167.614 D load_tensors: layer  14 assigned to device MTL0, is_swa = 0
+0.00.167.614 D load_tensors: layer  15 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  16 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  17 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  18 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  19 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  20 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  21 assigned to device MTL0, is_swa = 0
+0.00.167.615 D load_tensors: layer  22 assigned to device MTL0, is_swa = 0
+0.00.167.616 D load_tensors: layer  23 assigned to device MTL0, is_swa = 0
+0.00.167.616 D load_tensors: layer  24 assigned to device MTL0, is_swa = 0
+0.00.169.361 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 0 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.00.178.383 I load_tensors: offloading output layer to GPU
+0.00.178.385 I load_tensors: offloading 23 repeating layers to GPU
+0.00.178.385 I load_tensors: offloaded 25/25 layers to GPU
+0.00.178.386 I load_tensors:          CPU model buffer size =   137.94 MiB
+0.00.178.386 I load_tensors:         MTL0 model buffer size =   373.71 MiB
+0.00.280.640 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_ext_q5_0_f32_r1_2', name = 'kernel_mul_mv_ext_q5_0_f32_r1_2_nsg=2_nxpsg=8_ne12=1_r2=1_r3=1'
+0.00.280.709 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_mma_q8_0_f32_nt1_rt1', name = 'kernel_mul_mv_mma_q8_0_f32_nt1_rt1_nsg=16_ne12=1_r2=1_r3=1_ne00=896_add=0'
+0.00.281.071 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_mma_q6_K_f32_nt1_rt1', name = 'kernel_mul_mv_mma_q6_K_f32_nt1_rt1_nsg=16_ne12=1_r2=1_r3=1_ne00=0_add=1'
+0.00.281.195 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_q4_K_f32', name = 'kernel_mul_mv_q4_K_f32_nsg=2_ne12=1_r2=1_r3=1_split=0'
+0.00.282.007 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_q5_0_f32', name = 'kernel_mul_mv_q5_0_f32_nsg=2_ne12=1_r2=1_r3=1_split=0'
+0.00.282.049 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_q6_K_f32', name = 'kernel_mul_mv_q6_K_f32_nsg=2_ne12=1_r2=1_r3=1_split=0'
+0.00.282.094 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_q8_0_f32', name = 'kernel_mul_mv_q8_0_f32_nsg=4_ne12=1_r2=1_r3=1_split=0'
+The capital of France is0.00.295.134 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_mma_q5_0_f32_nt1_rt1', name = 'kernel_mul_mv_mma_q5_0_f32_nt1_rt1_nsg=8_ne12=1_r2=1_r3=1_ne00=0_add=0'
+0.00.295.243 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_mma_q5_0_f32_nt1_rt1', name = 'kernel_mul_mv_mma_q5_0_f32_nt1_rt1_nsg=8_ne12=1_r2=1_r3=1_ne00=0_add=1'
+0.00.295.306 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_mma_q5_0_f32_nt4_rt1', name = 'kernel_mul_mv_mma_q5_0_f32_nt4_rt1_nsg=8_ne12=1_r2=1_r3=1_ne00=0_add=0'
+0.00.295.410 D ggml_metal_library_compile_pipeline: compiling pipeline: base = 'kernel_mul_mv_mma_q4_K_f32_nt1_rt1', name = 'kernel_mul_mv_mma_q4_K_f32_nt1_rt1_nsg=16_ne12=1_r2=1_r3=1_ne00=0_add=1'

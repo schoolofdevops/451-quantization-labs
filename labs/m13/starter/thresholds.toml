@@ -1,0 +1,25 @@
+# QNT-113: replace the F16 file of the invoice extraction assistant with a smaller GGUF file.
+# A colleague filled this in. Read it, then declare it: uv run qk decide --declare m13/starter/thresholds.toml --module m13
+# Optional keys on a [[threshold]]: slice (default: the overall value) and stat ("p95", only for supplied traces).
+
+brief = "structured-extraction"
+baseline = "llm-f16.gguf"
+alternatives = ["llm-q8_0.gguf", "llm-q4_k_m.gguf", "llm-q3_k_m.gguf"]
+
+[[threshold]]
+# QNT-113: the new file must be at least half the size of today's.
+metric = "file_bytes"
+rule = "reduction_at_least"
+value = 0.5
+
+[[threshold]]
+# QNT-113: the parser reads the four fields at the top level, so the overall exact-field score is the contract.
+metric = "exact_field"
+rule = "drop_at_most"
+value = 0.01   # at most 1 point lost
+
+[[threshold]]
+# QNT-113: the process may use at most 700 MiB.
+metric = "peak_rss_bytes"
+rule = "at_most"
+value = 734003200   # 700 MiB

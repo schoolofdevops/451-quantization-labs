@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "id": "m12-dd-seed",
+      "describe": "The helper m12/work/dd.py is written from the page's own seed block (needs m12/supplied/layer12.npz and the QLoRA environment)",
+      "run": "cd labs && test -f m12/supplied/layer12.npz && test -x .cache/qlora-0.51.0/.venv/bin/python && sed -n '/^mkdir -p m12\\/work && cat > m12\\/work\\/dd.py/,/^DDEOF$/p' ../site/docs/m12-low-precision-formats-and-hardware-support-fp8-fp4-nf4/deep-dive.md | bash && test -s m12/work/dd.py && echo seeded",
+      "assert": {
+        "matches": "^seeded$"
+      },
+      "hint": "Run bash m12/setup.sh and bash m10/get-qlora.sh from the labs folder, then run the page's seed block again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-nf4-table",
+      "describe": "Section 1: the NF4 table rebuilt from normal quantiles matches the bitsandbytes table to float32 rounding",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py nf4 2>&1",
+      "assert": {
+        "matches": "^max difference to the bitsandbytes table: [0-9.]+e-0[7-9]$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-nf4-counts",
+      "describe": "Section 1: the rebuilt table has 8 marks above zero, 7 below and zero, 16 in all",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py nf4 2>&1",
+      "assert": {
+        "matches": "^quantile points kept +: 8 positive, 7 negative, plus zero = 16 values$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-bnb-default",
+      "describe": "Section 1: Linear4bit defaults to quant_type fp4",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py fp4 2>&1",
+      "assert": {
+        "matches": "^Linear4bit default quant_type +: fp4$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-fp4-grid",
+      "describe": "Section 1: the bitsandbytes fp4 magnitudes reach 12 where E2M1 reaches 6",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py fp4 2>&1",
+      "assert": {
+        "matches": "^table in the installed library, x 12 +: \\[ ?0\\. +0\\.0625 +2\\. +3\\. +4\\. +6\\. +8\\. +12\\. *\\]$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-fp4-sqnr",
+      "describe": "Section 1: on q_proj the bitsandbytes fp4 grid scores 17.94 dB",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py fp4 2>&1",
+      "assert": {
+        "matches": "^q_proj, absmax per 64, bnb fp4 +: 17\\.94 dB$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-spread",
+      "describe": "Section 2: down_proj has the larger largest-to-typical ratio (24.1)",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py spread 2>&1",
+      "assert": {
+        "matches": "^down_proj largest \\|w\\| / rms = +24\\.1$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-rotate-same",
+      "describe": "Section 2: the rotated layer gives the same output to float64 rounding",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py rotate 2>&1",
+      "assert": {
+        "matches": "^output of \\(W R\\)\\(R\\^T x\\) minus W x, largest difference: [0-9.]+e-1[0-9]$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-rotate-tensor",
+      "describe": "Section 2: with one scale per tensor the rotation lifts q_proj from 6.39 to 8.96 dB",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py rotate 2>&1",
+      "assert": {
+        "matches": "^q_proj +INT4, one scale per tensor: +6\\.39 dB -> +8\\.96 dB after the rotation$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-rotate-block",
+      "describe": "Section 2: with a scale per 64 values the gain on down_proj is under 1 dB (18.52 to 19.38)",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py rotate 2>&1",
+      "assert": {
+        "matches": "^down_proj +INT4, one scale per 64 +: +18\\.52 dB -> +19\\.38 dB after the rotation$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-ternary",
+      "describe": "Section 3: ternary rounding of q_proj leaves 4.54 dB against 18.82 dB for INT4 with block scales",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py ternary 2>&1",
+      "assert": {
+        "matches": "^q_proj +ternary, one scale = mean \\|w\\|: +4\\.54 dB, zeros 35\\.6%, INT4 per 64 for comparison 18\\.82 dB$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-ternary-bits",
+      "describe": "Section 3: naming one of three values takes 1.585 bits",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py ternary 2>&1",
+      "assert": {
+        "matches": "^bits to name one of three values: 1\\.585$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-codebook-2bit",
+      "describe": "Section 4: at 2.00 bits per weight a 4-weight codebook beats a 1-weight one (7.83 vs 9.24 dB)",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py codebook 2>&1",
+      "assert": {
+        "matches": "^4 value\\(s\\) per code, 256 codes: 2\\.00 bits per weight \\(\\+0\\.0204 for the codebook\\), +9\\.24 dB$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    },
+    {
+      "id": "m12-dd-codebook-4bit",
+      "describe": "Section 4: at 4.00 bits per weight a 2-weight codebook reaches 17.77 dB",
+      "run": "cd labs && .cache/qlora-0.51.0/.venv/bin/python -I m12/work/dd.py codebook 2>&1",
+      "assert": {
+        "matches": "^2 value\\(s\\) per code, 256 codes: 4\\.00 bits per weight \\(\\+0\\.0102 for the codebook\\), +17\\.77 dB$"
+      },
+      "hint": "Re-run the page's three seed commands from the labs folder so m12/work/dd.py is complete, then run the check's command again.",
+      "weight": 1
+    }
+  ]
+}

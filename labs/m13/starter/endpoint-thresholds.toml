@@ -1,0 +1,28 @@
+# Mei's ticket for the shared LLM endpoint: should the KV cache move from auto to fp8?
+# Written before any result is read. Declare it:
+#   uv run qk decide --declare m13/starter/endpoint-thresholds.toml --module m13 --brief shared-endpoint
+# Throughput is the objective (reported, and used to rank candidates that pass). It is not a gate.
+
+brief = "shared-endpoint"
+baseline = "qwen2.5-7b-kv-auto"
+alternatives = ["qwen2.5-7b-kv-fp8"]
+
+[[threshold]]
+# One field of 96 may be lost.
+metric = "exact_field"
+rule = "drop_at_most"
+value = 0.0105
+
+[[threshold]]
+# All 6 of 6 needles must still be found.
+metric = "needle_found"
+rule = "at_least"
+value = 1.0
+
+[[threshold]]
+# Mei's SLO for the busy hour of short questions: p95 time to first token, 32 at once, at most 2500 ms.
+metric = "ttft_ms"
+stat = "p95"
+slice = "conc:32/kind:short"
+rule = "at_most"
+value = 2500

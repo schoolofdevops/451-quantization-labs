@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "id": "m12-setup",
+      "describe": "The setup script finishes and the four artifacts have their pinned sizes and counts",
+      "run": "cd labs && bash m12/setup.sh 2>&1; echo \"exit $?\"; uv run python m12/verify.py setup 2>&1",
+      "assert": {
+        "matches": "^ok setup"
+      },
+      "hint": "Run bash m12/setup.sh from the labs folder. It needs uv and the llama.cpp tools on PATH and rebuilds nothing that is already correct. A different GGUF size means the file was converted from a folder with another name; delete m12/work/llm-q4_k_m.gguf and run it again."
+    },
+    {
+      "id": "m12-grids",
+      "describe": "Your decoder agrees with the kit on every code of the three float formats",
+      "run": "cd labs && uv run python m12/verify.py grids 2>&1",
+      "assert": {
+        "matches": "^ok grids"
+      },
+      "hint": "Open m12/starter/formats.py. Exponent field 0 is subnormal: no leading 1, and the exponent is 1 - bias. Run qk ref grid --impl m12/starter/formats.py to see the first code that differs."
+    },
+    {
+      "id": "m12-formats",
+      "describe": "Fourteen formats were measured on both tensors with the expected bits per value and error relations",
+      "run": "cd labs && uv run python m12/verify.py formats 2>&1",
+      "assert": {
+        "matches": "^ok formats"
+      },
+      "hint": "Run the Part B command again (qk ref formats ... --impl m12/starter/formats.py). Your two scale rules must agree with the reference before it records anything."
+    },
+    {
+      "id": "m12-ckpt-decode",
+      "describe": "The real NVFP4 and MXFP4 checkpoint tensors decode to the expected error",
+      "run": "cd labs && uv run python m12/verify.py ckpt-decode 2>&1",
+      "assert": {
+        "matches": "^ok ckpt-decode"
+      },
+      "hint": "Two E2M1 codes share a byte, low nibble first. The NVFP4 value is code x block scale / global scale. Run the Part B command with --decode m12/supplied/ckpt-l12-q_proj.npz."
+    },
+    {
+      "id": "m12-gguf-audit",
+      "describe": "The Q4_K_M file was audited on this CPU and the audit has stored, log and source-only rows",
+      "run": "cd labs && uv run python m12/verify.py gguf-audit 2>&1",
+      "assert": {
+        "matches": "^ok gguf-audit"
+      },
+      "hint": "Run the Part C audit: qk audit m12/work/llm-q4_k_m.gguf --device cpu --run --module m12. It needs llama-completion on PATH."
+    },
+    {
+      "id": "m12-metal-trace",
+      "describe": "The supplied Metal trace was read and its files match SHA256SUMS",
+      "run": "cd labs && uv run python m12/verify.py metal-trace 2>&1",
+      "assert": {
+        "matches": "^ok metal-trace"
+      },
+      "hint": "Run the second Part C command. If it says the tensor table does not match, rebuild the GGUF file with bash m12/setup.sh."
+    },
+    {
+      "id": "m12-onnx-audit",
+      "describe": "The INT8 CNN was audited and the profile shows integer kernels on the CPU provider",
+      "run": "cd labs && uv run python m12/verify.py onnx-audit 2>&1",
+      "assert": {
+        "matches": "^ok onnx-audit"
+      },
+      "hint": "Run the Part D audit of m12/supplied/cnn-int8-narrow.onnx at the default optimization level; the kit uses the CPU provider only."
+    },
+    {
+      "id": "m12-break",
+      "describe": "A MatMul that reads float8 directly is refused and leaves the audit folder unchanged",
+      "run": "cd labs && uv run python m12/verify.py break 2>&1",
+      "assert": {
+        "matches": "^ok break"
+      },
+      "hint": "MatMul has no float8 kernel in this runtime: the file loads only with layout = \"qdq\". This check runs m12/fixtures/fp8-layer-direct.toml and expects exit 2."
+    },
+    {
+      "id": "m12-fp8-layer",
+      "describe": "The FP8 layer in qdq layout was audited: float8 stored, float32 arithmetic",
+      "run": "cd labs && uv run python m12/verify.py fp8-layer 2>&1",
+      "assert": {
+        "matches": "^ok fp8-layer"
+      },
+      "hint": "Open m12/starter/fp8-layer.toml, change layout back to \"qdq\" and run the audit again."
+    },
+    {
+      "id": "m12-fp8-ckpt",
+      "describe": "The FP8 checkpoint was audited: float8 after the load, wider after one forward pass",
+      "run": "cd labs && uv run python m12/verify.py fp8-ckpt 2>&1",
+      "assert": {
+        "matches": "^ok fp8-ckpt"
+      },
+      "hint": "Run the Part E audit of m12/work/qwen2.5-0.5b-fp8-dynamic; it needs the llm-compressor environment that setup builds."
+    },
+    {
+      "id": "m12-matrix",
+      "describe": "The support matrix is valid and the printout adds your own audits",
+      "run": "cd labs && uv run python m12/verify.py matrix 2>&1",
+      "assert": {
+        "matches": "^ok matrix"
+      },
+      "hint": "Run the four audits of Parts C to E first, then qk audit --matrix --module m12."
+    },
+    {
+      "id": "m12-audit-report",
+      "describe": "report/audit.md has five headings, evidence classes and a verdict on every line",
+      "run": "cd labs && uv run python m12/verify.py audit-report 2>&1",
+      "assert": {
+        "matches": "^ok audit-report"
+      },
+      "hint": "Open m12/work/report/audit.md and replace each TODO with one verdict (runs-low-precision, runs-fallback, does-not-run or unknown) and the row it rests on."
+    },
+    {
+      "id": "m12-predictions",
+      "describe": "The three predictions have their observed values",
+      "run": "cd labs && uv run python m12/verify.py predictions 2>&1",
+      "assert": {
+        "matches": "^ok predictions"
+      },
+      "hint": "Record what you saw: qk predict m12-grid --observed \"...\" (and m12-four-bits, m12-widen)."
+    },
+    {
+      "id": "m12-work-complete",
+      "describe": "The module 12 work folder passes qk check",
+      "run": "cd labs && uv run python m12/verify.py work-complete 2>&1",
+      "assert": {
+        "matches": "^ok work-complete"
+      },
+      "hint": "Run qk check m12 and read the first FAIL line it prints."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "id": "m5-setup",
+      "describe": "The setup script finishes: the data is cached, the model matches its pin and both calibration sets are written",
+      "run": "cd labs && bash m5/setup.sh",
+      "assert": { "contains": "setup: module 5 is ready" },
+      "hint": "The first run needs a network connection once, for about 31 MB. Run it from the labs folder; it can be run again."
+    },
+    {
+      "id": "m5-reader",
+      "describe": "The completed reader hands the quantizer 200 balanced images, the largest input value 1.00",
+      "run": "cd labs && uv run python m5/solution/quantize.py m5/supplied/calib-balanced.npy m5/work/cnn-int8-static.onnx 2>/dev/null",
+      "assert": { "contains": "calibration: 200 images, largest input value 1.00" },
+      "hint": "In get_next, return one image per call as {\"image\": image} with image = self.images[i:i + 1], and return None when position equals len(self.images). The images in the .npy are already between 0 and 1, so do not divide them again."
+    },
+    {
+      "id": "m5-balanced-quality",
+      "describe": "On the balanced set the INT8 file passes the class rule (exit 0, no class more than 2 points under FP32) and its overall accuracy is within 0.005 of FP32 (0.8939), on the two machines the course tested",
+      "run": "cd labs && uv run qk measure quality m5/work/cnn-int8-static.onnx --module m5 --precision int8-static --data fashion-mnist --baseline shared/models/cnn-fp32.onnx --drop-at-most 0.02 2>&1; echo \"exit code: $?\"",
+      "assert": { "matches": "overall\\s+0\\.(88[89]|89\\d)\\d\\s+0\\.8939[\\s\\S]*PASS[\\s\\S]*exit code: 0" },
+      "hint": "Calibration and inference must see the same preprocessing: pixel values divided by 255, so between 0 and 1. Rebuild the file with the balanced set and run the quality command again."
+    },
+    {
+      "id": "m5-narrow-fails",
+      "describe": "The file calibrated on the darker set exits 1 and names coat as the worst class",
+      "run": "cd labs && uv run python m5/solution/quantize.py m5/supplied/calib-narrow.npy m5/work/cnn-int8-narrow.onnx >/dev/null 2>&1; uv run qk measure quality m5/work/cnn-int8-narrow.onnx --module m5 --precision int8-static --data fashion-mnist --baseline shared/models/cnn-fp32.onnx --drop-at-most 0.02 2>&1; echo \"exit code: $?\"",
+      "assert": { "matches": "worst class\\s+coat[\\s\\S]*exit code: 1" },
+      "hint": "This failure is expected: the darker set never shows a pixel above 0.50, so the file clips every brighter pixel. Build it from m5/supplied/calib-narrow.npy and keep the baseline and the 0.02 limit in the command."
+    },
+    {
+      "id": "m5-by-op",
+      "describe": "The INT8 file has QuantizeLinear and DequantizeLinear nodes around the same float operators",
+      "run": "cd labs && uv run qk measure size m5/work/cnn-int8-static.onnx --module m5 --precision int8-static --by-op",
+      "assert": { "matches": "DequantizeLinear\\s+[1-9]\\d*[\\s\\S]*QuantizeLinear\\s+[1-9]\\d*" },
+      "hint": "Run quantize.py on the balanced set first; the file must be written in the QDQ format with quant_format=QuantFormat.QDQ."
+    },
+    {
+      "id": "m5-smaller",
+      "describe": "The INT8 file is between 3.5 and 4.2 times smaller than the FP32 file",
+      "run": "cd labs && awk -v a=\"$(wc -c < shared/models/cnn-fp32.onnx | tr -d ' ')\" -v b=\"$(wc -c < m5/work/cnn-int8-static.onnx | tr -d ' ')\" 'BEGIN { r = a / b; if (r >= 3.5 && r <= 4.2) print \"ratio ok\"; else printf \"ratio off %.2f\\n\", r }'",
+      "assert": { "contains": "ratio ok" },
+      "hint": "Build m5/work/cnn-int8-static.onnx with quantize.py and the weight_type QuantType.QInt8 setting. A ratio outside 3.5 to 4.2 means the file is not the QDQ file with 8-bit weights: check quant_format=QuantFormat.QDQ and per_channel=True."
+    },
+    {
+      "id": "m5-latency-recorded",
+      "describe": "Latency was recorded for both precisions with 200 timed runs",
+      "run": "cd labs && jq -r 'select(.metric==\"latency_ms\") | \"\\(.artifact.name) n=\\(.stats.n)\"' m5/work/results.jsonl | sort -u",
+      "assert": { "matches": "cnn-fp32.onnx n=200[\\s\\S]*cnn-int8-static.onnx n=200" },
+      "hint": "Run the qk measure latency command of Part C for the FP32 file and for the INT8 file, with --module m5."
+    },
+    {
+      "id": "m5-class-records",
+      "describe": "Per-class accuracy is on record for at least three files",
+      "run": "cd labs && grep -c '\"class:' m5/work/results.jsonl",
+      "assert": { "matches": "^([3-9][0-9]|[0-9]{3,})$" },
+      "hint": "Run qk measure quality for the FP32 file, the balanced INT8 file and the darker INT8 file, all with --module m5."
+    },
+    {
+      "id": "m5-comparison",
+      "describe": "The comparison joins three files",
+      "run": "cd labs && uv run qk compare shared/models/cnn-fp32.onnx m5/work/cnn-int8-static.onnx m5/work/cnn-int8-narrow.onnx --module m5 >/dev/null 2>&1; jq -r '[.baseline] + .candidates | length' m5/work/report/comparison.json",
+      "assert": { "matches": "^3$" },
+      "hint": "Give qk compare the FP32 file first, then the two INT8 files, and measure size, latency and quality for each of them before."
+    },
+    {
+      "id": "m5-work-complete",
+      "describe": "The manifest, the recorded results and the prediction are in place",
+      "run": "cd labs && uv run qk check m5",
+      "assert": { "contains": "PASS" },
+      "hint": "Run uv run qk check m5 and read each FAIL line; it names the file and what is missing. The prediction is stored with qk predict m5-narrow-range --answer \"...\" before the darker file is measured."
+    }
+  ]
+}

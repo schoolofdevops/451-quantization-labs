@@ -1,0 +1,30 @@
+$ llama-perplexity -m gguf/qwen2.5-0.5b-instruct-f16.gguf -f wiki.test.raw -c 512 --chunks 40 -t 4 -dev none
+0.00.169.393 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.214.386 I cmn          init: llama threadpool init, n_threads = 4
+0.00.268.699 I 
+0.00.268.730 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.00.268.735 I perplexity: tokenizing the input ..
+0.00.449.781 I perplexity: tokenization took 181.043 ms
+0.00.449.828 I perplexity: calculating perplexity over 40 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.03.990.723 I perplexity: 3.54 seconds per pass - ETA 0.58 minutes
+[1]9.6594,[2]13.3329,[3]13.4062,[4]13.3020,[5]13.3928,[6]13.8425,[7]14.1843,[8]15.2120,[9]16.1609,[10]16.7484,[11]17.0082,[12]17.0976,[13]17.8569,[14]17.3167,[15]17.1876,[16]17.6438,[17]16.3871,[18]16.4756,[19]16.2906,[20]16.2749,[21]15.9482,[22]15.9654,[23]15.2683,[24]14.5749,[25]14.2832,[26]13.9152,[27]13.5322,[28]13.3177,[29]13.4492,[30]13.4529,[31]13.3117,[32]13.3504,[33]13.1380,[34]13.2543,[35]13.3847,[36]13.5549,[37]13.7974,[38]13.8905,[39]13.7048,[40]13.7568,
+0.43.104.154 I Final estimate: PPL = 13.7568 +/- 0.38939
+
+       43.14 real       169.27 user         2.20 sys
+          2731016192  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              210711  page reclaims
+                  33  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+              427540  involuntary context switches
+       3237072567240  instructions retired
+        619265546634  cycles elapsed
+          1657473640  peak memory footprint

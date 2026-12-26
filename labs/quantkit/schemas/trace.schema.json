@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "trace/1",
+  "type": "object",
+  "required": ["schema", "source", "runtime", "model", "precision", "cache", "slots", "context_per_slot", "unified",
+               "concurrency", "wall_s", "requests", "busy_slots_max", "server_metrics"],
+  "additionalProperties": true,
+  "properties": {
+    "schema": { "const": "trace/1" },
+    "source": { "enum": ["llama.cpp", "vllm-bench"] },
+    "runtime": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": { "name": { "type": "string" }, "version": { "type": ["string", "null"] }, "build": { "type": ["string", "null"] } }
+    },
+    "model": { "type": "string" },
+    "precision": { "type": "string" },
+    "cache": {
+      "type": "object",
+      "required": ["k", "v"],
+      "properties": { "k": { "type": "string" }, "v": { "type": "string" } }
+    },
+    "slots": { "type": ["integer", "null"] },
+    "context_per_slot": { "type": ["integer", "null"] },
+    "unified": { "type": ["boolean", "null"] },
+    "concurrency": { "type": "integer", "minimum": 1 },
+    "wall_s": { "type": "number", "exclusiveMinimum": 0 },
+    "busy_slots_max": { "type": ["integer", "null"] },
+    "server_metrics": { "type": ["object", "null"] },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "prompt_tokens", "output_tokens", "start_s", "first_token_s", "end_s", "ttft_ms",
+                     "itl_ms", "token_gaps_ms", "status", "error"],
+        "properties": {
+          "id": { "type": "integer" },
+          "kind": { "type": "string" },
+          "prompt_tokens": { "type": ["integer", "null"] },
+          "output_tokens": { "type": ["integer", "null"] },
+          "start_s": { "type": ["number", "null"] },
+          "first_token_s": { "type": ["number", "null"] },
+          "end_s": { "type": ["number", "null"] },
+          "ttft_ms": { "type": ["number", "null"] },
+          "itl_ms": { "type": ["number", "null"] },
+          "token_gaps_ms": { "type": ["array", "null"], "items": { "type": "number" } },
+          "status": { "enum": ["ok", "rejected", "error"] },
+          "error": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

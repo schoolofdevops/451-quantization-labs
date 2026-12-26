@@ -1,0 +1,7 @@
+# Eight runs, one change at a time: two weight files, two cache types, a short and a long context.
+weights = ["m11/work/llm-q8_0.gguf", "m11/work/llm-q4_k_m.gguf"]
+cache = ["f16", "q8_0"]
+context = [512, 32768]
+flash_attn = "auto"
+threads = 4
+repetitions = 3

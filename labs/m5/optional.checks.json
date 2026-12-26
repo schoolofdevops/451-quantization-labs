@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "m5-recipe",
+      "describe": "The recipe has the three headings Data, Method and Evidence",
+      "run": "cd labs && grep -c -E '^#+ (Data|Method|Evidence)$' m5/work/report/recipe.md",
+      "assert": { "matches": "^3$" },
+      "hint": "Write m5/work/report/recipe.md with one heading each for Data, Method and Evidence (a line starting with ## and the word)."
+    },
+    {
+      "id": "m5-profile-integer-kernels",
+      "describe": "The profile of the INT8 file lists QLinearConv and QGemm",
+      "run": "cd labs && uv run qk measure latency m5/work/cnn-int8-static.onnx --module m5 --precision int8-static --profile",
+      "assert": { "matches": "QGemm[\\s\\S]*QLinearConv|QLinearConv[\\s\\S]*QGemm" },
+      "hint": "Add --profile to the latency command and run it on the INT8 file built with quant_format=QuantFormat.QDQ."
+    },
+    {
+      "id": "m5-coat-row",
+      "describe": "The completed confusion script prints the coat row, which sums to 1000 images; the two largest counts, coats called pullover and coats called coat, are each between 350 and 499",
+      "run": "cd labs && uv run qk measure quality m5/work/cnn-int8-narrow.onnx --module m5 --precision int8-static --data fashion-mnist --json > m5/work/report/narrow-quality.json && uv run python m5/solution/confusion.py m5/work/report/narrow-quality.json coat",
+      "assert": { "matches": "true class coat: 1000 images(?=[\\s\\S]*\\n  called pullover\\s+(3[5-9]\\d|4\\d\\d)\\n)(?=[\\s\\S]*\\n  called coat\\s+(3[5-9]\\d|4\\d\\d)\\n)" },
+      "hint": "Print one line for every predicted class with a non-zero count, largest count first: sorted(enumerate(row), key=lambda pair: -pair[1])."
+    }
+  ]
+}

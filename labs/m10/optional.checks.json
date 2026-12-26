@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "id": "m10-opt-nf4",
+      "describe": "The solution codebook is within 1e-6 of the paper's Appendix E list and has 7 negative values, one zero and 8 positive; nf4 and int4 records with slice block:64 exist; NF4's SQNR is above the integer grid's (20.56 against 18.82 dB here)",
+      "run": "cd labs && uv run python m10/verify.py opt-nf4 2>&1",
+      "assert": {
+        "matches": "^ok opt-nf4"
+      },
+      "hint": "Write m10/starter/nf4.py, then run uv run qk ref nf4 m10/supplied/q_proj-l12.npz --impl m10/starter/nf4.py --module m10 (run bash m10/get-qlora.sh first for the tensor file). The positive side uses linspace(offset, 0.5, 9) and the negative side linspace(offset, 0.5, 8)."
+    },
+    {
+      "id": "m10-opt-nf4-bnb",
+      "describe": "m10/work/nf4-bnb.npz exists; bitsandbytes' NF4 error is within 1% of the NumPy NF4 error; the double-quantized error is larger; the second-level constants are uint8 in blocks of 256",
+      "run": "cd labs && uv run python m10/verify.py opt-nf4-bnb 2>&1",
+      "assert": {
+        "matches": "^ok opt-nf4-bnb"
+      },
+      "hint": "Run .cache/qlora-0.51.0/.venv/bin/python -I m10/nf4_bnb.py m10/supplied/q_proj-l12.npz m10/work/nf4-bnb.npz. Not yet run on Linux x86-64."
+    },
+    {
+      "id": "m10-opt-adapter-count",
+      "describe": "Rank 16 on all linear layers trains exactly 8,798,208 parameters and rank 8 exactly 4,399,104 (fixed by the model's shapes); every B matrix starts at zero",
+      "run": "cd labs && uv run python m10/verify.py opt-adapter-count 2>&1",
+      "assert": {
+        "matches": "^ok opt-adapter-count"
+      },
+      "hint": "Run .cache/qlora-0.51.0/.venv/bin/python -I m10/adapter_count.py --rank 8 16 64. It loads the float32 model, about 3.5 GB peak memory on the course machine."
+    },
+    {
+      "id": "m10-opt-merge-trace",
+      "describe": "The supplied trace's records match the sha256 of its manifest; comparison-supplied.json holds loss rows with evidence supplied-trace",
+      "run": "cd labs && uv run python m10/verify.py opt-merge-trace 2>&1",
+      "assert": {
+        "matches": "^ok opt-merge-trace"
+      },
+      "hint": "Run uv run qk compare --records m10/supplied/traces/qlora-cpu/results.jsonl --module m10. If the hash does not match, download the supplied files again."
+    },
+    {
+      "id": "m10-opt-merge-toy",
+      "describe": "qk ref merge records exist for the three ratios; the float merge is exact; the requantized merge is further from the exact sum at ratio 0.018 than at ratio 1",
+      "run": "cd labs && uv run python m10/verify.py opt-merge-toy 2>&1",
+      "assert": {
+        "matches": "^ok opt-merge-toy"
+      },
+      "hint": "Run uv run qk ref merge m10/supplied/q_proj-l12.npz --delta-ratio 0.018 0.1 1 --module m10."
+    },
+    {
+      "id": "m10-opt-checkpoint",
+      "describe": "qat-note.md has a non-empty '## Which experiment first' section (the wording is not checked)",
+      "run": "cd labs && uv run python m10/verify.py opt-checkpoint 2>&1",
+      "assert": {
+        "matches": "^ok opt-checkpoint"
+      },
+      "hint": "Add the heading Which experiment first to m10/work/report/qat-note.md and write two or three sentences under it."
+    },
+    {
+      "id": "m10-opt-gpu-trace",
+      "describe": "The supplied GPU trace matches its SHA256SUMS and its records name its manifest; comparison-supplied-l4.json holds loss and exact_field rows with evidence supplied-trace (skipped while the folder holds no capture)",
+      "run": "cd labs && uv run python m10/verify.py opt-gpu-trace 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-gpu-trace"
+      },
+      "hint": "Run uv run qk compare --records m10/supplied/traces/qlora-l4/results.jsonl --module m10 --comparison-name comparison-supplied-l4.json. If a checksum fails, copy m10/supplied/traces/qlora-l4 again from the labs repository."
+    }
+  ]
+}

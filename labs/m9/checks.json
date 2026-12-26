@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "id": "m9-setup",
+      "describe": "Setup finishes; the checkpoint and the wiki train text are the pinned downloads (exact sha256); the layer file holds W 896 x 896 and four input sets of 1,000 to 4,096 rows",
+      "run": "cd labs && bash m9/setup.sh 2>&1; echo \"exit $?\"; uv run python m9/verify.py setup 2>&1",
+      "assert": {
+        "matches": "setup: module 9 is ready[\\s\\S]*exit 0[\\s\\S]*ok setup"
+      },
+      "hint": "Run bash m9/setup.sh from the labs folder; it resumes and rewrites nothing that is already correct. This check asserts exact values: model.safetensors and wiki.train.raw are pinned downloads, so a different sha256 means a damaged download (delete .cache/models/qwen2.5-0.5b-instruct or .cache/text/wiki.train.raw and run setup again), and W is 896 x 896 because that is the model's layer."
+    },
+    {
+      "id": "m9-two-input",
+      "describe": "The solution's GPTQ gives weights [0, 1] on the two-input example and rounding gives [0, 0]; GPTQ's output error is below a fifth of rounding's, and rounding's equals the output variance within 1%",
+      "run": "cd labs && uv run python m9/verify.py two-input 2>&1",
+      "assert": {
+        "matches": "^ok two-input"
+      },
+      "hint": "Subtract the rounding error from the columns after the current one, scaled by the Cholesky factor: w[:, j:] -= np.outer(err, u[j, j:]). The weights are integers, so this check asserts them exactly; the error values are asserted as relations only."
+    },
+    {
+      "id": "m9-methods-invoice",
+      "describe": "Fitted on invoice text: GPTQ's weight error is larger than rounding's; its held-out invoice SQNR is at least 5 dB above rounding's and its held-out wiki SQNR is below; AWQ is not more than 0.5 dB below rounding on invoice prompts; rounding is between 17 and 23 dB",
+      "run": "cd labs && uv run python m9/verify.py methods-invoice 2>&1",
+      "assert": {
+        "matches": "^ok methods-invoice"
+      },
+      "hint": "Run uv run qk ref methods m9/supplied/layer-acts.npz --fit invoice --impl m9/starter/methods.py --module m9. The activations come from a torch forward pass, so the digits can differ on another operating system or processor (untested there); the order of the rows and the size of the gaps are what this check asserts. If one margin fails by a small amount on your machine, print the table and compare the gaps with the page before changing code."
+    },
+    {
+      "id": "m9-float-check",
+      "describe": "The solution's apply_scale gives a relative difference below 1e-9; the broken fixture makes qk ref methods exit 1 with 'float check failed' and write no AWQ record",
+      "run": "cd labs && uv run python m9/verify.py float-check 2>&1",
+      "assert": {
+        "matches": "^ok float-check"
+      },
+      "hint": "Multiply the weight by s and divide the input by s: return w * s, x / s. The exit code 1 for the broken fixture is exact; no model is involved."
+    },
+    {
+      "id": "m9-methods-wiki",
+      "describe": "Fitted on wiki text: GPTQ is at least 5 dB below the invoice-fitted GPTQ on held-out invoice prompts; rounding's records are the same for both fits",
+      "run": "cd labs && uv run python m9/verify.py methods-wiki 2>&1",
+      "assert": {
+        "matches": "^ok methods-wiki"
+      },
+      "hint": "Run uv run qk ref methods m9/supplied/layer-acts.npz --fit wiki --impl m9/starter/methods.py --module m9. Rounding reads no activations, so its weight error and its held-out records must be identical for both fits (the fit-set column is excluded: it scores a different text)."
+    },
+    {
+      "id": "m9-smooth",
+      "describe": "SmoothQuant at alpha 0.5 raises the W8A8 SQNR above the unsmoothed value and cuts the activation ratio to less than half",
+      "run": "cd labs && uv run python m9/verify.py smooth 2>&1",
+      "assert": {
+        "matches": "^ok smooth"
+      },
+      "hint": "Run uv run qk ref smooth m9/supplied/layer-acts.npz --alpha 0.5 --module m9."
+    },
+    {
+      "id": "m9-predictions",
+      "describe": "Both core predictions have an observed value",
+      "run": "cd labs && uv run python m9/verify.py predictions m9-weight-error m9-wiki-calibration 2>&1",
+      "assert": {
+        "matches": "^ok predictions"
+      },
+      "hint": "Run qk predict with --observed for m9-weight-error and for m9-wiki-calibration, with what you measured."
+    },
+    {
+      "id": "m9-comparison-note",
+      "describe": "The comparison holds three methods x two calibration texts, all simulated; method-note.md has the five headings and a non-empty Recommendation",
+      "run": "cd labs && uv run python m9/verify.py comparison-note 2>&1",
+      "assert": {
+        "matches": "^ok comparison-note"
+      },
+      "hint": "Run uv run qk compare --layer layer12.q_proj --module m9, then write m9/work/report/method-note.md with the five headings from the page."
+    },
+    {
+      "id": "m9-work-complete",
+      "describe": "qk check m9 passes",
+      "run": "cd labs && uv run qk check m9 2>&1; echo \"exit $?\"",
+      "assert": {
+        "matches": "PASS[\\s\\S]*exit 0"
+      },
+      "hint": "Read the FAIL lines qk check prints; each names the command that produces what is missing."
+    }
+  ]
+}

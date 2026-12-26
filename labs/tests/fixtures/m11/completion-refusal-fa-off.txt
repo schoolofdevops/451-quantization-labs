@@ -1,0 +1,4 @@
+0.00.403.986 E llama_init_from_model: quantized V cache requires flash_attn to be enabled
+0.00.403.987 E cmn  common_init_: failed to create context with model '../../../../labs/m8/work/llm-q4_k_m.gguf'
+0.00.403.987 E cmn  common_init_: failed to create context with model '../../../../labs/m8/work/llm-q4_k_m.gguf'
+0.00.403.988 E llama_completion: error: unable to create context

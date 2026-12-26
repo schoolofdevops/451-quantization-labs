@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "id": "m1-pins",
+      "describe": "The environment runs and the classifier revision is pinned",
+      "run": "cd labs && uv run qk pins",
+      "assert": { "contains": "0b6928efcb76139cae2c6881d49cda67fe119f42" },
+      "hint": "Run the command from the labs folder. If uv is missing, see the Environment page."
+    },
+    {
+      "id": "m1-setup",
+      "describe": "The setup script finishes",
+      "run": "cd labs && bash m1/setup.sh",
+      "assert": { "contains": "setup: module 1 is ready" },
+      "hint": "The download needs a network connection and about 335 MB of disk."
+    },
+    {
+      "id": "m1-fp32-file",
+      "describe": "The FP32 model file is complete",
+      "run": "cd labs && wc -c < .cache/models/classifier/onnx/model.onnx",
+      "assert": { "matches": "^\\s*267955711\\s*$" },
+      "hint": "Delete labs/.cache/models/classifier and run bash m1/setup.sh again."
+    },
+    {
+      "id": "m1-int8-file",
+      "describe": "The INT8 model file is complete",
+      "run": "cd labs && wc -c < .cache/models/classifier/onnx/model_int8.onnx",
+      "assert": { "matches": "^\\s*67370466\\s*$" },
+      "hint": "Delete labs/.cache/models/classifier and run bash m1/setup.sh again."
+    }
+  ]
+}

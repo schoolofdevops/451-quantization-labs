@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "id": "m7-setup",
+      "describe": "The setup script finishes, the regressed file is 216,610 bytes and the tuning set holds 200 images of each class",
+      "run": "cd labs && bash m7/setup.sh 2>&1; echo \"bytes $(wc -c < m7/supplied/cnn-int8-narrow.onnx | tr -d ' ') tuning $(uv run python -c \"import numpy as np; d=np.load('m7/supplied/tuning.npz'); c=np.bincount(d['labels']); print(len(d['labels']), c.min(), c.max())\")\"",
+      "assert": {
+        "matches": "setup: module 7 is ready[\\s\\S]*bytes 216610 tuning 2000 200 200"
+      },
+      "hint": "Run bash m7/setup.sh from the labs folder. The first run needs a network connection once if module 5 was skipped (about 31 MB); it can be run again."
+    },
+    {
+      "id": "m7-incident",
+      "describe": "The regressed file fails the class rule: coat is the worst class, below 0.5 (FP32: 0.8480), and the command exits 1",
+      "run": "cd labs && uv run qk measure quality m7/supplied/cnn-int8-narrow.onnx --module m7 --precision int8-static --data fashion-mnist --baseline shared/models/cnn-fp32.onnx --drop-at-most 0.02 2>&1; echo \"exit code: $?\"",
+      "assert": {
+        "matches": "coat\\s+0\\.[34]\\d*\\s+0\\.8480[\\s\\S]*worst class\\s+coat[\\s\\S]*exit code: 1"
+      },
+      "hint": "This failure is the incident, and it is expected. Run qk manifest init first, then qk measure quality on m7/supplied/cnn-int8-narrow.onnx with --drop-at-most 0.02."
+    },
+    {
+      "id": "m7-first-divergent",
+      "describe": "qk diff-layers names the model input image as the first tensor below 20 dB and exits 1",
+      "run": "cd labs && uv run qk diff-layers shared/models/cnn-fp32.onnx m7/supplied/cnn-int8-narrow.onnx --module m7 2>&1; echo \"exit code: $?\"",
+      "assert": {
+        "matches": "FAIL  first tensor below 20 dB: image \\(read by /0/Conv\\)[\\s\\S]*exit code: 1"
+      },
+      "hint": "Run qk manifest init with the three --tuning-split, --tuning-count and --tuning-selection flags first: diff-layers reads the tuning images the manifest names."
+    },
+    {
+      "id": "m7-clip-check",
+      "describe": "The completed clip_check.py prints a range ending at 0.500 and puts coat first among the clipped classes, with 40 to 49 percent of its pixels above the range",
+      "run": "cd labs && out=$(uv run python m7/solution/clip_check.py m7/supplied/cnn-int8-narrow.onnx); echo \"$out\" | head -n 1; echo \"$out\" | tail -n +3 | sort -k2 -nr | head -n 1",
+      "assert": {
+        "matches": "cover 0\\.000 to 0\\.500[\\s\\S]*coat\\s+4\\d\\.\\d%"
+      },
+      "hint": "The top of the range is scale * (255 - zero_point), read from image_scale and image_zero_point in the file. Count pixels above it with images.reshape(len(images), -1) > top, for all images and for each class."
+    },
+    {
+      "id": "m7-entropy-same-file",
+      "describe": "The Entropy run on the dark set wrote a file with the same sha256 as the regressed file",
+      "run": "cd labs && [ \"$(shasum -a 256 < m7/work/cnn-int8-entropy.onnx)\" = \"$(shasum -a 256 < m7/supplied/cnn-int8-narrow.onnx)\" ] && echo same-file || echo different-file",
+      "assert": {
+        "contains": "same-file"
+      },
+      "hint": "Run m7/starter/requantize.py on m7/supplied/calib-narrow.npy with --method entropy and write m7/work/cnn-int8-entropy.onnx."
+    },
+    {
+      "id": "m7-name-check",
+      "describe": "The completed requantize.py refuses a name that is not a node: --exclude image exits 2",
+      "run": "cd labs && uv run python m7/solution/requantize.py m7/supplied/calib-narrow.npy m7/work/check-scratch.onnx --exclude image 2>&1; echo \"exit code: $?\"",
+      "assert": {
+        "matches": "not a node in this model: image[\\s\\S]*exit code: 2"
+      },
+      "hint": "quantize_static ignores names it cannot find. Collect {n.name for n in onnx.load(MODEL).graph.node}, and exit 2 when a name in args.exclude is not in it. Node names look like /0/Conv."
+    },
+    {
+      "id": "m7-one-layer",
+      "describe": "cnn-int8-skip1.onnx keeps /0/Conv in float and has its accuracy recorded overall and per class, next to the FP32 file's",
+      "run": "cd labs && uv run qk diff-layers shared/models/cnn-fp32.onnx m7/work/cnn-int8-skip1.onnx --module m7 2>&1 | grep 'layers left'; jq -s -r '(map(select(.artifact.name==\"cnn-fp32.onnx\" and .metric==\"accuracy\"))|map({(.slice//\"overall\"):.value})|add) as $f | (map(select(.artifact.name==\"cnn-int8-skip1.onnx\" and .metric==\"accuracy\"))|map({(.slice//\"overall\"):.value})|add) as $s | \"overall \\($s.overall) failing \\([$s|to_entries[]|select(.key|startswith(\"class:\"))|select(($f[.key]-.value)>0.02)]|length)\"' m7/work/results.jsonl",
+      "assert": {
+        "matches": "layers left in float: /0/Conv\\s+overall 0\\.(8[5-9]|9)\\d* failing \\d+"
+      },
+      "hint": "Exclude the node /0/Conv, not the tensor image, then measure the file with qk measure quality --module m7. Measure the FP32 file first: the check compares each class with it. The check prints how many classes are more than 2 points below float; on the course machine that count is 2, and a different processor can give a different count."
+    },
+    {
+      "id": "m7-repairs",
+      "describe": "The two-convolution file is 227,517 bytes and passes the class rule, and the recalibrated file passes it too, within 0.005 of the FP32 accuracy 0.8939, with every tensor at or above 20 dB",
+      "run": "cd labs && echo \"skip2 bytes $(wc -c < m7/work/cnn-int8-skip2.onnx | tr -d ' ')\"; for f in skip2 recal; do uv run qk measure quality m7/work/cnn-int8-$f.onnx --module m7 --precision int8-static --data fashion-mnist --baseline shared/models/cnn-fp32.onnx --drop-at-most 0.02 >/dev/null 2>&1; echo \"$f exit $?\"; done; uv run qk diff-layers shared/models/cnn-fp32.onnx m7/work/cnn-int8-recal.onnx --module m7 >/dev/null 2>&1; echo \"layers exit $?\"; jq -s -r '(map(select(.artifact.name==\"cnn-int8-recal.onnx\" and .metric==\"accuracy\"))|map({(.slice//\"overall\"):.value})|add) as $r | if (($r.overall - 0.8939)|fabs) < 0.005 then \"recal ok\" else \"recal off \\($r.overall)\" end' m7/work/results.jsonl",
+      "assert": {
+        "matches": "skip2 bytes 227517[\\s\\S]*skip2 exit 0[\\s\\S]*recal exit 0[\\s\\S]*layers exit 0[\\s\\S]*recal ok"
+      },
+      "hint": "Exclude /0/Conv and /3/Conv together for cnn-int8-skip2.onnx on the dark set. Build cnn-int8-recal.onnx from m7/supplied/calib-balanced.npy with no --exclude."
+    },
+    {
+      "id": "m7-comparison",
+      "describe": "The comparison joins five files, each with an entry for its float layers, and each file has a latency record of 200 runs",
+      "run": "cd labs && uv run qk compare shared/models/cnn-fp32.onnx m7/supplied/cnn-int8-narrow.onnx m7/work/cnn-int8-skip1.onnx m7/work/cnn-int8-skip2.onnx m7/work/cnn-int8-recal.onnx --module m7 >/dev/null 2>&1; echo \"files $(jq '[.baseline]+.candidates|length' m7/work/report/comparison.json) float layers $(jq '.float_layers|length' m7/work/report/comparison.json) latency $(jq -s '[.[]|select(.metric==\"latency_ms\" and .stats.n==200)|.artifact.name]|unique|length' m7/work/results.jsonl)\"",
+      "assert": {
+        "contains": "files 5 float layers 5 latency 5"
+      },
+      "hint": "Measure size and latency (qk measure size and qk measure latency, with --module m7) for the FP32 file and the four INT8 files, then give qk compare the FP32 file first."
+    },
+    {
+      "id": "m7-work-complete",
+      "describe": "The manifest with its tuning set, the records, both predictions and the incident report are in place",
+      "run": "cd labs && uv run qk check m7 2>&1; echo \"exit code: $?\"",
+      "assert": {
+        "matches": "PASS[\\s\\S]*exit code: 0"
+      },
+      "hint": "Run uv run qk check m7 and read each FAIL line. The report is m7/work/report/incident-report.md with the headings First divergent layer, Affected class, Evidence, Fixes tried and Fix chosen, and a line of text under each. The predictions are stored with qk predict m7-first-divergent and m7-one-layer."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "run/1",
+  "type": "object",
+  "required": ["schema", "arm", "seed", "bits", "granularity", "act_bits", "updates", "examples", "batch", "lr",
+               "optimizer", "threads", "data_order_sha256", "start_weights_sha256", "trained_weights_sha256",
+               "train_wall_s", "state", "packing_format", "prepared_layers", "test_images_sha256",
+               "prediction_count", "runtime"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "run/1" },
+    "arm": { "enum": ["float", "float-ft", "ptq", "ftptq", "qat"] },
+    "seed": { "type": ["integer", "null"] },
+    "bits": { "type": ["integer", "null"], "minimum": 2, "maximum": 8 },
+    "granularity": { "type": ["string", "null"] },
+    "act_bits": { "type": ["integer", "null"] },
+    "updates": { "type": "integer", "minimum": 0 },
+    "examples": { "type": "integer", "minimum": 0 },
+    "batch": { "type": "integer", "minimum": 1 },
+    "lr": { "type": "number" },
+    "optimizer": { "type": "string" },
+    "threads": { "type": "integer", "minimum": 1 },
+    "data_order_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+    "start_weights_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "trained_weights_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "train_wall_s": { "type": ["number", "null"] },
+    "state": { "enum": ["float", "prepared", "converted"] },
+    "packing_format": { "type": ["string", "null"] },
+    "prepared_layers": {
+      "type": "array",
+      "items": { "type": "array", "items": [{ "type": "integer" }, { "type": "string" }], "minItems": 2, "maxItems": 2 }
+    },
+    "test_images_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "prediction_count": { "type": "integer", "minimum": 0 },
+    "runtime": {
+      "type": "object",
+      "required": ["torch", "torchao", "engine"],
+      "additionalProperties": false,
+      "properties": {
+        "torch": { "type": "string" },
+        "torchao": { "type": "string" },
+        "engine": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "allOf": [
+    { "if": { "properties": { "arm": { "enum": ["float-ft", "ftptq", "qat"] } } },
+      "then": { "properties": { "seed": { "type": "integer" } } } },
+    { "if": { "properties": { "arm": { "enum": ["ptq", "ftptq", "qat"] } } },
+      "then": { "properties": { "bits": { "type": "integer" }, "granularity": { "type": "string" },
+                                "act_bits": { "type": "integer" }, "packing_format": { "type": "string" } } } }
+  ]
+}

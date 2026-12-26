@@ -1,0 +1,7 @@
+# The break: MatMul reads the float8 weight and a float8 input, so the arithmetic stays in 8 bits.
+weights = "m12/supplied/layer12.npz"
+key = "q_proj"
+store = "float8e4m3fn"
+scale = "per-tensor"
+layout = "direct"
+opset = 19

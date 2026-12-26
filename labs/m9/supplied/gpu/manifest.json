@@ -1,0 +1,92 @@
+{
+  "schema": "trace-manifest/1",
+  "kind": "supplied-trace",
+  "gpu": "NVIDIA L4",
+  "driver": "580.196.07",
+  "memory_total": "23034 MiB",
+  "torch": "2.15.0",
+  "cuda": "13.2",
+  "llm_compressor": "0.16.0",
+  "transformers": "5.27.1",
+  "image": "common-cu129-ubuntu-2204-nvidia-580-v20261215",
+  "captured": "2026-12-25",
+  "vllm": "0.35.0",
+  "machine_type": "g2-standard-8",
+  "zone": "us-central1-a",
+  "checkpoint": "qwen2.5-0.5b-instruct",
+  "seeds": {
+    "calibration_invoice": 9001,
+    "calibration_wiki": 9002,
+    "vllm": 451
+  },
+  "calibration_sha256": {
+    "invoice-128": "807be18ba0608e3765e528c87ea15dd486dd0a13fa509010adb76db148c1c90b",
+    "invoice-32": "5ffe1633eb4a27a59e074e63431fed5ed1ebcf03b55f8f0025469fef4e4152a5",
+    "wiki-128": "8836d5a460e90e0868f764906c6fc049cc391017daa768751dbbb72ada90aa30"
+  },
+  "runs": {
+    "awq-inv128": {
+      "method": "awq",
+      "calibration": "invoice",
+      "samples": 128,
+      "seconds": 147,
+      "peak_gpu_bytes": 1300881920,
+      "main_device": "cuda:0",
+      "model_sha256": "5ae15d3983bc6801afd9ed777c349881992d3566b4df21b82a5c6ff2d151bc11"
+    },
+    "awq-wiki128": {
+      "method": "awq",
+      "calibration": "wiki",
+      "samples": 128,
+      "seconds": 166,
+      "peak_gpu_bytes": 1671052800,
+      "main_device": "cuda:0",
+      "model_sha256": "06bf60e152f96d2cc1d773c283e180d9174c49cd14fd4c854215a137b7126f29"
+    },
+    "gptq-inv128": {
+      "method": "gptq",
+      "calibration": "invoice",
+      "samples": 128,
+      "seconds": 26,
+      "peak_gpu_bytes": 1226837504,
+      "main_device": "cuda:0",
+      "model_sha256": "b96531617ba3ac601f5b8284d237e82b7203f31b912f1e4b398420c5d7da7a0f"
+    },
+    "gptq-inv128-r2": {
+      "method": "gptq",
+      "calibration": "invoice",
+      "samples": 128,
+      "seconds": 26,
+      "peak_gpu_bytes": 1226837504,
+      "main_device": "cuda:0",
+      "model_sha256": "b96531617ba3ac601f5b8284d237e82b7203f31b912f1e4b398420c5d7da7a0f"
+    },
+    "gptq-inv32": {
+      "method": "gptq",
+      "calibration": "invoice",
+      "samples": 32,
+      "seconds": 14,
+      "peak_gpu_bytes": 1226837504,
+      "main_device": "cuda:0",
+      "model_sha256": "64c4bccf4a524508d2521936f1d493ecdcaeec3c0b87b89a1810e898c6b93abc"
+    },
+    "gptq-wiki128": {
+      "method": "gptq",
+      "calibration": "wiki",
+      "samples": 128,
+      "seconds": 28,
+      "peak_gpu_bytes": 1226837504,
+      "main_device": "cuda:0",
+      "model_sha256": "deb466d894b42c4bdc1126bbba454ca27fd2b57336ab37c9810664d41a3f7730"
+    },
+    "rtn": {
+      "method": "rtn",
+      "calibration": "invoice",
+      "samples": 32,
+      "seconds": 7,
+      "peak_gpu_bytes": 1226837504,
+      "main_device": "cuda:0",
+      "model_sha256": "4f2e74a553ea80412c22dc53c086dc86ce0fc8ae76c79a64c4496572252338ba"
+    }
+  }
+}

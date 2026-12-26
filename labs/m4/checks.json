@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "id": "m4-setup",
+      "describe": "The setup script finishes and the real layer with one input is in place",
+      "run": "cd labs && bash m4/setup.sh",
+      "assert": { "contains": "setup: module 4 is ready" },
+      "hint": "The first run needs a network connection and about 335 MB of disk. Run it from the labs folder."
+    },
+    {
+      "id": "m4-per-channel",
+      "describe": "One scale per output channel gives 4 scales and row 0 its full range of codes",
+      "run": "cd labs && uv run python m4/solution/scales_try.py",
+      "assert": { "matches": "one scale per channel: 4 scale\\(s\\)[^\\n]*\\n  channel 0  codes   2  -1   0   7   0   1  -2   0" },
+      "hint": "In scales_try.py the per-channel scales are np.abs(W).max(axis=1, keepdims=True) / QMAX: axis 1 runs along a row."
+    },
+    {
+      "id": "m4-metadata-counted",
+      "describe": "A scale for every weight is reported at 144 bytes, more than FP32",
+      "run": "cd labs && uv run python m4/solution/sweep_try.py",
+      "assert": { "matches": "per-group\\s+1\\s+144\\s" },
+      "hint": "sweep_granularity returns metadata_bytes = scale_count * SCALE_BYTES, and sweep_try.py adds it to payload_bytes."
+    },
+    {
+      "id": "m4-two-batches",
+      "describe": "The per-channel row shows 32 bytes, its weight error and its output error on both input batches",
+      "run": "cd labs && uv run python m4/solution/sweep_try.py",
+      "assert": { "matches": "per-channel\\s+8\\s+32\\s+0\\.01110\\s+0\\.17051\\s+0\\.02343" },
+      "hint": "The second batch is np.roll(X, 1, axis=1), swept with the same bits and group sizes as the first."
+    },
+    {
+      "id": "m4-agrees-with-reference",
+      "describe": "The completed grouping functions agree with the kit's reference on all nine cases",
+      "run": "cd labs && uv run qk ref verify m4/solution/granularity.py",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk ref verify on your own file and read each FAIL line; it names the case and what differs."
+    },
+    {
+      "id": "m4-budget",
+      "describe": "On the real layer, group size 128 has the lowest output error within 320000 bytes",
+      "run": "cd labs && uv run qk ref sweep m4/supplied/classifier-layer.npz --bits 4 --groups tensor channel 256 128 64 32 16 8 --budget 320000 --impl m4/solution/granularity.py",
+      "assert": { "contains": "lowest output_mse within budget: group size 128 (313344 bytes)" },
+      "hint": "Give the eight group sizes in the order of the page and the budget as --budget 320000. If the file is missing, run bash m4/setup.sh again."
+    },
+    {
+      "id": "m4-work-complete",
+      "describe": "Manifest, recorded results and the prediction are in place",
+      "run": "cd labs && uv run qk check m4",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk check m4 and read each FAIL line; it names the file and what is missing."
+    },
+    {
+      "id": "m4-sweep-recorded",
+      "describe": "The output error of every setting of the sweep was recorded",
+      "run": "cd labs && grep -c output_mse m4/work/results.jsonl",
+      "assert": { "matches": "^[1-9][0-9]*$" },
+      "hint": "Run the qk ref sweep command of Part C with --module m4."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+(EngineCore pid=8332) INFO 12-25 11:28:39 [utils.py:415] Backends selected for TransformersForCausalLM (Qwen/Qwen2.5-0.5B-Instruct):
+(EngineCore pid=8332) INFO 12-25 11:28:39 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=8332) INFO 12-25 11:28:39 [utils.py:415]   attention |    24 | FLASH_ATTN               | model.layers.[0-23].self_attn.attn
+(EngineCore pid=8332) INFO 12-25 11:28:39 [utils.py:415]   linear    |    98 | unquantized [w=bfloat16] | model.embed_tokens, model.layers.[0-23].self_attn.{o_proj,qkv_proj}, model.layers.[0-23].mlp.{down_proj,gate_up_proj}, lm_head

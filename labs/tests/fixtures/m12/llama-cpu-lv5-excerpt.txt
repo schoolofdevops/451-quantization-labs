@@ -1,0 +1,113 @@
+0.00.036.245 I ggml_metal_device_init: GPU name:   MTL0 (Apple M4)
+0.00.065.156 I llama_model_loader: - type  f32:  121 tensors
+0.00.065.157 I llama_model_loader: - type q5_0:  132 tensors
+0.00.065.157 I llama_model_loader: - type q8_0:   13 tensors
+0.00.065.157 I llama_model_loader: - type q4_K:   12 tensors
+0.00.065.157 I llama_model_loader: - type q6_K:   12 tensors
+0.00.104.735 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+0.00.104.747 D load_tensors: layer   0 assigned to device CPU, is_swa = 0
+0.00.104.747 D load_tensors: layer   1 assigned to device CPU, is_swa = 0
+0.00.104.747 D load_tensors: layer   2 assigned to device CPU, is_swa = 0
+0.00.104.747 D load_tensors: layer   3 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer   4 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer   5 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer   6 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer   7 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer   8 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer   9 assigned to device CPU, is_swa = 0
+0.00.104.748 D load_tensors: layer  10 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  11 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  12 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  13 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  14 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  15 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  16 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  17 assigned to device CPU, is_swa = 0
+0.00.104.749 D load_tensors: layer  18 assigned to device CPU, is_swa = 0
+0.00.104.750 D load_tensors: layer  19 assigned to device CPU, is_swa = 0
+0.00.104.750 D load_tensors: layer  20 assigned to device CPU, is_swa = 0
+0.00.104.750 D load_tensors: layer  21 assigned to device CPU, is_swa = 0
+0.00.104.750 D load_tensors: layer  22 assigned to device CPU, is_swa = 0
+0.00.104.750 D load_tensors: layer  23 assigned to device CPU, is_swa = 0
+0.00.104.750 D load_tensors: layer  24 assigned to device CPU, is_swa = 0
+0.00.107.030 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 253 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.00.107.057 I load_tensors: offloading output layer to GPU
+0.00.107.057 I load_tensors: offloading 23 repeating layers to GPU
+0.00.107.058 I load_tensors: offloaded 25/25 layers to GPU
+0.00.107.058 I load_tensors:          CPU model buffer size =     0.00 MiB
+0.00.107.058 I load_tensors:   CPU_REPACK model buffer size =     0.00 MiB
+0.00.134.536 I llama_model_loader: - type  f32:  121 tensors
+0.00.134.537 I llama_model_loader: - type q5_0:  132 tensors
+0.00.134.537 I llama_model_loader: - type q8_0:   13 tensors
+0.00.134.537 I llama_model_loader: - type q4_K:   12 tensors
+0.00.134.537 I llama_model_loader: - type q6_K:   12 tensors
+0.00.170.859 I load_tensors: loading model tensors, this can take a while... (load_mode = none)
+0.00.170.862 D load_tensors: layer   0 assigned to device CPU, is_swa = 0
+0.00.170.862 D load_tensors: layer   1 assigned to device CPU, is_swa = 0
+0.00.170.863 D load_tensors: layer   2 assigned to device CPU, is_swa = 0
+0.00.170.863 D load_tensors: layer   3 assigned to device CPU, is_swa = 0
+0.00.170.863 D load_tensors: layer   4 assigned to device CPU, is_swa = 0
+0.00.170.863 D load_tensors: layer   5 assigned to device CPU, is_swa = 0
+0.00.170.863 D load_tensors: layer   6 assigned to device CPU, is_swa = 0
+0.00.170.863 D load_tensors: layer   7 assigned to device CPU, is_swa = 0
+0.00.170.864 D load_tensors: layer   8 assigned to device CPU, is_swa = 0
+0.00.170.864 D load_tensors: layer   9 assigned to device CPU, is_swa = 0
+0.00.170.864 D load_tensors: layer  10 assigned to device CPU, is_swa = 0
+0.00.170.864 D load_tensors: layer  11 assigned to device CPU, is_swa = 0
+0.00.170.864 D load_tensors: layer  12 assigned to device CPU, is_swa = 0
+0.00.170.865 D load_tensors: layer  13 assigned to device CPU, is_swa = 0
+0.00.170.865 D load_tensors: layer  14 assigned to device CPU, is_swa = 0
+0.00.170.865 D load_tensors: layer  15 assigned to device CPU, is_swa = 0
+0.00.170.865 D load_tensors: layer  16 assigned to device CPU, is_swa = 0
+0.00.170.865 D load_tensors: layer  17 assigned to device CPU, is_swa = 0
+0.00.170.865 D load_tensors: layer  18 assigned to device CPU, is_swa = 0
+0.00.170.866 D load_tensors: layer  19 assigned to device CPU, is_swa = 0
+0.00.170.866 D load_tensors: layer  20 assigned to device CPU, is_swa = 0
+0.00.170.866 D load_tensors: layer  21 assigned to device CPU, is_swa = 0
+0.00.170.866 D load_tensors: layer  22 assigned to device CPU, is_swa = 0
+0.00.170.866 D load_tensors: layer  23 assigned to device CPU, is_swa = 0
+0.00.170.866 D load_tensors: layer  24 assigned to device CPU, is_swa = 0
+0.00.173.091 D done_getting_tensors: tensor 'token_embd.weight' (q8_0) (and 253 others) cannot be used with preferred buffer type CPU_REPACK, using CPU instead
+0.00.173.129 I load_tensors: offloading output layer to GPU
+0.00.173.129 I load_tensors: offloading 23 repeating layers to GPU
+0.00.173.130 I load_tensors: offloaded 25/25 layers to GPU
+0.00.173.130 I load_tensors:          CPU model buffer size =   303.34 MiB
+0.00.173.131 I load_tensors:   CPU_REPACK model buffer size =   208.30 MiB
+0.00.186.586 D repack: repack tensor token_embd.weight with q8_0_4x8
+.0.00.227.971 D repack: repack tensor blk.0.ffn_down.weight with q6_K_8x8
+.0.00.229.354 D repack: repack tensor blk.1.ffn_down.weight with q6_K_8x8
+.0.00.230.627 D repack: repack tensor blk.2.ffn_down.weight with q6_K_8x8
+0.00.231.966 D repack: repack tensor blk.5.ffn_down.weight with q6_K_8x8
+.0.00.233.159 D repack: repack tensor blk.8.ffn_down.weight with q6_K_8x8
+.0.00.234.359 D repack: repack tensor blk.11.ffn_down.weight with q6_K_8x8
+0.00.235.548 D repack: repack tensor blk.14.ffn_down.weight with q6_K_8x8
+.0.00.236.763 D repack: repack tensor blk.17.ffn_down.weight with q6_K_8x8
+.0.00.237.990 D repack: repack tensor blk.20.ffn_down.weight with q6_K_8x8
+0.00.239.229 D repack: repack tensor blk.21.ffn_down.weight with q6_K_8x8
+.0.00.240.477 D repack: repack tensor blk.22.ffn_down.weight with q6_K_8x8
+.0.00.241.879 D repack: repack tensor blk.23.ffn_down.weight with q6_K_8x8
+0.00.243.044 D repack: repack tensor blk.3.ffn_down.weight with q4_K_8x8
+.0.00.243.971 D repack: repack tensor blk.4.ffn_down.weight with q4_K_8x8
+0.00.244.898 D repack: repack tensor blk.6.ffn_down.weight with q4_K_8x8
+.0.00.245.767 D repack: repack tensor blk.7.ffn_down.weight with q4_K_8x8
+0.00.246.648 D repack: repack tensor blk.9.ffn_down.weight with q4_K_8x8
+.0.00.247.449 D repack: repack tensor blk.10.ffn_down.weight with q4_K_8x8
+0.00.248.293 D repack: repack tensor blk.12.ffn_down.weight with q4_K_8x8
+.0.00.249.120 D repack: repack tensor blk.13.ffn_down.weight with q4_K_8x8
+0.00.249.920 D repack: repack tensor blk.15.ffn_down.weight with q4_K_8x8
+.0.00.250.750 D repack: repack tensor blk.16.ffn_down.weight with q4_K_8x8
+0.00.251.568 D repack: repack tensor blk.18.ffn_down.weight with q4_K_8x8
+0.00.252.383 D repack: repack tensor blk.19.ffn_down.weight with q4_K_8x8
+.0.00.253.155 D repack: repack tensor blk.0.attn_v.weight with q8_0_4x8
+0.00.253.200 D repack: repack tensor blk.1.attn_v.weight with q8_0_4x8
+0.00.253.242 D repack: repack tensor blk.2.attn_v.weight with q8_0_4x8
+0.00.253.286 D repack: repack tensor blk.5.attn_v.weight with q8_0_4x8
+0.00.253.330 D repack: repack tensor blk.8.attn_v.weight with q8_0_4x8
+0.00.253.373 D repack: repack tensor blk.11.attn_v.weight with q8_0_4x8
+0.00.253.415 D repack: repack tensor blk.14.attn_v.weight with q8_0_4x8
+0.00.253.458 D repack: repack tensor blk.17.attn_v.weight with q8_0_4x8
+0.00.253.502 D repack: repack tensor blk.20.attn_v.weight with q8_0_4x8
+0.00.253.543 D repack: repack tensor blk.21.attn_v.weight with q8_0_4x8
+0.00.253.582 D repack: repack tensor blk.22.attn_v.weight with q8_0_4x8
+0.00.253.626 D repack: repack tensor blk.23.attn_v.weight with q8_0_4x8
+0.00.331.049 I system_info: n_threads = 4 (n_threads_batch = 4) / 10 | MTL : EMBED_LIBRARY = 1 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | MATMUL_INT8 = 1 | DOTPROD = 1 | SME = 1 | ACCELERATE = 1 | OPENMP = 1 | REPACK = 1 | 

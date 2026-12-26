@@ -1,0 +1,26 @@
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19352 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19410 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19632 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19632 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19634 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20352 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20354 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20354 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19872 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 19930 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20274 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20274 MiB, 23034 MiB
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20276 MiB, 23034 MiB

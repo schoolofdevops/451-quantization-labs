@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "m11-setup",
+      "describe": "Both GGUF files and the three request files are in place",
+      "run": "cd labs && bash m11/setup.sh 2>&1; echo \"exit $?\"; uv run python m11/verify.py setup 2>&1",
+      "assert": {
+        "matches": "^ok setup"
+      },
+      "hint": "Run bash m11/setup.sh from the labs folder. It needs uv and the llama.cpp tools on PATH; delete m11/work/llm-*.gguf if a file has the wrong size."
+    },
+    {
+      "id": "m11-estimator",
+      "describe": "Your estimate.py agrees with the kit, and the estimate records are written",
+      "run": "cd labs && uv run python m11/verify.py estimator 2>&1",
+      "assert": {
+        "matches": "^ok estimator"
+      },
+      "hint": "Open m11/starter/estimate.py. The context is stored in cells of 256, and K and V each take their bytes per value from the block table. Run qk estimate memory ... --impl m11/starter/estimate.py to see the first case that differs."
+    },
+    {
+      "id": "m11-breakdown",
+      "describe": "Eight memory rows were measured, each with cache, weights, compute buffer and a peak with three repetitions",
+      "run": "cd labs && uv run python m11/verify.py breakdown 2>&1",
+      "assert": {
+        "matches": "^ok breakdown"
+      },
+      "hint": "Run qk measure cache --runs m11/starter/cache-runs.toml --module m11 again; every row must succeed in one run and repetitions must be 3."
+    },
+    {
+      "id": "m11-estimate-matches",
+      "describe": "The cache size the runtime reports equals your estimate in all eight rows",
+      "run": "cd labs && uv run python m11/verify.py estimate-matches 2>&1",
+      "assert": {
+        "matches": "^ok estimate-matches"
+      },
+      "hint": "Compare the cells in the runtime's llama_kv_cache line with the context your estimator rounds to."
+    },
+    {
+      "id": "m11-saves-more",
+      "describe": "The memory report shows the weights step larger at 512 tokens and the cache saving growing with context",
+      "run": "cd labs && uv run python m11/verify.py saves-more 2>&1",
+      "assert": {
+        "matches": "^ok saves-more"
+      },
+      "hint": "Run qk compare --memory --module m11 after the eight rows are measured."
+    },
+    {
+      "id": "m11-break",
+      "describe": "Turning flash attention off is refused with exit 2 and leaves the results untouched",
+      "run": "cd labs && uv run python m11/verify.py break 2>&1",
+      "assert": {
+        "matches": "^ok break"
+      },
+      "hint": "A quantized V cache needs flash attention. Check that flash_attn in m11/starter/cache-runs.toml is \"auto\" and that you ran the fixture file for the break."
+    },
+    {
+      "id": "m11-cache-quality",
+      "describe": "The five cache pairs are scored: q8_0 stays close to f16, a q4_0 K cache does not",
+      "run": "cd labs && uv run python m11/verify.py cache-quality 2>&1",
+      "assert": {
+        "matches": "^ok cache-quality"
+      },
+      "hint": "Run qk measure extraction for f16, q8_0, q4_0, q4_0/f16 and f16/q4_0 with m11/work/llm-q4_k_m.gguf, then qk compare --cache-quality."
+    },
+    {
+      "id": "m11-trace",
+      "describe": "Two serving traces of 16 requests exist and every statistic shows its request count",
+      "run": "cd labs && uv run python m11/verify.py trace 2>&1",
+      "assert": {
+        "matches": "^ok trace"
+      },
+      "hint": "Run qk trace run for concurrency 1 and 4 with 4 slots and context 8192, then qk trace read on both files."
+    },
+    {
+      "id": "m11-predictions",
+      "describe": "Three predictions have an observed value",
+      "run": "cd labs && uv run python m11/verify.py predictions m11-saves-more m11-cache-quality m11-concurrency 2>&1",
+      "assert": {
+        "matches": "^ok predictions"
+      },
+      "hint": "Write the observed line with qk predict <step> --observed \"...\" for each step."
+    },
+    {
+      "id": "m11-note",
+      "describe": "The serving note has six headings, each with text, and the memory report is complete",
+      "run": "cd labs && uv run python m11/verify.py note 2>&1",
+      "assert": {
+        "matches": "^ok note"
+      },
+      "hint": "Write m11/work/report/serving-note.md with the six headings the page lists, and run qk compare --memory and qk compare --cache-quality first."
+    },
+    {
+      "id": "m11-work-complete",
+      "describe": "qk check m11 passes",
+      "run": "cd labs && uv run qk check m11 2>&1; echo \"exit $?\"",
+      "assert": {
+        "matches": "^PASS"
+      },
+      "hint": "Read the FAIL lines qk check m11 prints; each names the missing file and the command that makes it."
+    }
+  ]
+}

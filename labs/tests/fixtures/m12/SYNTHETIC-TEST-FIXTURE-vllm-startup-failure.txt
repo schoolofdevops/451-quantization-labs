@@ -1,0 +1,5 @@
+INFO 12-25 10:00:00 [loader.py:100] Loading weights took 1.23 seconds
+ERROR 12-25 10:00:05 [core.py:400] ValueError: No kernel can run the requested activation quantization for NVFP4 W4A4 with --linear-backend marlin
+Traceback (most recent call last):
+  File "vllm/engine/core.py", line 1, in <module>
+ValueError: No kernel can run the requested activation quantization for NVFP4 W4A4 with --linear-backend marlin

@@ -1,0 +1,2 @@
+name, memory.used [MiB], memory.total [MiB]
+NVIDIA L4, 20982 MiB, 23034 MiB

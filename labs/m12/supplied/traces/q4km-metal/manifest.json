@@ -1,0 +1,35 @@
+{
+  "captured": "2026-12-25",
+  "device": {
+    "id": "apple-m4-gpu",
+    "name": "Apple M4",
+    "os": "Darwin 25.3.0",
+    "machine": "arm64"
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "version": "1.2.0",
+    "build": "build 13368, commit 7b923e60a",
+    "flags": [
+      "-n",
+      "1",
+      "-c",
+      "512",
+      "-t",
+      "4",
+      "--temp",
+      "0",
+      "-lv",
+      "5",
+      "-no-cnv",
+      "GGML_SCHED_DEBUG=2"
+    ]
+  },
+  "prompt_tokens": null,
+  "artifact": {
+    "name": "llm-q4_k_m.gguf",
+    "sha256": "73247d7de5187eb5b658e035a76ae7effe63065fcd199d0877d16dc84e58012c",
+    "tensor_table_sha256": "882a13455a79b3a2f22f24e47f61258665ee2ce988fa454930fbe59f078ce16c"
+  },
+  "trimmed_with": "tools/trim_llama_trace.py"
+}

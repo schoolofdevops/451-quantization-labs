@@ -1,0 +1,5 @@
+- cnn-int8-narrow.onnx on cpu: runs-low-precision, because the profiler row "opt all: kernels for the quantized layers" lists QLinearConv and QGemm: the runtime fused the stored QDQ nodes into integer kernels.
+- fp8-layer.toml on cpu: runs-fallback, because the profiler shows DequantizeLinear and then a float32 MatMul: the file stores float8, the arithmetic is float32.
+- llm-q4_k_m.gguf on apple-m4-gpu: runs-low-precision, because a log row names the Metal kernel kernel_mul_mv_q4_K_f32 and all 169 MUL_MAT nodes sit on MTL0 (supplied trace, someone else's run).
+- llm-q4_k_m.gguf on cpu: runs-low-precision, because the log shows the Q4_K tensors repacked as q4_K_8x8; the 8-bit activation side is a source-only row.
+- qwen2.5-0.5b-fp8-dynamic on cpu: runs-fallback, because the log row "weights after one forward pass" shows no float8 left: the weights are bfloat16 and the matrix work is aten::mm.

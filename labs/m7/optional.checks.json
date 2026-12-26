@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "m7-opt-coverage",
+      "describe": "The file calibrated with one bright coat has coat at 0.84 or more and an input range ending at 1.000; the Percentile 99 file has coat below 0.40",
+      "run": "cd labs && uv run python m7/solution/clip_check.py m7/work/cnn-int8-plus1.onnx | head -n 1; jq -s -r '[.[]|select(.metric==\"accuracy\" and .slice==\"class:coat\")] as $c | \"plus1 \\([$c[]|select(.artifact.name==\"cnn-int8-plus1.onnx\")]|last|.value) p99 \\([$c[]|select(.artifact.name==\"cnn-int8-plus1-p99.onnx\")]|last|.value)\"' m7/work/results.jsonl",
+      "assert": {
+        "matches": "cover 0\\.000 to 1\\.000[\\s\\S]*plus1 0\\.8[4-9]\\d* p99 0\\.(3\\d*|[0-2]\\d*)$"
+      },
+      "hint": "Build the dark-plus-one set with m7/starter/add_bright.py coat m7/work/calib-dark-plus1.npy, quantize it with requantize.py (MinMax) and again with --method percentile --percentile 99.0, and measure both files with qk measure quality."
+    },
+    {
+      "id": "m7-opt-sweep",
+      "describe": "Four one-layer files are measured on the tuning split, and exempt-0Conv.onnx has the best accuracy",
+      "run": "cd labs && jq -s -r '[.[]|select(.metric==\"accuracy\" and .slice==\"split:tuning\" and (.artifact.name|startswith(\"exempt-\")))] | group_by(.artifact.name) | map({n:.[0].artifact.name, v:(last|.value)}) | \"files \\(length) best \\(sort_by(-.v)|.[0].n)\"' m7/work/results.jsonl",
+      "assert": {
+        "contains": "files 4 best exempt-0Conv.onnx"
+      },
+      "hint": "Write one file per layer (exempt-0Conv.onnx, exempt-3Conv.onnx, exempt-7Gemm.onnx, exempt-9Gemm.onnx) and measure each with qk measure quality --split tuning."
+    },
+    {
+      "id": "m7-opt-prediction",
+      "describe": "The prediction m7-one-bright is stored with its observed result",
+      "run": "cd labs && jq -s -r '[.[]|select(.step==\"m7-one-bright\")]|last|\"observed \\(.observed != null and .observed != \"\")\"' m7/work/predictions.jsonl",
+      "assert": {
+        "contains": "observed true"
+      },
+      "hint": "Store the prediction with qk predict m7-one-bright --answer \"...\" before the run and the result with --observed \"...\" after it."
+    },
+    {
+      "id": "m7-opt-other-cpu",
+      "describe": "The file built without reduce_range fails the class rule on this CPU too (coat the worst class, below 0.5, exit 1), the shipped x86-64 trace is in place, and one multiply-add pair overflows 16 bits with 8-bit weights and fits with 7-bit weights",
+      "run": "cd labs && uv run python m7/starter/old_recipe.py m7/supplied/calib-narrow.npy m7/work/cnn-int8-narrow-old.onnx >/dev/null 2>&1; uv run qk measure quality m7/work/cnn-int8-narrow-old.onnx --module m7 --precision int8-static --data fashion-mnist --baseline shared/models/cnn-fp32.onnx --drop-at-most 0.02 > m7/work/old-quality.out 2>&1; echo \"exit code: $?\"; grep -E '^  coat|worst class' m7/work/old-quality.out; grep -c 'no VNNI' m7/supplied/x86-64-old-recipe.txt; uv run python -c \"import numpy as np; p = np.array([255, 255], dtype=np.int32); print([int(np.clip(int((p * np.array([w, w], dtype=np.int32)).sum()), -32768, 32767)) for w in (127, 64)])\"",
+      "assert": {
+        "matches": "exit code: 1\\n  coat\\s+0\\.[34]\\d*\\s+0\\.8480[\\s\\S]*worst class\\s+coat[\\s\\S]*\\n[1-9]\\n\\[32767, 32640\\]"
+      },
+      "hint": "Build the file with m7/starter/old_recipe.py from m7/supplied/calib-narrow.npy, and keep m7/supplied/x86-64-old-recipe.txt in place (it ships with the labs). On a CPU with the newer VNNI instructions the first part still holds: the darker set is the cause on both machines the course tested."
+    }
+  ]
+}

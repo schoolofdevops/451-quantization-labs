@@ -1,0 +1,28 @@
+download start 2026-12-25T11:32:14Z
+download end 2026-12-25T11:33:38Z
+server auto 4G start 2026-12-25T11:33:38Z
+cell kv-auto_conc-4_short start 2026-12-25T11:34:48Z
+cell kv-auto_conc-4_short end 2026-12-25T11:39:00Z
+cell kv-auto_conc-32_short start 2026-12-25T11:39:00Z
+cell kv-auto_conc-32_short end 2026-12-25T11:40:01Z
+cell kv-auto_conc-4_long start 2026-12-25T11:40:01Z
+cell kv-auto_conc-4_long end 2026-12-25T11:46:33Z
+cell kv-auto_conc-32_long start 2026-12-25T11:46:33Z
+cell kv-auto_conc-32_long end 2026-12-25T11:50:35Z
+server auto 4G end 2026-12-25T11:51:52Z
+server fp8 4G start 2026-12-25T11:51:52Z
+cell kv-fp8_conc-4_short start 2026-12-25T11:53:52Z
+cell kv-fp8_conc-4_short end 2026-12-25T11:58:03Z
+cell kv-fp8_conc-32_short start 2026-12-25T11:58:03Z
+cell kv-fp8_conc-32_short end 2026-12-25T11:59:04Z
+cell kv-fp8_conc-4_long start 2026-12-25T11:59:04Z
+server fp8 4G start 2026-12-25T12:07:37Z
+cell kv-fp8_conc-4_short start 2026-12-25T12:10:02Z
+cell kv-fp8_conc-4_short end 2026-12-25T12:14:15Z
+cell kv-fp8_conc-32_short start 2026-12-25T12:14:15Z
+cell kv-fp8_conc-32_short end 2026-12-25T12:15:17Z
+cell kv-fp8_conc-4_long start 2026-12-25T12:15:17Z
+cell kv-fp8_conc-4_long end 2026-12-25T12:21:50Z
+cell kv-fp8_conc-32_long start 2026-12-25T12:21:50Z
+cell kv-fp8_conc-32_long end 2026-12-25T12:25:10Z
+server fp8 4G end 2026-12-25T12:27:08Z

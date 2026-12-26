@@ -1,0 +1,114 @@
+{
+  "checks": [
+    {
+      "id": "m9-dd-seed",
+      "describe": "The helper m9/work/dd.py is written from the page's own seed block (needs m9/supplied/layer-acts.npz from the lab setup)",
+      "run": "cd labs && test -f m9/supplied/layer-acts.npz && sed -n '/^cat > m9\\/work\\/dd.py/,/^DDEOF$/p' ../site/docs/m9-4-bit-llm-quantization-gptq-awq-smoothquant/deep-dive.md | bash && test -s m9/work/dd.py && echo seeded",
+      "assert": {
+        "matches": "^seeded$"
+      },
+      "hint": "Run bash m9/setup.sh from the labs folder so m9/supplied/layer-acts.npz exists, then run the page's two seed commands again.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-two-input",
+      "describe": "Section 1: the paper's update formula and least squares both give a second weight of 0.7958; output MSE falls from 0.6530 to 0.0445",
+      "run": "cd labs && uv run python m9/work/dd.py two-input 2>&1",
+      "assert": {
+        "matches": "^update from the formula +: second weight becomes 0\\.7958$"
+      },
+      "hint": "Re-run the seed block so m9/work/dd.py is complete, then run uv run python m9/work/dd.py two-input from the labs folder.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-two-input-lsq",
+      "describe": "Section 1: the least-squares line shows the same 0.7958 and the compensated MSE is 0.0445",
+      "run": "cd labs && uv run python m9/work/dd.py two-input 2>&1",
+      "assert": {
+        "matches": "^least squares with w1 fixed 0 +: second weight becomes 0\\.7958$"
+      },
+      "hint": "The formula line and the least-squares line must agree to four decimals; re-seed dd.py if they do not.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-quadratic",
+      "describe": "Section 1: output error energy measured on outputs equals the one from D H D^T (relative difference printed below 1e-9)",
+      "run": "cd labs && uv run python m9/work/dd.py quadratic 2>&1",
+      "assert": {
+        "matches": "^relative difference +: [0-9.]+e-1[0-9]$"
+      },
+      "hint": "Needs the solution methods.gptq and m9/supplied/layer-acts.npz; the relative difference should be about 1e-13 (any exponent e-10 to e-19).",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-directions-counts",
+      "describe": "Section 2: invoice text needs about 159 directions for 99% of input energy and wiki text 662 of 896",
+      "run": "cd labs && uv run python m9/work/dd.py directions 2>&1",
+      "assert": {
+        "matches": "^held-out invoice: +159 of 896 directions hold 99% of the input energy$"
+      },
+      "hint": "Layer 12 q_proj held-out sets come from m9/supplied/layer-acts.npz; re-copy m9/supplied from the labs repository if the counts differ.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-directions-wiki",
+      "describe": "Section 2: wiki text needs 662 of 896 directions",
+      "run": "cd labs && uv run python m9/work/dd.py directions 2>&1",
+      "assert": {
+        "matches": "^held-out wiki +: +662 of 896 directions"
+      },
+      "hint": "Same layer file as the invoice count; re-copy m9/supplied if it differs.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-directions-cost",
+      "describe": "Section 2: GPTQ's error costs about 0.03 on invoice text and 0.86 on wiki text; rtn costs about 0.97 and 1.00",
+      "run": "cd labs && uv run python m9/work/dd.py directions 2>&1",
+      "assert": {
+        "matches": "^  gptq invoice +1\\.496e-05 +0\\.03 +0\\.86$"
+      },
+      "hint": "Last digits can move on another processor; the shape to look for is gptq near 0.03 on invoice and below 1 on wiki.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-variants-blocks",
+      "describe": "Section 3: one pass over all columns lands 0 of 802816 weights on another code; blocks of 128 move 584, both at 31.34 dB",
+      "run": "cd labs && uv run python m9/work/dd.py variants 2>&1",
+      "assert": {
+        "matches": "^one pass over all columns +: 0 of 802816 weights land on another code than the lab's gptq, held-out invoice 31\\.34 dB$"
+      },
+      "hint": "Float32 summation order can change the block count slightly on another processor; the one-pass line must show 0.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-variants-reorder",
+      "describe": "Section 3: scales fixed first plus reordering reaches 34.84 dB on invoice and 19.08 dB on wiki",
+      "run": "cd labs && uv run python m9/work/dd.py variants 2>&1",
+      "assert": {
+        "matches": "^  scales fixed first \\+ reordered +34\\.84 +19\\.08$"
+      },
+      "hint": "One layer, one run; last digits can move on another processor.",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-variants-damp",
+      "describe": "Section 3: dampening 0.001 gives 31.46/15.55 dB with weight error 2.65e-05 and 0.3 gives 28.42/19.89 dB",
+      "run": "cd labs && uv run python m9/work/dd.py variants 2>&1",
+      "assert": {
+        "matches": "^  damp 0\\.3 +28\\.42 +19\\.89 +8\\.16e-06$"
+      },
+      "hint": "The dial runs from trusting the calibration text (0.001) to near plain rounding (0.3).",
+      "weight": 1
+    },
+    {
+      "id": "m9-dd-teardown",
+      "describe": "Teardown: the page's rm -f removes m9/work/dd.py and exits 0",
+      "run": "cd labs && rm -f m9/work/dd.py && test ! -e m9/work/dd.py && echo removed",
+      "assert": {
+        "matches": "^removed$"
+      },
+      "hint": "Run rm -f m9/work/dd.py from the labs folder.",
+      "weight": 1
+    }
+  ]
+}

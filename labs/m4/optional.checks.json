@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "m4-per-token-toy",
+      "describe": "With one loud token, a scale per token uses 16 scales and restores the quiet tokens",
+      "run": "cd labs && uv run python m4/solution/tokens.py",
+      "assert": { "matches": "one scale per token: 16 scale\\(s\\)\\s+output_mse 0\\.00062" },
+      "hint": "Quantize each row of X_loud with its own choose_qparams call and stack the rebuilt rows."
+    },
+    {
+      "id": "m4-per-token-real",
+      "describe": "On the real input a scale per token means 13 scales",
+      "run": "cd labs && uv run qk ref tokens m4/supplied/classifier-layer.npz",
+      "assert": { "matches": "per-token\\s+13\\s" },
+      "hint": "The command needs the layer file that bash m4/setup.sh writes."
+    },
+    {
+      "id": "m4-checkpoint-budget",
+      "describe": "Four-bit codes in groups of 32 fit 370000 bytes at 368640 bytes",
+      "run": "cd labs && uv run qk ref sweep m4/supplied/classifier-layer.npz --bits 4 --groups 32 --budget 370000 --impl m4/solution/granularity.py",
+      "assert": { "contains": "1 of 1 settings fit  lowest output_mse within budget: group size 32 (368640 bytes)" },
+      "hint": "Write the budget as --budget 370000 and the group size as a plain number."
+    }
+  ]
+}

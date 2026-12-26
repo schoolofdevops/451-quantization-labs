@@ -1,0 +1,8 @@
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]   File "<home>/qg/envs/vllm/.venv/lib/python3.12/site-packages/vllm/model_executor/kernels/linear/__init__.py", line 1432, in init_nvfp4_linear_kernel
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808]     raise ValueError(
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808] ValueError: Failed to find a kernel that can implement the NVFP4 linear layer. Reasons: 
+(EngineCore pid=2165) ERROR 12-25 14:13:02 [core.py:1808] MarlinNvFp4LinearKernel runs QuantKey(u8,scale(f8e4m3fn,dynamic,GroupShape(row=1, col=16)),scale2(f32,static,per_tensor),symmetric) activations as unquantized, which VLLM_STRICT_QUANT_SCHEME=1 forbids
+Process EngineCore:
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}

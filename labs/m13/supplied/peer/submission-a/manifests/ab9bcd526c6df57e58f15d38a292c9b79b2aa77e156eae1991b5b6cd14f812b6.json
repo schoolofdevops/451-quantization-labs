@@ -1,0 +1,97 @@
+{
+  "schema": "manifest/1",
+  "module": "m13",
+  "created": "2026-12-26T18:02:20Z",
+  "model": {
+    "key": "qwen2.5-0.5b-instruct",
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "parameters": null
+  },
+  "data": {
+    "key": "invoices",
+    "revision": "dbfe7a60d766b4000ca14473f6b00f2167b07a55d35a8fdab227cadc82942444",
+    "calibration": null,
+    "tuning": null,
+    "test": {
+      "split": "all",
+      "count": 24
+    }
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "version": "1.2.0",
+    "provider": null,
+    "build": "build 13368, commit 7b923e60a",
+    "packages": null
+  },
+  "device": {
+    "id": "course-laptop",
+    "class": "cpu",
+    "cpu": "Apple M4",
+    "arch": "arm64",
+    "cores": 10,
+    "ram_bytes": 17179869184,
+    "accelerator": null,
+    "os": "Darwin 25.3.0"
+  },
+  "protocol": {
+    "threads": 8,
+    "batch": 1,
+    "sequence_lengths": null,
+    "warmup": 20,
+    "repetitions": 200,
+    "seed": 451
+  },
+  "decoding": {
+    "temperature": 0.0,
+    "seed": 451,
+    "top_k": null,
+    "top_p": null,
+    "max_tokens": 96,
+    "context": 2048,
+    "load_mode": "none",
+    "chat_template": "from-gguf",
+    "chat_template_sha256": null
+  },
+  "thresholds": {
+    "brief": "structured-extraction",
+    "declared": "2026-12-26T18:02:20Z",
+    "source_sha256": "d2b7b69363821832401cdc7e485bd045f45aae171e29314b62d7bd40d37b790e",
+    "baseline": "llm-f16.gguf",
+    "alternatives": [
+      "llm-q8_0.gguf",
+      "llm-q4_k_m.gguf",
+      "llm-q3_k_m.gguf"
+    ],
+    "rules": [
+      {
+        "metric": "file_bytes",
+        "rule": "reduction_at_least",
+        "value": 0.5,
+        "slice": null,
+        "stat": null,
+        "resolution": null,
+        "allows": null
+      },
+      {
+        "metric": "exact_field",
+        "rule": "drop_at_most",
+        "value": 0.0417,
+        "slice": null,
+        "stat": null,
+        "resolution": 0.010416666666666666,
+        "allows": "4 of 96 fields"
+      },
+      {
+        "metric": "peak_rss_bytes",
+        "rule": "at_most",
+        "value": 734003200,
+        "slice": null,
+        "stat": null,
+        "resolution": null,
+        "allows": null
+      }
+    ]
+  }
+}

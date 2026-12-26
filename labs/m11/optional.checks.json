@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "id": "m11-opt-gpu-files",
+      "describe": "The supplied GPU folder is intact (skipped while it holds only NOT-CAPTURED.md)",
+      "run": "cd labs && uv run python m11/verify.py opt-gpu-files 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-gpu-files"
+      },
+      "hint": "Every file in m11/supplied/traces/vllm-l4 must match SHA256SUMS; copy the folder again from the labs repository."
+    },
+    {
+      "id": "m11-opt-gpu-capacity",
+      "describe": "The 4 GiB estimate is recorded and, once captured, the fp8 capacity is about double the bf16 one",
+      "run": "cd labs && uv run python m11/verify.py opt-gpu-capacity 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-gpu-capacity"
+      },
+      "hint": "Run qk estimate memory --config m11/supplied/qwen2.5-7b-instruct.config.json --cache-budget 4GiB --request-tokens 4224 --cache bf16 fp8 --module m11."
+    },
+    {
+      "id": "m11-opt-gpu-trace",
+      "describe": "The supplied vLLM cells are read with at least 100 requests each (skipped until captured)",
+      "run": "cd labs && uv run python m11/verify.py opt-gpu-trace 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-gpu-trace"
+      },
+      "hint": "Run qk trace read m11/supplied/traces/vllm-l4 --module m11."
+    },
+    {
+      "id": "m11-opt-needle",
+      "describe": "The needle search found fewer codes with a q4_0 cache than with f16",
+      "run": "cd labs && uv run python m11/verify.py opt-needle 2>&1",
+      "assert": {
+        "matches": "^ok opt-needle"
+      },
+      "hint": "Run qk measure needle --weights m11/work/llm-q4_k_m.gguf --cache f16 q8_0 q4_0 --tokens 2000 --count 6 --module m11."
+    },
+    {
+      "id": "m11-opt-tail",
+      "describe": "A 120-request trace reports a p95; the 16-request trace does not",
+      "run": "cd labs && uv run python m11/verify.py opt-tail 2>&1",
+      "assert": {
+        "matches": "^ok opt-tail"
+      },
+      "hint": "Run the 120-request trace and qk trace read it; p95 appears only from 100 requests."
+    },
+    {
+      "id": "m11-opt-slots",
+      "describe": "The 3,000-token request is refused with 2,048-token slots and accepted with a unified cache",
+      "run": "cd labs && uv run python m11/verify.py opt-slots 2>&1",
+      "assert": {
+        "matches": "^ok opt-slots"
+      },
+      "hint": "Run qk trace run on requests-long-3k.jsonl once without --unified and once with it."
+    }
+  ]
+}

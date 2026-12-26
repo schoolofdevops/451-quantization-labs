@@ -1,0 +1,428 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "manifest/1",
+  "type": "object",
+  "required": [
+    "schema",
+    "module",
+    "created",
+    "model",
+    "data",
+    "runtime",
+    "device",
+    "protocol"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "manifest/1"
+    },
+    "module": {
+      "type": "string",
+      "pattern": "^m[0-9]+$"
+    },
+    "created": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "key",
+        "repo",
+        "revision",
+        "parameters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+        },
+        "parameters": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "key",
+        "revision",
+        "calibration",
+        "tuning",
+        "test"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "calibration": {
+          "$ref": "#/definitions/split"
+        },
+        "tuning": {
+          "$ref": "#/definitions/split"
+        },
+        "test": {
+          "$ref": "#/definitions/split"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "provider"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "build": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "packages": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": [
+        "id",
+        "class",
+        "cpu",
+        "cores",
+        "ram_bytes",
+        "accelerator",
+        "os"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "cpu",
+            "apple-silicon-gpu",
+            "cuda-gpu"
+          ]
+        },
+        "cpu": {
+          "type": "string"
+        },
+        "cores": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ram_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "arch": {
+          "type": "string"
+        },
+        "accelerator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "os": {
+          "type": "string"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": [
+        "threads",
+        "batch",
+        "sequence_lengths",
+        "warmup",
+        "repetitions",
+        "seed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "batch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sequence_lengths": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer"
+          }
+        },
+        "warmup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repetitions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seed": {
+          "type": "integer"
+        }
+      }
+    },
+    "decoding": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "temperature",
+        "seed",
+        "top_k",
+        "top_p",
+        "max_tokens",
+        "context",
+        "load_mode",
+        "chat_template",
+        "chat_template_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "temperature": {
+          "type": "number",
+          "minimum": 0
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "top_k": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "top_p": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "load_mode": {
+          "enum": [
+            "none",
+            "mmap"
+          ]
+        },
+        "chat_template": {
+          "type": "string"
+        },
+        "chat_template_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "local",
+            "supplied-trace"
+          ]
+        },
+        "folder": {
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "required": [
+        "brief",
+        "declared",
+        "source_sha256",
+        "baseline",
+        "alternatives",
+        "rules"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "brief": {
+          "enum": [
+            "visual-classifier",
+            "semantic-search",
+            "structured-extraction",
+            "shared-endpoint"
+          ]
+        },
+        "declared": {
+          "type": "string"
+        },
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "alternatives": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "metric",
+              "rule",
+              "value",
+              "slice",
+              "stat",
+              "resolution",
+              "allows"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "metric": {
+                "type": "string"
+              },
+              "rule": {
+                "enum": [
+                  "at_most",
+                  "at_least",
+                  "drop_at_most",
+                  "reduction_at_least"
+                ]
+              },
+              "value": {
+                "type": "number"
+              },
+              "slice": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stat": {
+                "enum": [
+                  "p95",
+                  null
+                ]
+              },
+              "resolution": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "allows": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "split": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "split",
+        "count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "split": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "selection": {
+          "enum": [
+            "balanced",
+            "narrow",
+            "random"
+          ]
+        }
+      }
+    }
+  }
+}

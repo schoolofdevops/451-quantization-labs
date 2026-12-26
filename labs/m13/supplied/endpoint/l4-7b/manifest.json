@@ -1,0 +1,92 @@
+{
+  "schema": "trace-manifest/1",
+  "kind": "supplied-trace",
+  "evidence": "supplied-trace",
+  "gpu": "NVIDIA L4",
+  "driver": "580.196.07",
+  "memory_total": "23034 MiB",
+  "cuda": "13.0.96",
+  "transformers": "5.25.1",
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "image": "common-cu129-ubuntu-2204-nvidia-580-v20261215",
+  "captured": "2026-12-25",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "kv_cache_dtypes": [
+    "auto",
+    "fp8"
+  ],
+  "cache_budget": "4G",
+  "high_concurrency": "32",
+  "machine_type": "g2-standard-8",
+  "zone": "us-central1-a",
+  "cells": {
+    "kv-auto_conc-32_long": {
+      "cache": "auto",
+      "concurrency": 32,
+      "kind": "long",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-auto_conc-32_short": {
+      "cache": "auto",
+      "concurrency": 32,
+      "kind": "short",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-auto_conc-4_long": {
+      "cache": "auto",
+      "concurrency": 4,
+      "kind": "long",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-auto_conc-4_short": {
+      "cache": "auto",
+      "concurrency": 4,
+      "kind": "short",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-fp8_conc-32_long": {
+      "cache": "fp8",
+      "concurrency": 32,
+      "kind": "long",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-fp8_conc-32_short": {
+      "cache": "fp8",
+      "concurrency": 32,
+      "kind": "short",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-fp8_conc-4_long": {
+      "cache": "fp8",
+      "concurrency": 4,
+      "kind": "long",
+      "requests": 120,
+      "errors": 0
+    },
+    "kv-fp8_conc-4_short": {
+      "cache": "fp8",
+      "concurrency": 4,
+      "kind": "short",
+      "requests": 120,
+      "errors": 0
+    }
+  },
+  "needle": {
+    "auto": {
+      "found": 6,
+      "of": 6
+    },
+    "fp8": {
+      "found": 0,
+      "of": 6
+    }
+  }
+}

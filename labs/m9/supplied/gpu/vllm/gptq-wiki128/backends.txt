@@ -1,0 +1,5 @@
+(EngineCore pid=12304) INFO 12-25 10:36:56 [utils.py:415] Backends selected for TransformersForCausalLM (<home>/qg/ckpt-m9/gptq-wiki128):
+(EngineCore pid=12304) INFO 12-25 10:36:56 [utils.py:415]   layer     | count | backend                  | modules
+(EngineCore pid=12304) INFO 12-25 10:36:56 [utils.py:415]   attention |    24 | FLASH_ATTN               | model.layers.[0-23].self_attn.attn
+(EngineCore pid=12304) INFO 12-25 10:36:56 [utils.py:415]   linear    |     2 | unquantized [w=bfloat16] | model.embed_tokens, lm_head
+(EngineCore pid=12304) INFO 12-25 10:36:56 [utils.py:415]   linear    |    96 | MarlinLinearKernel       | model.layers.[0-23].self_attn.{o_proj,qkv_proj}, model.layers.[0-23].mlp.{down_proj,gate_up_proj}

@@ -1,0 +1,62 @@
+{
+  "schema": "trace-manifest/1",
+  "kind": "supplied-trace",
+  "recorded": "2026-12-25",
+  "machine": {
+    "accelerator": "NVIDIA L4",
+    "driver": "580.196.07",
+    "os": "Linux x86-64"
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "cuda": "13.2.86",
+    "bitsandbytes": "0.51.0",
+    "peft": "0.22.0",
+    "transformers": "5.27.1"
+  },
+  "model": {
+    "checkpoint": "qwen2.5-0.5b-instruct",
+    "base_format": "nf4",
+    "double_quantization": true,
+    "compute_dtype": "bfloat16"
+  },
+  "adapter": {
+    "sha256": "efa51dd3af583b89c7ff47b2d8f8d9094b06c0030ff6f4efadf68bfc22e14848",
+    "file_bytes": 35237104,
+    "file": "adapter_model.safetensors",
+    "rank": 16,
+    "alpha": 16,
+    "dropout": 0.0,
+    "trainable_parameters": 8798208,
+    "targets": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training": {
+    "steps": 72,
+    "step_seconds_median": 0.326,
+    "peak_gpu_bytes": 8328131584,
+    "data_files": {
+      "invoices-train.jsonl": "48c8d2cf16fa2f73c79c0b64fd1537c56b2fe2b9a90427e39fefb20ed351b625",
+      "invoices-val.jsonl": "411ad18c9fb96de5dfa672e070d24a08802a8ec45fc3aabe97efacac2686995f"
+    },
+    "seed": 451,
+    "learning_rate": 0.0002,
+    "batch": 8,
+    "passes": 3,
+    "train_messages": 192,
+    "val_messages": 24,
+    "max_tokens": 256,
+    "optimizer": "adam"
+  },
+  "not_captured": [
+    "generalisation to invoice layouts outside the six templates",
+    "more than one run or one seed"
+  ]
+}

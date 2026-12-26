@@ -1,0 +1,60 @@
+{"id": "q01", "text": "put my service live", "relevant": ["deploy-start"]}
+{"id": "q02", "text": "get a release into prod after staging", "relevant": ["deploy-prod"]}
+{"id": "q03", "text": "can I release on a friday evening", "relevant": ["deploy-freeze"]}
+{"id": "q04", "text": "urgent fix while releases are blocked", "relevant": ["deploy-hotfix"]}
+{"id": "q05", "text": "new version only gets a small share of traffic first", "relevant": ["deploy-canary", "rollback-auto"]}
+{"id": "q06", "text": "rollout hangs, new pods never become ready", "relevant": ["deploy-stuck"]}
+{"id": "q07", "text": "who released the payment service yesterday", "relevant": ["deploy-history"]}
+{"id": "q08", "text": "temporary environment for reviewing a branch", "relevant": ["deploy-preview"]}
+{"id": "q09", "text": "undo the last release", "relevant": ["rollback-how", "rollback-flag"]}
+{"id": "q10", "text": "go back to the build from two weeks ago", "relevant": ["rollback-version"]}
+{"id": "q11", "text": "will reverting the release undo my schema change", "relevant": ["rollback-db"]}
+{"id": "q12", "text": "platform reverted my release by itself", "relevant": ["rollback-auto"]}
+{"id": "q13", "text": "people still get the new page after reverting", "relevant": ["rollback-cache"]}
+{"id": "q14", "text": "revert fails because the old image is gone", "relevant": ["rollback-fail"]}
+{"id": "q15", "text": "pull back a bad version of the phone app", "relevant": ["rollback-mobile"]}
+{"id": "q16", "text": "stream the output of my pods in real time", "relevant": ["logs-tail"]}
+{"id": "q17", "text": "how many days of logs do we keep", "relevant": ["logs-retention"]}
+{"id": "q18", "text": "is it ok to write customer emails into the log", "relevant": ["logs-pii"]}
+{"id": "q19", "text": "my service writes logs but I can't find them", "relevant": ["logs-missing"]}
+{"id": "q20", "text": "trace everything that happened for a single call across services", "relevant": ["logs-request"]}
+{"id": "q21", "text": "logging costs too much money", "relevant": ["logs-cost"]}
+{"id": "q22", "text": "which alerts wake someone up at night", "relevant": ["alert-page"]}
+{"id": "q23", "text": "mute an alert while we do maintenance", "relevant": ["alert-silence"]}
+{"id": "q24", "text": "alert flaps on and off all day", "relevant": ["alert-noisy"]}
+{"id": "q25", "text": "publish my own prometheus counter", "relevant": ["metrics-custom"]}
+{"id": "q26", "text": "should I alert on average response time", "relevant": ["metrics-latency"]}
+{"id": "q27", "text": "nobody answered the page", "relevant": ["oncall-escalate"]}
+{"id": "q28", "text": "store an API token for my service", "relevant": ["secret-add"]}
+{"id": "q29", "text": "I changed a secret but the app still uses the old value", "relevant": ["secret-read"]}
+{"id": "q30", "text": "change the postgres password safely", "relevant": ["secret-rotate"]}
+{"id": "q31", "text": "accidentally committed a password to the repo", "relevant": ["secret-leak"]}
+{"id": "q32", "text": "give a password to a teammate", "relevant": ["secret-share"]}
+{"id": "q33", "text": "pipeline needs credentials to deploy", "relevant": ["secret-ci"]}
+{"id": "q34", "text": "https certificate for a new hostname", "relevant": ["tls-cert"]}
+{"id": "q35", "text": "our cert ran out and did not renew", "relevant": ["tls-expire"]}
+{"id": "q36", "text": "browser says the certificate is not trusted", "relevant": ["tls-error"]}
+{"id": "q37", "text": "dns update is not visible yet", "relevant": ["dns-ttl"]}
+{"id": "q38", "text": "address to reach another service inside the cluster", "relevant": ["dns-internal"]}
+{"id": "q39", "text": "change table columns during a release", "relevant": ["db-migrate"]}
+{"id": "q40", "text": "migration on a huge table takes a lock", "relevant": ["db-long-migration"]}
+{"id": "q41", "text": "recover the database to how it was this morning", "relevant": ["db-restore", "db-backup"]}
+{"id": "q42", "text": "error too many connections from postgres", "relevant": ["db-connections"]}
+{"id": "q43", "text": "let the data team query our database", "relevant": ["db-readonly"]}
+{"id": "q44", "text": "clear cached files at the edge", "relevant": ["cdn-purge", "rollback-cache"]}
+{"id": "q45", "text": "customers see outdated prices", "relevant": ["cache-stale"]}
+{"id": "q46", "text": "redis ran out of memory", "relevant": ["cache-memory"]}
+{"id": "q47", "text": "one customer saw another customer's basket", "relevant": ["cache-key"]}
+{"id": "q48", "text": "messages keep failing and land in a separate queue", "relevant": ["queue-dead", "queue-replay"]}
+{"id": "q49", "text": "is message order guaranteed", "relevant": ["queue-order"]}
+{"id": "q50", "text": "run something every night at 2", "relevant": ["job-cron"]}
+{"id": "q51", "text": "my batch job was killed after a few hours", "relevant": ["job-long"]}
+{"id": "q52", "text": "need temporary access to production", "relevant": ["access-request"]}
+{"id": "q53", "text": "can I ssh to the box", "relevant": ["access-ssh"]}
+{"id": "q54", "text": "everything is down including the access tool", "relevant": ["access-break-glass"]}
+{"id": "q55", "text": "allow service A to call service B", "relevant": ["access-service"]}
+{"id": "q56", "text": "a test passes sometimes and fails sometimes", "relevant": ["ci-flaky"]}
+{"id": "q57", "text": "builds take forever installing packages", "relevant": ["ci-slow"]}
+{"id": "q58", "text": "vulnerability scanner stops my pull request", "relevant": ["ci-scan"]}
+{"id": "q59", "text": "pod got OOMKilled", "relevant": ["res-memory"]}
+{"id": "q60", "text": "deploy rejected because the namespace is full", "relevant": ["res-quota"]}

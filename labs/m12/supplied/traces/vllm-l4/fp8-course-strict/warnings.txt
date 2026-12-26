@@ -1,0 +1,6 @@
+(EngineCore pid=4650) INFO 12-25 14:19:01 [model_runner.py:461] Model loading took 0.59 GiB memory and 2.890411 seconds
+(EngineCore pid=4650) INFO 12-25 14:19:01 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=4650) INFO 12-25 14:19:34 [gpu_worker.py:866] Available KV cache memory: 20.59 GiB
+(EngineCore pid=4650) INFO 12-25 14:19:49 [extensible_kv_cache.py:710] Memory after warmup: 20.41 GiB free, 0.05 GiB committed to the KV cache, 0.52 GiB kept for transient activations (0.52 GiB allocated at peak, 0.37 GiB of torch reservation growth); 25792 KV cache blocks (18.89 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 1.95 GiB.
+(EngineCore pid=4650) INFO 12-25 14:19:49 [kv_cache_utils.py:1218] GPU KV cache size: 1,650,688 tokens, Maximum concurrency for 4,096 tokens per request: 403.00x
+(EngineCore pid=4650) INFO 12-25 14:19:49 [extensible_kv_cache.py:546] Extended KV cache to 25792 blocks (18.89 GiB).

@@ -1,0 +1,3 @@
+MAIN_DEVICE cuda:0 threads 4
+QUANT method=gptq samples=128 seconds=28 out=<home>/qg/ckpt-m9/gptq-wiki128
+PEAK_GPU_BYTES 1226837504

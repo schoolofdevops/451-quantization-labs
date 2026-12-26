@@ -1,0 +1,10 @@
+0.00.190.050 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+0.00.190.050 I common_memory_breakdown_print: |   - Host               |                  959 =   303 +      37 +     619                |
+0.00.190.050 I common_memory_breakdown_print: |   - CPU_REPACK         |                  208 =   208 +       0 +       0                |
+0.00.401.730 I llama_context: flash_attn            = auto
+0.00.406.547 I llama_kv_cache:        CPU KV buffer size =    36.75 MiB
+0.00.406.552 I llama_kv_cache: size =   36.75 MiB (  4096 cells,  24 layers,  1/1 seqs), K (q8_0):   12.75 MiB, V (f16):   24.00 MiB
+0.00.410.115 I sched_reserve:        CPU compute buffer size =   309.52 MiB
+0.00.461.942 I common_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+0.00.461.942 I common_memory_breakdown_print: |   - Host               |                  649 =   303 +      37 +     309                |
+0.00.461.942 I common_memory_breakdown_print: |   - CPU_REPACK         |                  208 =   208 +       0 +       0                |

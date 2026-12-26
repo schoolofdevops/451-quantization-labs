@@ -1,0 +1,46 @@
+{
+  "schema": "trace-manifest/1",
+  "kind": "supplied-trace",
+  "recorded": "2026-12-24",
+  "machine": {
+    "cpu": "Apple M4",
+    "os": "macOS arm64",
+    "accelerator": null,
+    "threads": 4
+  },
+  "versions": {
+    "torch": "2.15.0",
+    "bitsandbytes": "0.51.0",
+    "peft": "0.22.0",
+    "transformers": "5.27.1"
+  },
+  "model": {
+    "checkpoint": "qwen2.5-0.5b-instruct",
+    "base_format": "nf4",
+    "double_quantization": true,
+    "compute_dtype": "float32 (bfloat16 timed separately)"
+  },
+  "adapter": {
+    "rank": 16,
+    "alpha": 16,
+    "targets": "all seven linear layer types",
+    "trainable_parameters": 8798208,
+    "file_bytes_float32": 35237104
+  },
+  "training": {
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "steps": 3,
+    "batch": "2 messages x 152 tokens",
+    "data": "two invoice messages with their gold JSON replies (one batch, overfit)"
+  },
+  "step_seconds": {
+    "float32_compute_median_of_3": 107.82,
+    "bfloat16_compute_median_of_2": 168.94
+  },
+  "not_captured": [
+    "training on a real extraction task",
+    "the merge of a trained adapter evaluated on held-out messages",
+    "any GPU run"
+  ]
+}

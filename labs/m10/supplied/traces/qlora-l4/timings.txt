@@ -1,0 +1,15 @@
+env start 2026-12-25T10:40:32Z
+env end 2026-12-25T10:40:33Z
+train start 2026-12-25T10:40:47Z
+train end 2026-12-25T10:41:32Z exit 0
+eval-base start 2026-12-25T10:41:32Z
+eval-base end 2026-12-25T10:42:46Z
+eval-attached start 2026-12-25T10:42:46Z
+eval-attached end 2026-12-25T10:44:33Z
+eval-merged-nf4 start 2026-12-25T10:44:33Z
+eval-merged-nf4 end 2026-12-25T10:45:49Z
+eval-merged-float start 2026-12-25T10:45:49Z
+eval-merged-float end 2026-12-25T10:46:39Z
+eval-merged-bf16 start 2026-12-25T10:46:39Z
+eval-merged-bf16 start 2026-12-25T11:23:46Z
+eval-merged-bf16 end 2026-12-25T11:24:44Z

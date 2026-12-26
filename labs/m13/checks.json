@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "id": "m13-setup",
+      "describe": "Setup finishes and the four GGUF files have their pinned sizes",
+      "run": "cd labs && bash m13/setup.sh 2>&1; echo \"exit $?\"; uv run python m13/verify.py setup 2>&1",
+      "assert": {
+        "matches": "setup: module 13 is ready[\\s\\S]*exit 0[\\s\\S]*ok setup"
+      },
+      "hint": "Install llama.cpp as the Environment page shows and run bash m13/setup.sh from the labs folder; it rebuilds only what is missing. A different size means the files were converted from a folder with another name: delete m13/work/llm-*.gguf and run it again."
+    },
+    {
+      "id": "m13-declared",
+      "describe": "The thresholds are in the manifest and every record carries its digest",
+      "run": "cd labs && uv run python m13/verify.py declared 2>&1",
+      "assert": {
+        "matches": "^ok declared"
+      },
+      "hint": "Declare the thresholds before measuring: uv run qk decide --declare m13/starter/thresholds.toml --module m13. If records already exist, move m13/work aside, run bash m13/setup.sh again and declare first."
+    },
+    {
+      "id": "m13-granularity",
+      "describe": "The one-point threshold is refused at declaration and the manifest does not change",
+      "run": "cd labs && uv run python m13/verify.py granularity 2>&1",
+      "assert": {
+        "matches": "^ok granularity"
+      },
+      "hint": "One field is 1/96 = 0.0104 on 24 messages. Write 0.0105 to allow one field, or 0 to allow none."
+    },
+    {
+      "id": "m13-measured",
+      "describe": "Four files measured under one manifest: size, memory, speed with spread, extraction with slices, one file sha256 each",
+      "run": "cd labs && uv run python m13/verify.py measured 2>&1",
+      "assert": {
+        "matches": "^ok measured"
+      },
+      "hint": "Run the four loops of Part B in order; each loop measures all four files. If a file was rebuilt between loops, move m13/work aside and start again."
+    },
+    {
+      "id": "m13-compare",
+      "describe": "The comparison is the file form with the baseline, three candidates and a failure example",
+      "run": "cd labs && uv run python m13/verify.py compare 2>&1",
+      "assert": {
+        "matches": "^ok compare"
+      },
+      "hint": "Run the Part C command after the last measurement, and again whenever you measure again."
+    },
+    {
+      "id": "m13-gates",
+      "describe": "Q8_0 fails the size rule, Q3_K_M fails the quality rule, no rule names a speed, the draft reports speed rows",
+      "run": "cd labs && uv run python m13/verify.py gates 2>&1",
+      "assert": {
+        "matches": "^ok gates"
+      },
+      "hint": "Run uv run qk decide --draft --module m13. If Q3_K_M passed the quality rule, check that the rule gates the overall exact_field, not the unwrapped slice."
+    },
+    {
+      "id": "m13-colleague-break",
+      "describe": "Shipping Q3_K_M is refused by qk decide, naming the gated metric, and writes nothing",
+      "run": "cd labs && uv run python m13/verify.py colleague-break 2>&1",
+      "assert": {
+        "matches": "^ok colleague-break"
+      },
+      "hint": "A decision to ship a file must name one that passes every declared rule. The parser reads the top-level fields, so unwrapped is not the contract."
+    },
+    {
+      "id": "m13-tamper",
+      "describe": "A threshold edited after the results is refused in a temporary copy; your own manifest has the declared bytes",
+      "run": "cd labs && uv run python m13/verify.py tamper 2>&1",
+      "assert": {
+        "matches": "^ok tamper"
+      },
+      "hint": "Put the threshold back to the value you declared (0.0105): a manifest edited after measuring voids the decision."
+    },
+    {
+      "id": "m13-decision",
+      "describe": "decision.json is valid, consistent with the checks, and carries a real rollback condition",
+      "run": "cd labs && uv run python m13/verify.py decision 2>&1",
+      "assert": {
+        "matches": "^ok decision"
+      },
+      "hint": "Write the Decision and Rollback condition in m13/work/report/decision.md, then run uv run qk decide --module m13. For ship, the rollback condition must name llm-f16.gguf."
+    },
+    {
+      "id": "m13-predictions",
+      "describe": "Both predictions have their observed values",
+      "run": "cd labs && uv run python m13/verify.py predictions 2>&1",
+      "assert": {
+        "matches": "^ok predictions"
+      },
+      "hint": "Record what you measured: uv run qk predict m13-q8-half --observed \"...\" and uv run qk predict m13-survivor --observed \"...\"."
+    },
+    {
+      "id": "m13-work-complete",
+      "describe": "The module 13 work folder passes qk check",
+      "run": "cd labs && uv run python m13/verify.py work-complete 2>&1",
+      "assert": {
+        "matches": "^ok work-complete"
+      },
+      "hint": "Run uv run qk check m13 and read the first FAIL line it prints."
+    }
+  ]
+}

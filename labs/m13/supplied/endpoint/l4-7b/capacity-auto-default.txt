@@ -1,0 +1,6 @@
+(EngineCore pid=3795) INFO 12-25 12:27:37 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=3795) INFO 12-25 12:27:44 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=3795) INFO 12-25 12:27:57 [gpu_worker.py:866] Available KV cache memory: 7.43 GiB
+(EngineCore pid=3795) INFO 12-25 12:28:09 [extensible_kv_cache.py:710] Memory after warmup: 7.18 GiB free, 0.05 GiB committed to the KV cache, 0.57 GiB kept for transient activations (0.31 GiB allocated at peak, 0.57 GiB of torch reservation growth); 1648 KV cache blocks (5.63 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 15.52 GiB.
+(EngineCore pid=3795) INFO 12-25 12:28:09 [kv_cache_utils.py:1218] GPU KV cache size: 105,472 tokens, Maximum concurrency for 8,192 tokens per request: 12.88x
+(EngineCore pid=3795) INFO 12-25 12:28:09 [extensible_kv_cache.py:546] Extended KV cache to 1648 blocks (5.63 GiB).

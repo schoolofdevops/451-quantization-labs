@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "audit/1",
+  "type": "object",
+  "required": ["schema", "artifact", "device", "runtime", "source", "rows", "suggested_verdict", "verdict_rule"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "audit/1" },
+    "artifact": {
+      "type": "object",
+      "required": ["name", "kind", "sha256", "tensor_table_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["gguf", "onnx", "onnx-spec", "safetensors-folder", "named"] },
+        "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "tensor_table_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "device": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "enum": ["cpu", "apple-m4-gpu", "nvidia-l4", "nvidia-rtx-pro-6000"] } }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["name", "version", "build", "flags"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": ["string", "null"] },
+        "build": { "type": ["string", "null"] },
+        "flags": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind", "trace"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["run", "supplied-trace"] },
+        "trace": { "type": ["string", "null"] }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "item", "value", "class", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "section": { "enum": ["dtype", "packing", "operators", "execution"] },
+          "item": { "type": "string" },
+          "value": { "type": "string" },
+          "class": { "enum": ["stored", "profiler", "log", "source-only"] },
+          "source": { "type": "string" },
+          "signal": { "enum": ["low-precision", "fallback", "refused"] }
+        }
+      }
+    },
+    "suggested_verdict": { "enum": ["runs-low-precision", "runs-fallback", "does-not-run", "unknown"] },
+    "verdict_rule": { "type": "string" }
+  }
+}

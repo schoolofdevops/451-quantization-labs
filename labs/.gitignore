@@ -1,0 +1,21 @@
+.venv/
+.cache/
+__pycache__/
+.pytest_cache/
+*/work/
+# cut from the pinned model download by each module's setup.sh; weights are never committed
+*/supplied/classifier-layer.npz
+# written by each module's setup.sh from the cached dataset
+*/supplied/calib-*.npy
+# written by m7/setup.sh: the tuning images and the regressed INT8 file rebuilt from module 5's recipe
+*/supplied/tuning.npz
+*/supplied/cnn-int8-*.onnx
+# written by m9/setup.sh: one real layer's weight and inputs, and the text sets they were measured on
+*/supplied/layer-acts*.npz
+m9/supplied/text/
+
+# written by m10/setup.sh and m10/get-qlora.sh
+m10/supplied/*.npz
+
+# written by m12/setup.sh: two real layer tensors cut from the pinned model
+m12/supplied/layer12.npz

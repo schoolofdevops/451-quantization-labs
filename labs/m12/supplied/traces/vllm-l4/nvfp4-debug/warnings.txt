@@ -1,0 +1,19 @@
+(EngineCore pid=2315) WARNING 12-25 14:13:37 [model_executor/.../utils/quant_utils.py:388] MarlinNvFp4LinearKernel runs QuantKey(u8,scale(f8e4m3fn,dynamic,GroupShape(row=1, col=16)),scale2(f32,static,per_tensor),symmetric) activations as unquantized. Set VLLM_STRICT_QUANT_SCHEME=1 to forbid this fallback.
+(EngineCore pid=2315) DEBUG 12-25 14:13:37 [model_executor/.../linear/__init__.py:1429] Using MarlinNvFp4LinearKernel for NVFP4 GEMM
+(EngineCore pid=2315) WARNING 12-25 14:13:42 [model_executor/.../nvfp4/marlin.py:41] Your GPU does not have native support for FP4 computation but FP4 quantization is being used. Weight-only FP4 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.
+(EngineCore pid=2315) WARNING 12-25 14:13:42 [model_executor/.../quantization/kv_cache.py:158] Using KV cache scaling factor 1.0 for fp8_e4m3. If this is unintended, verify that k/v_scale scaling factors are properly set in the checkpoint.
+(EngineCore pid=2315) INFO 12-25 14:13:42 [model_executor/model_loader/utils.py:415]   linear    |   144 | MarlinNvFp4LinearKernel        | model.layers.[0-35].self_attn.{qkv_proj,o_proj}, model.layers.[0-35].mlp.{gate_up_proj,down_proj}
+(EngineCore pid=2315) INFO 12-25 14:13:42 [v1/worker/gpu/model_runner.py:461] Model loading took 5.98 GiB memory and 5.059686 seconds
+(EngineCore pid=2315) INFO 12-25 14:13:42 [v1/attention/backends/utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=2315) DEBUG 12-25 14:13:47 [v1/worker/gpu_worker.py:865] Memory profiling takes 5.06 seconds. Total non KV cache memory: 6.72GiB; torch peak memory increase: 0.54GiB; total consumed (from mem_get_info): 6.19GiB; weights memory: 5.98GiB.
+(EngineCore pid=2315) INFO 12-25 14:13:47 [v1/worker/gpu_worker.py:866] Available KV cache memory: 15.32 GiB
+(EngineCore pid=2315) DEBUG 12-25 14:13:47 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 3485 KV cache blocks (0.07 GiB physical).
+(EngineCore pid=2315) DEBUG 12-25 14:13:47 [v1/worker/extensible_kv_cache.py:218] Committed 3 of 3485 KV cache blocks (0.07 GiB physical).
+(EngineCore pid=2315) DEBUG 12-25 14:13:48 [v1/worker/extensible_kv_cache.py:218] Committed 257 of 3485 KV cache blocks (1.20 GiB physical).
+(EngineCore pid=2315) DEBUG 12-25 14:13:49 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 3485 KV cache blocks (0.07 GiB physical).
+(EngineCore pid=2315) DEBUG 12-25 14:13:49 [v1/worker/extensible_kv_cache.py:218] Committed 34 of 3485 KV cache blocks (0.21 GiB physical).
+(EngineCore pid=2315) DEBUG 12-25 14:13:50 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 3485 KV cache blocks (0.07 GiB physical).
+(EngineCore pid=2315) INFO 12-25 14:14:06 [v1/worker/extensible_kv_cache.py:710] Memory after warmup: 14.2 GiB free, 0.07 GiB committed to the KV cache, 0.55 GiB kept for transient activations (0.53 GiB allocated at peak, 0.55 GiB of torch reservation growth); 2880 KV cache blocks (12.66 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 8.16 GiB.
+(EngineCore pid=2315) INFO 12-25 14:14:06 [v1/core/kv_cache_utils.py:1218] GPU KV cache size: 184,320 tokens, Maximum concurrency for 4,096 tokens per request: 45.00x
+(EngineCore pid=2315) DEBUG 12-25 14:14:06 [v1/worker/extensible_kv_cache.py:218] Committed 2880 of 3485 KV cache blocks (12.66 GiB physical).
+(EngineCore pid=2315) INFO 12-25 14:14:06 [v1/worker/extensible_kv_cache.py:546] Extended KV cache to 2880 blocks (12.66 GiB).

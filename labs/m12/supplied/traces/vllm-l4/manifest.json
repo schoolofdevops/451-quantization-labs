@@ -1,0 +1,90 @@
+{
+  "schema": "trace-manifest/1",
+  "kind": "supplied-trace",
+  "captured": "2026-12-25",
+  "gpu": "NVIDIA L4",
+  "driver": "580.196.07",
+  "memory_total": "23034 MiB",
+  "cuda": "13.0.96",
+  "transformers": "5.25.1",
+  "vllm": "0.35.0",
+  "torch": "2.14.0",
+  "image": "common-cu129-ubuntu-2204-nvidia-580-v20261215",
+  "compute_capability": "8.9",
+  "device": {
+    "id": "nvidia-l4",
+    "name": "NVIDIA L4",
+    "compute_capability": "8.9",
+    "os": "Linux x86-64"
+  },
+  "runtime": {
+    "name": "vllm",
+    "version": "0.35.0",
+    "build": null,
+    "flags": []
+  },
+  "machine_type": "g2-standard-8",
+  "zone": "us-central1-a",
+  "artifacts": {
+    "fp8-course": {
+      "sha256": "8938e250f8055129176ba101b6b5c20185c2aa2b6763ddd498f9e018e0b19cb6",
+      "tensor_table_sha256": "0649627b3820342a4cf778021eb57e2f7d54b5038367fd231f636998efa6c78b",
+      "matches_laptop_pin": true
+    },
+    "nvfp4": {
+      "revision": "ccd10a893cbca613259517c3efe08e151ddf2b8e",
+      "tensor_table_sha256": "eede56dfc7a480adbc192156ce7ca02edf065778c2e92b27cbe24e904da1a64b"
+    }
+  },
+  "runs": {
+    "fp8-baseline": {
+      "flags_and_variables": [],
+      "started": true
+    },
+    "fp8-course": {
+      "flags_and_variables": [],
+      "started": true
+    },
+    "fp8-course-debug": {
+      "flags_and_variables": [
+        "VLLM_LOGGING_LEVEL=DEBUG"
+      ],
+      "started": true
+    },
+    "fp8-course-strict": {
+      "flags_and_variables": [
+        "VLLM_STRICT_QUANT_SCHEME=1"
+      ],
+      "started": true
+    },
+    "fp8-redhat": {
+      "flags_and_variables": [],
+      "started": true
+    },
+    "nvfp4-debug": {
+      "flags_and_variables": [
+        "VLLM_LOGGING_LEVEL=DEBUG"
+      ],
+      "started": true
+    },
+    "nvfp4-default": {
+      "flags_and_variables": [
+        "--quantization modelopt_fp4"
+      ],
+      "started": true
+    },
+    "nvfp4-strict": {
+      "flags_and_variables": [
+        "VLLM_STRICT_QUANT_SCHEME=1"
+      ],
+      "started": true
+    },
+    "nvfp4-strict-marlin": {
+      "flags_and_variables": [
+        "VLLM_STRICT_QUANT_SCHEME=1",
+        "--linear-backend marlin"
+      ],
+      "started": false
+    }
+  }
+}

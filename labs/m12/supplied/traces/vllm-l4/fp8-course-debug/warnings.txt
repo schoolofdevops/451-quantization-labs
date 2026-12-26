@@ -1,0 +1,13 @@
+(EngineCore pid=4925) INFO 12-25 14:20:33 [v1/worker/gpu/model_runner.py:461] Model loading took 0.59 GiB memory and 3.090868 seconds
+(EngineCore pid=4925) INFO 12-25 14:20:33 [v1/attention/backends/utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=4925) DEBUG 12-25 14:20:52 [v1/worker/gpu_worker.py:865] Memory profiling takes 18.90 seconds. Total non KV cache memory: 1.45GiB; torch peak memory increase: 0.52GiB; total consumed (from mem_get_info): 0.93GiB; weights memory: 0.59GiB.
+(EngineCore pid=4925) INFO 12-25 14:20:52 [v1/worker/gpu_worker.py:866] Available KV cache memory: 20.59 GiB
+(EngineCore pid=4925) DEBUG 12-25 14:20:52 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 28108 KV cache blocks (0.05 GiB physical).
+(EngineCore pid=4925) DEBUG 12-25 14:20:52 [v1/worker/extensible_kv_cache.py:218] Committed 257 of 28108 KV cache blocks (0.23 GiB physical).
+(EngineCore pid=4925) DEBUG 12-25 14:20:52 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 28108 KV cache blocks (0.05 GiB physical).
+(EngineCore pid=4925) DEBUG 12-25 14:20:52 [v1/worker/extensible_kv_cache.py:218] Committed 34 of 28108 KV cache blocks (0.05 GiB physical).
+(EngineCore pid=4925) DEBUG 12-25 14:20:52 [v1/worker/extensible_kv_cache.py:218] Committed 1 of 28108 KV cache blocks (0.05 GiB physical).
+(EngineCore pid=4925) INFO 12-25 14:20:59 [v1/worker/extensible_kv_cache.py:710] Memory after warmup: 20.41 GiB free, 0.05 GiB committed to the KV cache, 0.52 GiB kept for transient activations (0.52 GiB allocated at peak, 0.37 GiB of torch reservation growth); 25792 KV cache blocks (18.89 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 1.95 GiB.
+(EngineCore pid=4925) INFO 12-25 14:20:59 [v1/core/kv_cache_utils.py:1218] GPU KV cache size: 1,650,688 tokens, Maximum concurrency for 4,096 tokens per request: 403.00x
+(EngineCore pid=4925) DEBUG 12-25 14:20:59 [v1/worker/extensible_kv_cache.py:218] Committed 25792 of 28108 KV cache blocks (18.89 GiB physical).
+(EngineCore pid=4925) INFO 12-25 14:20:59 [v1/worker/extensible_kv_cache.py:546] Extended KV cache to 25792 blocks (18.89 GiB).

@@ -1,0 +1,39 @@
+{
+ "id": "chatcmpl-893e88c8a492991f",
+ "object": "chat.completion",
+ "created": 1798194899,
+ "model": "<home>/qg/ckpt-m9/gptq-inv32",
+ "choices": [
+  {
+   "index": 0,
+   "message": {
+    "role": "assistant",
+    "content": "Paris",
+    "refusal": null,
+    "audio": null,
+    "function_call": null,
+    "reasoning": null
+   },
+   "logprobs": null,
+   "finish_reason": "stop",
+   "stop_reason": null,
+   "token_ids": null,
+   "routed_experts": null,
+   "weight_versions": null
+  }
+ ],
+ "service_tier": null,
+ "system_fingerprint": "vllm-0.35.0-f1aa170e",
+ "usage": {
+  "prompt_tokens": 34,
+  "total_tokens": 36,
+  "completion_tokens": 2,
+  "completion_tokens_details": null
+ },
+ "prompt_logprobs": null,
+ "prompt_token_ids": null,
+ "prompt_text": null,
+ "kv_transfer_params": null,
+ "ec_transfer_params": null,
+ "metrics": null
+}

@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "id": "m3-w4a16-toy",
+      "describe": "The W4A16 path unpacks 16 bytes of weights and computes in 16-bit floats",
+      "run": "cd labs && uv run python m3/solution/w4a16.py",
+      "assert": { "contains": "weights 16 bytes, unpacked to float16   output float16" },
+      "hint": "Multiply the unpacked codes by np.float16(scale4) and cast X and the bias with .astype(np.float16)."
+    },
+    {
+      "id": "m3-int16-overflow",
+      "describe": "An INT16 accumulator returns -18616 for a true sum of 46920",
+      "run": "cd labs && uv run python m3/solution/overflow.py",
+      "assert": { "matches": "accumulator\\s+-18616\\s+int16" },
+      "hint": "Use np.int16 on both cast lines and set x_real to 3.28 wherever row 0 of W is positive."
+    },
+    {
+      "id": "m3-w4a16-real-layer",
+      "describe": "On the real layer the W4A16 path has an FP16 output and no integer accumulator",
+      "run": "cd labs && uv run qk ref linear m3/supplied/classifier-layer.npz --precision w4a16 --clip -0.17 0.17 --impl m3/solution/intlayer.py",
+      "assert": { "matches": "accumulator\\s+none[^\\n]*\\n\\s+output FP16\\s+sqnr_db \\d" },
+      "hint": "Write the precision as w4a16 and the range as two numbers after --clip: -0.17 0.17."
+    }
+  ]
+}

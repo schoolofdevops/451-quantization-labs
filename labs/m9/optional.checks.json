@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "id": "m9-opt-smooth-sweep",
+      "describe": "Records for alpha 0.3, 0.5, 0.7 and 0.8 on both layers; the activation ratio falls at every step on both; some alpha beats no smoothing on each; the prediction m9-smooth-alpha has an observed value",
+      "run": "cd labs && uv run python m9/verify.py opt-smooth-sweep 2>&1",
+      "assert": {
+        "matches": "^ok opt-smooth-sweep[\\s\\S]*$"
+      },
+      "hint": "Run bash m9/setup.sh --down-proj, then qk ref smooth on both layer files with --alpha 0.3 0.5 0.7 0.8, then qk predict m9-smooth-alpha --observed."
+    },
+    {
+      "id": "m9-opt-whole-model",
+      "describe": "The GPTQ checkpoint is larger than the Q4_K_M file; both files have exact_field records, GPTQ between 0.80 and 1.0 and Q4_K_M between 0.85 and 0.97; the manifest's device class is cpu",
+      "run": "cd labs && uv run python m9/verify.py opt-whole-model 2>&1",
+      "assert": {
+        "matches": "^ok opt-whole-model"
+      },
+      "hint": "Run the whole-model steps of the optional section in order. A different library, device or dtype gave 0.875 to 0.9375 in earlier runs; the range, not one value, is asserted (untested off macOS arm64)."
+    },
+    {
+      "id": "m9-opt-gpu-results",
+      "describe": "The supplied GPU folder matches its SHA256SUMS; the manifest names the GPU, driver, CUDA, torch and llm-compressor; the comparison holds supplied-trace rows for the rtn, gptq and awq runs (skipped while the folder is missing)",
+      "run": "cd labs && uv run python m9/verify.py opt-gpu-results 2>&1",
+      "assert": {
+        "matches": "^(ok|skip) opt-gpu-results"
+      },
+      "hint": "Run uv run qk compare --records m9/supplied/gpu/results.jsonl --module m9. If a checksum fails, copy m9/supplied/gpu again from the labs repository."
+    }
+  ]
+}

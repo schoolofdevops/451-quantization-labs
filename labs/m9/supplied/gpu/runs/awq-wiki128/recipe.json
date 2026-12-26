@@ -1,0 +1,10 @@
+{
+  "method": "awq",
+  "samples": 128,
+  "max_length": 256,
+  "seed": 451,
+  "dtype": "float32",
+  "device": "cuda",
+  "group_size": 128,
+  "calib": "wiki"
+}

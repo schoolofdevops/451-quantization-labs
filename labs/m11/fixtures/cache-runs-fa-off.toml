@@ -1,0 +1,7 @@
+# The break: flash attention turned off. A quantized V cache needs it, so the first q8_0 row is refused.
+weights = ["m11/work/llm-q8_0.gguf", "m11/work/llm-q4_k_m.gguf"]
+cache = ["f16", "q8_0"]
+context = [512, 32768]
+flash_attn = "off"
+threads = 4
+repetitions = 3

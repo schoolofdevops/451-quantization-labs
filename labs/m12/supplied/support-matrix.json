@@ -1,0 +1,591 @@
+{
+ "schema": "matrix/1",
+ "snapshot": "2026-12-24",
+ "note": "Every source cell names a page saved on the snapshot date; every live cell names the saved output of a probe on the course Mac. Anything no saved page or probe states is unknown, which is not the same as unsupported.",
+ "cells": [
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 CPU (arm64)",
+   "format": "int8",
+   "status": "a Q8_0 file runs on the CPU; the log shows a CPU_REPACK buffer",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "10-gguf-audit.out"
+   }
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 CPU (arm64)",
+   "format": "int4",
+   "status": "Q4_K_M file runs; its Q4_K tensors are repacked for the CPU (q4_K_8x8)",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "10-gguf-audit.out"
+   }
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 CPU (arm64)",
+   "format": "fp8",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 CPU (arm64)",
+   "format": "mxfp4",
+   "status": "block_mxfp4 (32 values) is defined in the ggml source; no MXFP4 file was run here",
+   "class": "source",
+   "source": {
+    "file": "10-ggml-mxfp4-source.out",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/7b923e60a/ggml/src/ggml-common.h"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 CPU (arm64)",
+   "format": "nvfp4",
+   "status": "block_nvfp4 (16 values) is defined in the ggml source; no NVFP4 file was run here",
+   "class": "source",
+   "source": {
+    "file": "10-ggml-mxfp4-source.out",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/7b923e60a/ggml/src/ggml-common.h"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 GPU (Metal)",
+   "format": "int8",
+   "status": "a Q8_0 file runs with the Metal device; whether its matmul kernels ran on the GPU is not stated",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "10-gguf-audit.out"
+   }
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 GPU (Metal)",
+   "format": "int4",
+   "status": "Q4_K_M file runs; the log lists Metal kernels for q4_K matmul",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "10-gguf-audit.out"
+   }
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 GPU (Metal)",
+   "format": "fp8",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 GPU (Metal)",
+   "format": "mxfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "llama.cpp 1.2.0",
+   "hardware": "Apple M4 GPU (Metal)",
+   "format": "nvfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "ONNX Runtime 1.32.0",
+   "hardware": "Apple M4 CPU (CPUExecutionProvider)",
+   "format": "int8",
+   "status": "INT8 QDQ CNN runs; with all graph optimizations the profile shows 11 node events instead of 31",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "07-ort-profile-int8.out"
+   }
+  },
+  {
+   "runtime": "ONNX Runtime 1.32.0",
+   "hardware": "Apple M4 CPU (CPUExecutionProvider)",
+   "format": "int4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "ONNX Runtime 1.32.0",
+   "hardware": "Apple M4 CPU (CPUExecutionProvider)",
+   "format": "fp8",
+   "status": "MatMul on float8 is refused at load; DequantizeLinear then a float32 MatMul runs",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "05-ort-fp8.out"
+   }
+  },
+  {
+   "runtime": "ONNX Runtime 1.32.0",
+   "hardware": "Apple M4 CPU (CPUExecutionProvider)",
+   "format": "mxfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "ONNX Runtime 1.32.0",
+   "hardware": "Apple M4 CPU (CPUExecutionProvider)",
+   "format": "nvfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "MLX 0.33.0",
+   "hardware": "Apple M4 GPU and CPU",
+   "format": "int8",
+   "status": "affine mode, 8 bits, group 64 quantizes (mx.quantize)",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "14-mlx-fp4.out"
+   }
+  },
+  {
+   "runtime": "MLX 0.33.0",
+   "hardware": "Apple M4 GPU and CPU",
+   "format": "int4",
+   "status": "affine mode, 4 bits, group 64 quantizes (mx.quantize)",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "14-mlx-fp4.out"
+   }
+  },
+  {
+   "runtime": "MLX 0.33.0",
+   "hardware": "Apple M4 GPU and CPU",
+   "format": "fp8",
+   "status": "mx.to_fp8 and mx.from_fp8 exist; mxfp8 mode quantizes and its quantized_matmul was not run",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "14-mlx-fp4.out"
+   }
+  },
+  {
+   "runtime": "MLX 0.33.0",
+   "hardware": "Apple M4 GPU and CPU",
+   "format": "mxfp4",
+   "status": "quantized_matmul runs on the GPU and the CPU, and matches the float matmul of the dequantized weight",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "14-mlx-fp4.out"
+   }
+  },
+  {
+   "runtime": "MLX 0.33.0",
+   "hardware": "Apple M4 GPU and CPU",
+   "format": "nvfp4",
+   "status": "quantized_matmul runs on the GPU and the CPU, and matches the float matmul of the dequantized weight",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "14-mlx-fp4.out"
+   }
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "int8",
+   "status": "table marks llm-compressor INT8 (W8A8) supported on Ada",
+   "class": "source",
+   "source": {
+    "file": "46-vllm-quantization-index.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "int4",
+   "status": "table marks AWQ and GPTQ (4-bit) supported on Ada",
+   "class": "source",
+   "source": {
+    "file": "46-vllm-quantization-index.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "fp8",
+   "status": "FP8 compute needs compute capability 8.9 or higher; the table marks llm-compressor FP8 (W8A8) supported on Ada",
+   "class": "source",
+   "source": {
+    "file": "47-vllm-llmcompressor-fp8.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/llm_compressor/fp8/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "mxfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "int8",
+   "status": "table marks llm-compressor INT8 (W8A8) supported on Hopper",
+   "class": "source",
+   "source": {
+    "file": "46-vllm-quantization-index.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "int4",
+   "status": "table marks AWQ and GPTQ (4-bit) supported on Hopper",
+   "class": "source",
+   "source": {
+    "file": "46-vllm-quantization-index.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "fp8",
+   "status": "FP8 compute needs compute capability 8.9 or higher; the table marks llm-compressor FP8 (W8A8) supported on Hopper",
+   "class": "source",
+   "source": {
+    "file": "47-vllm-llmcompressor-fp8.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/llm_compressor/fp8/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "mxfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "nvfp4",
+   "status": "on GPUs without a native FP4 GEMM kernel vLLM falls back to weight-only W4A16 through Marlin and logs a warning (the page does not list which GPUs)",
+   "class": "source",
+   "source": {
+    "file": "45-vllm-modelopt.txt",
+    "url": "https://docs.vllm.ai/en/stable/features/quantization/modelopt/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "vLLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "nvfp4",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "int8",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "int4",
+   "status": "hardware table row Ada Lovelace: W4A16 AWQ and W4A16 GPTQ marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "fp8",
+   "status": "hardware table row Ada Lovelace: FP8 (per tensor) marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "mxfp4",
+   "status": "hardware table row Ada Lovelace: MXFP4 column has no mark",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "nvfp4",
+   "status": "hardware table row Ada Lovelace: NVFP4 column has no mark",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "int8",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "int4",
+   "status": "hardware table row Hopper: W4A16 AWQ and W4A16 GPTQ marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "fp8",
+   "status": "hardware table row Hopper: FP8 (per tensor) marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "mxfp4",
+   "status": "hardware table row Hopper: MXFP4 column has no mark",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA H100 (Hopper, SM 9.0)",
+   "format": "nvfp4",
+   "status": "hardware table row Hopper: NVFP4 column has no mark",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA Blackwell (SM 100/103)",
+   "format": "int8",
+   "status": "no saved source or probe says",
+   "class": "unknown",
+   "source": null,
+   "fetched": null,
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA Blackwell (SM 100/103)",
+   "format": "int4",
+   "status": "hardware table row Blackwell(sm100/103): W4A16 AWQ and W4A16 GPTQ marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA Blackwell (SM 100/103)",
+   "format": "fp8",
+   "status": "hardware table row Blackwell(sm100/103): FP8 (per tensor) marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA Blackwell (SM 100/103)",
+   "format": "mxfp4",
+   "status": "hardware table row Blackwell(sm100/103): MXFP4 marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "TensorRT-LLM",
+   "hardware": "NVIDIA Blackwell (SM 100/103)",
+   "format": "nvfp4",
+   "status": "hardware table row Blackwell(sm100/103): NVFP4 marked Y",
+   "class": "source",
+   "source": {
+    "file": "44-trtllm-quantization.txt",
+    "url": "https://nvidia.github.io/TensorRT-LLM/latest/features/quantization.html"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  },
+  {
+   "runtime": "PyTorch 2.16.0",
+   "hardware": "Apple M4 CPU (arm64)",
+   "format": "fp8",
+   "status": "torch._scaled_mm on float8 inputs returns float32; its profile shows copy_, mul and mm (a widen, then a float matmul)",
+   "class": "live",
+   "source": null,
+   "fetched": null,
+   "probe": {
+    "device": "Apple M4",
+    "date": "2026-12-24",
+    "file": "13-torch-fp8-profile.out"
+   }
+  },
+  {
+   "runtime": "NVIDIA product page",
+   "hardware": "NVIDIA L4 (Ada, SM 8.9)",
+   "format": "fp8",
+   "status": "the specifications table lists an FP8 Tensor Core figure of 485 teraFLOPs (with a footnote); the page does not say which software uses it",
+   "class": "source",
+   "source": {
+    "file": "59-nvidia-l4.txt",
+    "url": "https://www.nvidia.com/en-us/data-center/l4/"
+   },
+   "fetched": "2026-12-24",
+   "probe": null
+  }
+ ]
+}

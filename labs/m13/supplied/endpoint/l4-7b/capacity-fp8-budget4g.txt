@@ -1,0 +1,4 @@
+(EngineCore pid=1564) INFO 12-25 12:08:14 [base.py:189] Using Transformers modeling backend.
+(EngineCore pid=1564) INFO 12-25 12:09:37 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=1564) INFO 12-25 12:09:52 [gpu_worker.py:779] Initial free memory 21.78 GiB, reserved 4.0 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=1564) INFO 12-25 12:09:52 [kv_cache_utils.py:1218] GPU KV cache size: 149,760 tokens, Maximum concurrency for 8,192 tokens per request: 18.28x

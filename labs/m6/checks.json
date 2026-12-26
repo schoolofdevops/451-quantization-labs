@@ -1,0 +1,76 @@
+{
+  "checks": [
+    {
+      "id": "m6-setup",
+      "describe": "The setup script finishes: the encoder and tokenizer match their pins and the FAQ files match their hash",
+      "run": "cd labs && bash m6/setup.sh 2>&1",
+      "assert": {
+        "contains": "setup: module 6 is ready"
+      },
+      "hint": "The first run needs a network connection once, for about 91 MB. Run it from the labs folder; it can be run again."
+    },
+    {
+      "id": "m6-quantize",
+      "describe": "The completed quantizer turns 36 of the 48 MatMul operators into MatMulInteger, with 24 DynamicQuantizeLinear nodes",
+      "run": "cd labs && uv run python m6/solution/quantize.py .cache/models/minilm/onnx/model.onnx m6/work/minilm-int8-dynamic.onnx >/dev/null 2>&1; uv run qk measure size m6/work/minilm-int8-dynamic.onnx --module m6 --precision int8-dynamic --by-op --baseline .cache/models/minilm/onnx/model.onnx --ops MatMul,MatMulInteger,DynamicQuantizeLinear | tr '\\n' ' '",
+      "assert": {
+        "matches": "(?=[\\s\\S]*DynamicQuantizeLinear\\s+0\\s+24\\s)(?=[\\s\\S]*\\sMatMulInteger\\s+0\\s+36\\s)[\\s\\S]*\\sMatMul\\s+48\\s+12\\s"
+      },
+      "hint": "In m6/starter/quantize.py call quantize_dynamic(args.source, args.output, weight_type=QuantType.QInt8, per_channel=args.per_channel) on the FP32 file. No calibration data is passed."
+    },
+    {
+      "id": "m6-encoder-recall",
+      "describe": "Recall@5 is 0.9500 with the FP32 encoder and 0.9417 with the INT8 encoder (each within 0.005)",
+      "run": "cd labs && echo \"fp32 $(jq -s -r '[.[]|select(.metric==\"recall_at_5\" and .artifact.name==\"faq-fp32-fp32.npz\")]|last|.value|if ((. - 0.95)|fabs) < 0.005 then \"ok\" else \"off \\(.)\" end' m6/work/results.jsonl) int8 $(jq -s -r '[.[]|select(.metric==\"recall_at_5\" and .artifact.name==\"faq-int8-fp32.npz\")]|last|.value|if ((. - 0.9417)|fabs) < 0.005 then \"ok\" else \"off \\(.)\" end' m6/work/results.jsonl)\"",
+      "assert": {
+        "contains": "fp32 ok int8 ok"
+      },
+      "hint": "Encode the documents with each encoder (qk encode), then measure each index with the encoder that made it: the FP32 index with the FP32 encoder, the INT8 index with the INT8 encoder."
+    },
+    {
+      "id": "m6-unsigned-run",
+      "describe": "The unsigned-codes run is on record with a Recall@5 below 0.1, and the final index holds signed int8 codes with zero point 0",
+      "run": "cd labs && echo \"worst $(jq -s -r '[.[]|select(.metric==\"recall_at_5\" and .artifact.name==\"faq-fp32-int8.npz\")|.value]|min' m6/work/results.jsonl) $(uv run python -c \"import numpy as np; d=np.load('m6/work/faq-fp32-int8.npz'); print('codes', d['codes'].dtype, 'zero point', int(d['zero_point']))\")\"",
+      "assert": {
+        "matches": "worst 0(\\.0\\d*)? codes int8 zero point 0"
+      },
+      "hint": "Run compress_index.py as it is first (unsigned codes, Recall@5 0.0000), measure it, then replace the three lines with choose_qparams(..., signed=True) and quantize, and run it again. Codes for values that can be negative need a signed type."
+    },
+    {
+      "id": "m6-int8-index",
+      "describe": "The INT8 index of the FP32 encoder holds Recall@5 0.9500 (within 0.005) in 46,084 bytes, less than the 184,320 of the float index",
+      "run": "cd labs && echo \"recall $(jq -s -r '[.[]|select(.metric==\"recall_at_5\" and .artifact.name==\"faq-fp32-int8.npz\")]|last|.value|if ((. - 0.95)|fabs) < 0.005 then \"ok\" else \"off \\(.)\" end' m6/work/results.jsonl) bytes $(jq -s -r '[.[]|select(.metric==\"index_bytes\" and .artifact.name==\"faq-fp32-int8.npz\")]|last|.value' m6/work/results.jsonl)\"",
+      "assert": {
+        "contains": "recall ok bytes 46084"
+      },
+      "hint": "Measure the fixed index after the edit: qk measure quality ... --index m6/work/faq-fp32-int8.npz with the FP32 encoder. 46,084 bytes is 46,080 code bytes and a 4-byte scale."
+    },
+    {
+      "id": "m6-latency",
+      "describe": "Latency is on record for both encoders at 8, 32 and 128 tokens, 200 timed runs each",
+      "run": "cd labs && jq -r 'select(.metric==\"latency_ms\") | \"\\(.artifact.name) \\(.slice) n=\\(.stats.n)\"' m6/work/results.jsonl | sort -u | tr '\\n' ';'",
+      "assert": {
+        "matches": "minilm-int8-dynamic\\.onnx seq:128 n=200;minilm-int8-dynamic\\.onnx seq:32 n=200;minilm-int8-dynamic\\.onnx seq:8 n=200;model\\.onnx seq:128 n=200;model\\.onnx seq:32 n=200;model\\.onnx seq:8 n=200;"
+      },
+      "hint": "Run qk measure latency for the FP32 encoder and for the INT8 encoder, both with --module m6. The sequence lengths 8, 32 and 128 come from the manifest, so run qk manifest init first."
+    },
+    {
+      "id": "m6-comparison",
+      "describe": "The comparison joins four index files, with a Recall@5 row for each",
+      "run": "cd labs && uv run qk compare m6/work/faq-fp32-fp32.npz m6/work/faq-int8-fp32.npz m6/work/faq-fp32-int8.npz m6/work/faq-int8-int8.npz --module m6 >/dev/null 2>&1; echo \"files $(jq '[.baseline]+.candidates|length' m6/work/report/comparison.json) recall rows $(jq '[.rows[]|select(.metric==\"recall_at_5\")]|length' m6/work/report/comparison.json)\"",
+      "assert": {
+        "contains": "files 4 recall rows 4"
+      },
+      "hint": "Make all four index files (two encoders, two storage types) and measure Recall@5 for each before running qk compare with the FP32 float index first."
+    },
+    {
+      "id": "m6-work-complete",
+      "describe": "The manifest, the recorded results and both predictions are in place",
+      "run": "cd labs && uv run qk check m6",
+      "assert": {
+        "contains": "PASS"
+      },
+      "hint": "Run uv run qk check m6 and read each FAIL line; it names the file and what is missing. The predictions are stored with qk predict m6-encoder-topk --answer \"...\" and qk predict m6-seq-speed --answer \"...\" before the runs they are about."
+    }
+  ]
+}

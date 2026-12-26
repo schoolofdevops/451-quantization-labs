@@ -1,0 +1,7 @@
+(EngineCore pid=12949) INFO 12-25 10:39:38 [utils.py:415]   linear    |    96 | MarlinLinearKernel       | model.layers.[0-23].self_attn.{o_proj,qkv_proj}, model.layers.[0-23].mlp.{down_proj,gate_up_proj}
+(EngineCore pid=12949) INFO 12-25 10:39:38 [model_runner.py:461] Model loading took 0.43 GiB memory and 2.912419 seconds
+(EngineCore pid=12949) INFO 12-25 10:39:38 [utils.py:428] Using LBNHC KV cache layout.
+(EngineCore pid=12949) INFO 12-25 10:40:03 [gpu_worker.py:866] Available KV cache memory: 20.89 GiB
+(EngineCore pid=12949) INFO 12-25 10:40:17 [extensible_kv_cache.py:710] Memory after warmup: 20.7 GiB free, 0.05 GiB committed to the KV cache, 0.52 GiB kept for transient activations (0.52 GiB allocated at peak, 0.37 GiB of torch reservation growth); 26240 KV cache blocks (19.22 GiB) fit within the requested 22.03 GiB. Torch may reserve up to 1.72 GiB.
+(EngineCore pid=12949) INFO 12-25 10:40:17 [kv_cache_utils.py:1218] GPU KV cache size: 1,679,360 tokens, Maximum concurrency for 4,096 tokens per request: 410.00x
+(EngineCore pid=12949) INFO 12-25 10:40:17 [extensible_kv_cache.py:546] Extended KV cache to 26240 blocks (19.22 GiB).

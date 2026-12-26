@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "id": "m1-first-sentence-unchanged",
+      "describe": "At INT8 the first sentence is still POSITIVE",
+      "run": "cd labs && uv run python m1/solution/classify.py int8",
+      "assert": { "matches": "^POSITIVE\\s+0\\.99\\d+\\s+The checkout was quick" },
+      "hint": "Compare your classify.py with labs/m1/solution/classify.py."
+    },
+    {
+      "id": "m1-fifth-sentence-fp32",
+      "describe": "At FP32 the fifth sentence is NEGATIVE",
+      "run": "cd labs && uv run python m1/solution/classify.py fp32",
+      "assert": { "matches": "^NEGATIVE\\s+0\\.\\d+\\s+The jacket looks great" },
+      "hint": "Check that the fp32 entry points at onnx/model.onnx."
+    },
+    {
+      "id": "m1-fifth-sentence-int8",
+      "describe": "At INT8 the fifth sentence is POSITIVE",
+      "run": "cd labs && uv run python m1/solution/classify.py int8",
+      "assert": { "matches": "^POSITIVE\\s+0\\.\\d+\\s+The jacket looks great" },
+      "hint": "Check that the int8 entry points at onnx/model_int8.onnx."
+    },
+    {
+      "id": "m1-prediction",
+      "describe": "The prediction script counts the parameters and applies the rule",
+      "run": "cd labs && uv run python m1/solution/predict.py",
+      "assert": { "contains": "parameters 66955010  predicted 267820040" },
+      "hint": "The rule is parameter count times bits, divided by 8."
+    },
+    {
+      "id": "m1-work-complete",
+      "describe": "Manifest, recorded measurements and baseline card are in place",
+      "run": "cd labs && uv run qk check m1",
+      "assert": { "exit": 0 },
+      "hint": "Run uv run qk check m1 and read each FAIL line; it names the file and what is missing."
+    },
+    {
+      "id": "m1-memory-recorded",
+      "describe": "Peak memory was recorded for both precisions",
+      "run": "cd labs && grep -c peak_rss_bytes m1/work/results.jsonl",
+      "assert": { "matches": "^([2-9]|[1-9][0-9]+)$" },
+      "hint": "Run both qk measure memory commands, one for fp32 and one for int8."
+    }
+  ]
+}

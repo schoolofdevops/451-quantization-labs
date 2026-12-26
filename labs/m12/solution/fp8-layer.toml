@@ -1,0 +1,8 @@
+# One layer of the model, stored in 8-bit float, and how the arithmetic reads it.
+weights = "m12/supplied/layer12.npz"
+key = "q_proj"
+store = "float8e4m3fn"
+scale = "per-tensor"
+# A DequantizeLinear node widens the stored float8 weight to float32, then MatMul runs in float32.
+layout = "qdq"
+opset = 19

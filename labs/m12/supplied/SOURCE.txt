@@ -1,0 +1,19 @@
+Layer 12 q_proj of two llm-compressor checkpoints of Qwen/Qwen2.5-0.5B-Instruct (revision 7ae557604adf67be50417f59c2c2f167def9a775).
+
+ckpt-l12-q_proj.npz holds the stored bytes of one tensor, as the safetensors files hold them:
+  nvfp4_weight_packed       uint8 [896, 448]   two E2M1 codes per byte, low nibble first
+  nvfp4_weight_scale        uint8 [896, 56]    E4M3 bytes, one per block of 16 values
+  nvfp4_weight_global_scale float32 [1]        decode = value x block scale / global scale
+  mxfp4_weight_packed       uint8 [896, 448]
+  mxfp4_weight_scale        uint8 [896, 28]    E8M0 codes (bias 127), one per block of 32 values
+
+Recipe: llm-compressor 0.16.0 with compressed-tensors 0.21.0, QuantizationModifier(targets="Linear", scheme="NVFP4A16" or
+"MXFP4A16", ignore=["lm_head"]), data free, on the CPU (planning/modules/m12/probes/16_llmc_make.py in the course source;
+the NVFP4 build took 254.0 s, the MXFP4 build 23.5 s). The learner never rebuilds them.
+Checkpoint files (sha256 of model.safetensors):
+  NVFP4A16  1eb3b250de88797fa221bf76b2b58597a8291857a07e95dc51fec7af9e774010
+  MXFP4A16  0e7112786070d6cef7e94007cc38ca8a054d57bd50b0442e7cd2725d4d530fff
+Licence of the base model: Apache-2.0. The two tensors are derived from it and carry the same licence.
+
+headers/*.json hold the safetensors header and quantization_config of the FP8_DYNAMIC, MXFP4A16 and NVFP4A16 checkpoints
+(text only, no tensor data), so the stored table of a checkpoint can be read without building it.

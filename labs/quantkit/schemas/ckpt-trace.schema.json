@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ckpt-trace/1",
+  "type": "object",
+  "required": ["schema", "checkpoint", "prompt_tokens", "top1", "versions", "after_load", "after_forward", "operators"],
+  "properties": {
+    "schema": { "const": "ckpt-trace/1" },
+    "checkpoint": { "type": "string" },
+    "prompt_tokens": { "type": "integer", "minimum": 1 },
+    "top1": { "type": "string" },
+    "wall_s": { "type": "number" },
+    "versions": { "type": "object", "additionalProperties": { "type": "string" } },
+    "after_load": { "$ref": "#/definitions/snapshot" },
+    "after_forward": { "$ref": "#/definitions/snapshot" },
+    "operators": { "type": "object", "additionalProperties": { "type": "integer" } }
+  },
+  "definitions": {
+    "snapshot": {
+      "type": "object",
+      "required": ["dtypes", "bytes", "down_proj0"],
+      "properties": {
+        "dtypes": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "bytes": { "type": "integer" },
+        "down_proj0": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}

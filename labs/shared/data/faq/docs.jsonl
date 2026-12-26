@@ -1,0 +1,120 @@
+{"id": "deploy-start", "text": "How do I deploy a service? Run `tl deploy <service>` from the repository root; it builds the image, pushes it and rolls it out to staging first."}
+{"id": "deploy-prod", "text": "How do I promote a release to production? After staging is green, run `tl promote <service> --to prod`; a second engineer must approve the promotion in the release channel."}
+{"id": "deploy-freeze", "text": "When are deploys frozen? Production deploys are frozen from Friday 16:00 to Monday 09:00 and during the two weeks of the holiday sale, except for approved hotfixes."}
+{"id": "deploy-hotfix", "text": "How do I ship a hotfix during a freeze? Open a hotfix ticket, get the on-call lead to approve it, then run `tl promote --hotfix`; the freeze check is skipped only with that flag."}
+{"id": "deploy-canary", "text": "What is a canary deploy? The new version first receives 5% of traffic for 15 minutes; if the error rate stays under the threshold it is promoted to all pods automatically."}
+{"id": "deploy-stuck", "text": "My deploy is stuck at 'waiting for pods'. Usually the new pods fail their readiness probe; run `tl pods <service>` and read the events of the newest pod."}
+{"id": "deploy-history", "text": "Where can I see who deployed what? `tl history <service>` lists every deploy with the commit, the author, the time and the approver."}
+{"id": "deploy-config", "text": "How do I change an environment variable without a code change? Edit the service's config in the settings repository and run `tl deploy --config-only`."}
+{"id": "deploy-preview", "text": "Can I get a preview environment for a pull request? Add the label `preview` to the pull request; a temporary environment is created and deleted when the pull request closes."}
+{"id": "deploy-regions", "text": "How do I deploy to only one region? Pass `--region eu-west` to `tl deploy`; without it the rollout goes to every region one after another."}
+{"id": "rollback-how", "text": "How do I roll back a bad release? Run `tl rollback <service>`; it redeploys the previous image and keeps the current config."}
+{"id": "rollback-version", "text": "How do I roll back to a specific older version? Use `tl rollback <service> --to <commit>`; any image from the last 30 days can be restored."}
+{"id": "rollback-db", "text": "Does a rollback undo database migrations? No. Migrations are never reverted automatically; write a forward migration that undoes the change."}
+{"id": "rollback-auto", "text": "When does the platform roll back on its own? If the canary error rate exceeds 2% or latency doubles, the rollout is stopped and the previous version is restored."}
+{"id": "rollback-config", "text": "How do I undo a config change? Revert the commit in the settings repository and run `tl deploy --config-only`; config has no separate rollback command."}
+{"id": "rollback-after", "text": "What should I do after a rollback? Post in the incident channel, keep the bad image for analysis and open a postmortem ticket within one working day."}
+{"id": "rollback-flag", "text": "Is a feature flag faster than a rollback? Yes. Turning a flag off takes effect in seconds and needs no deploy; use it when the change is behind a flag."}
+{"id": "rollback-mobile", "text": "Can I roll back the mobile app? No. Mobile releases cannot be withdrawn from users' phones; disable the feature with a remote flag instead."}
+{"id": "rollback-cache", "text": "After a rollback users still see the new page. The CDN still holds cached copies; purge the affected paths with `tl cdn purge`."}
+{"id": "rollback-fail", "text": "My rollback failed with 'image not found'. Images older than 30 days are deleted from the registry; rebuild that commit with `tl build --commit`."}
+{"id": "logs-where", "text": "Where are application logs? Every service's standard output is collected and searchable in the log viewer for 14 days."}
+{"id": "logs-tail", "text": "How do I follow logs live? Run `tl logs <service> --follow`; add `--pod` to follow a single pod."}
+{"id": "logs-retention", "text": "How long are logs kept? Application logs are kept 14 days, audit logs 400 days; older logs can be requested from the archive."}
+{"id": "logs-format", "text": "What log format should I use? Write one JSON object per line with the fields time, level, message and request_id."}
+{"id": "logs-pii", "text": "Can I log customer email addresses? No. Personal data must not appear in logs; log the customer id instead."}
+{"id": "logs-missing", "text": "My logs are missing. Logs written to a file inside the container are not collected; write to standard output."}
+{"id": "logs-level", "text": "How do I turn on debug logs in production? Set LOG_LEVEL=debug with a config-only deploy and turn it back within one hour."}
+{"id": "logs-request", "text": "How do I find all logs for one request? Search for its request_id; the gateway adds it to every request and passes it to downstream services."}
+{"id": "logs-cost", "text": "Why is our log bill high? Debug logging left on and logging every cache hit are the usual causes; check the volume per service on the cost page."}
+{"id": "logs-export", "text": "How do I export logs for a customer complaint? Use the export button in the log viewer; exports are limited to 1 million lines."}
+{"id": "alert-create", "text": "How do I create an alert? Add a rule to the service's alerts file; it needs a metric, a threshold, a duration and an owner team."}
+{"id": "alert-page", "text": "Which alerts page the on-call engineer? Only alerts marked severity critical page; warnings go to the team channel."}
+{"id": "alert-silence", "text": "How do I silence an alert during maintenance? Create a silence in the alert manager with an end time; silences longer than 24 hours need approval."}
+{"id": "alert-noisy", "text": "An alert keeps firing and resolving. Increase its duration so that short spikes do not fire it, or alert on a rate over 5 minutes."}
+{"id": "metrics-custom", "text": "How do I add a custom metric? Expose it on the /metrics endpoint in Prometheus format; it is scraped every 30 seconds."}
+{"id": "metrics-dashboard", "text": "Where are the service dashboards? Every service gets a default dashboard with request rate, errors and latency; add panels in the dashboards repository."}
+{"id": "metrics-latency", "text": "Which latency should I alert on? Alert on the 95th or 99th percentile, never the average; the average hides slow requests."}
+{"id": "metrics-retention", "text": "How long are metrics kept? Raw metrics are kept 15 days and 5-minute averages for 13 months."}
+{"id": "oncall-rota", "text": "How does the on-call rota work? Each team has one primary and one secondary for a week; swaps are made in the rota tool."}
+{"id": "oncall-escalate", "text": "The on-call engineer did not answer. A page escalates to the secondary after 10 minutes and to the engineering manager after 20."}
+{"id": "secret-add", "text": "How do I add a secret? Run `tl secret set <service> <NAME>`; the value is read from your terminal and stored encrypted in the vault."}
+{"id": "secret-read", "text": "How does my service read a secret? Secrets are mounted as environment variables at start; a change needs a restart of the pods."}
+{"id": "secret-rotate", "text": "How do I rotate a database password? Create the new password, set it with `tl secret set`, restart the service, then remove the old password."}
+{"id": "secret-leak", "text": "I pushed a secret to Git. Rotate it at once, then tell the security team; removing the commit is not enough because clones already have it."}
+{"id": "secret-local", "text": "How do I use secrets on my laptop? Run `tl secret pull --env dev`; production secrets are never available on laptops."}
+{"id": "secret-audit", "text": "Who read a secret? The vault's audit log records every read with the service or person and the time."}
+{"id": "secret-share", "text": "How do I share a password with a colleague? Use the team vault folder, never chat or email."}
+{"id": "secret-expire", "text": "Do API keys expire? Keys issued by the platform expire after 90 days; you get a reminder 14 days before."}
+{"id": "secret-ci", "text": "How does CI get deploy credentials? CI uses short-lived tokens issued per pipeline run; do not store long-lived keys in CI settings."}
+{"id": "secret-size", "text": "Is there a size limit for secrets? Yes, 64 KB per secret; store certificates or larger files as a mounted file instead."}
+{"id": "tls-cert", "text": "How do I get a TLS certificate for a new domain? Add the domain to the service's ingress; a certificate is issued and renewed automatically."}
+{"id": "tls-expire", "text": "A certificate expired. Automatic renewal fails when the DNS record points elsewhere; check the record, then run `tl certs renew`."}
+{"id": "tls-custom", "text": "Can I use a certificate bought from a vendor? Yes; upload it with `tl certs upload`, but you must renew it yourself."}
+{"id": "dns-record", "text": "How do I add a DNS record? Add it to the DNS repository and open a pull request; records go live a few minutes after merge."}
+{"id": "dns-ttl", "text": "Why does my DNS change not show up? Resolvers cache the old record until its TTL runs out; lower the TTL a day before a planned change."}
+{"id": "tls-internal", "text": "Do internal services need TLS? Yes. Service-to-service traffic uses mutual TLS from the service mesh; no code change is needed."}
+{"id": "tls-error", "text": "Clients report 'certificate not trusted'. The intermediate certificate is probably missing from the chain; upload the full chain."}
+{"id": "dns-internal", "text": "How do I call another service inside the cluster? Use its internal name, <service>.<team>.internal; do not use public DNS names."}
+{"id": "tls-version", "text": "Which TLS versions are allowed? TLS 1.2 and 1.3; older versions are rejected at the load balancer."}
+{"id": "dns-domain", "text": "How do I register a new public domain? Ask the platform team in the request channel; domains are bought centrally."}
+{"id": "db-create", "text": "How do I get a database for my service? Request one with `tl db create`; you get a PostgreSQL database with backups turned on."}
+{"id": "db-migrate", "text": "How do I run a schema migration? Add the migration file to the service; it runs before the new version starts, during deploy."}
+{"id": "db-long-migration", "text": "A migration will lock a big table. Run it in batches or create the index concurrently; migrations over 5 minutes are stopped."}
+{"id": "db-backup", "text": "How often is the database backed up? Every night, with point-in-time recovery for the last 7 days."}
+{"id": "db-restore", "text": "How do I restore a database to an earlier time? Run `tl db restore --to <time>`; it restores into a new database so you can compare first."}
+{"id": "db-slow", "text": "My queries got slow. Check the slow-query log on the database dashboard and look for a missing index or a sequential scan."}
+{"id": "db-connections", "text": "I get 'too many connections'. Each pod opens its own pool; lower the pool size or use the connection pooler."}
+{"id": "db-readonly", "text": "How do I give analysts read access? Create a read replica user with `tl db grant --readonly`; analysts never get access to the primary."}
+{"id": "db-upgrade", "text": "How do I upgrade PostgreSQL? The platform team upgrades minor versions automatically; major upgrades are scheduled with each team."}
+{"id": "db-delete", "text": "How do I delete a database I no longer need? Run `tl db delete`; the data is kept 30 days before it is removed for good."}
+{"id": "cdn-purge", "text": "How do I clear the CDN cache? Run `tl cdn purge <path>`; a purge of everything needs approval because it loads the origin."}
+{"id": "cdn-headers", "text": "How long does the CDN keep a page? It follows the Cache-Control header your service sends; without one, nothing is cached."}
+{"id": "cache-redis", "text": "How do I get a Redis cache? Request one with `tl cache create`; caches are not backed up, so never keep the only copy of data there."}
+{"id": "cache-stale", "text": "Users see old prices. The price service caches for 10 minutes; publish a cache invalidation event when a price changes."}
+{"id": "cache-memory", "text": "The Redis cache is full. Keys without an expiry fill it up; set a TTL on every key."}
+{"id": "cdn-images", "text": "How are product images served? Through the image CDN, which resizes them on request; pass width and format in the URL."}
+{"id": "cache-local", "text": "Should I cache inside my service? Only for small data that can be a few seconds stale; use Redis when pods must agree."}
+{"id": "cdn-error", "text": "The CDN returns 503. The origin did not answer within 30 seconds; look at the service's latency, not the CDN."}
+{"id": "cache-key", "text": "Two users saw each other's cart. The cache key did not include the user id; personal pages must never be cached at the CDN."}
+{"id": "cdn-region", "text": "Is the CDN available in every country? Yes, except where it is blocked; those requests go straight to the origin."}
+{"id": "queue-create", "text": "How do I create a message queue? Declare it in the service's queues file; a dead-letter queue is created with it."}
+{"id": "queue-dead", "text": "Messages end up in the dead-letter queue. They failed five times; read the error attached to the message, fix the consumer and replay them."}
+{"id": "queue-replay", "text": "How do I replay messages from the dead-letter queue? Run `tl queue replay <queue>`; replay is safe only if the consumer is idempotent."}
+{"id": "queue-order", "text": "Are messages delivered in order? Only within one partition key; across keys the order is not guaranteed."}
+{"id": "queue-backlog", "text": "The queue backlog keeps growing. Add consumers, or check whether one slow message is blocking a partition."}
+{"id": "job-cron", "text": "How do I schedule a nightly job? Add a cron entry to the service's jobs file; times are in UTC."}
+{"id": "job-fail", "text": "My scheduled job failed and nobody noticed. Add an alert on the job's failure metric; failures are not reported by default."}
+{"id": "job-long", "text": "How long can a job run? Jobs are stopped after 6 hours; split longer work into batches."}
+{"id": "queue-size", "text": "Is there a size limit for messages? 256 KB per message; put large payloads in object storage and send the link."}
+{"id": "job-manual", "text": "How do I run a job by hand? Run `tl job run <job>`; it uses the same image and config as the scheduled run."}
+{"id": "access-request", "text": "How do I get access to a production system? Request it in the access portal; your manager approves and access expires after 12 hours."}
+{"id": "access-sso", "text": "How do I log in to internal tools? With single sign-on through the company identity provider; local accounts are not allowed."}
+{"id": "access-ssh", "text": "Can I SSH into a production server? No. Use `tl exec` into a pod; every session is recorded."}
+{"id": "access-new-joiner", "text": "What access does a new engineer get? Read access to code and dashboards on day one; production access after the security training."}
+{"id": "access-leaver", "text": "What happens to access when someone leaves? It is removed the same day by the identity provider; shared credentials they knew are rotated."}
+{"id": "access-mfa", "text": "Is multi-factor authentication required? Yes, for every internal tool; hardware keys are required for production access."}
+{"id": "access-service", "text": "How does one service get permission to call another? Add the caller to the callee's allow list in the mesh policy file."}
+{"id": "access-bucket", "text": "How do I give a service access to a storage bucket? Add the bucket to the service's permissions file; never share bucket keys."}
+{"id": "access-audit", "text": "Who has access to my service? `tl access list <service>` prints every person and service with their role."}
+{"id": "access-break-glass", "text": "Production is down and the access portal is down too. Use the break-glass account in the safe; using it opens an incident automatically."}
+{"id": "ci-slow", "text": "Why is my CI pipeline slow? Most time goes to installing dependencies; turn on the dependency cache in the pipeline file."}
+{"id": "ci-flaky", "text": "A test fails only sometimes. Mark it with the flaky label so it is retried once, and open a ticket; the label expires after 14 days."}
+{"id": "ci-required", "text": "Which checks must pass before merge? Build, unit tests, lint and the security scan; the repository settings list them."}
+{"id": "ci-secrets", "text": "My pipeline cannot read a secret. Pipelines from forks get no secrets; push the branch to the main repository."}
+{"id": "ci-runner", "text": "Can I use a bigger CI machine? Set `runner: large` in the pipeline file; large runners cost four times as much."}
+{"id": "ci-artifact", "text": "How long are build artifacts kept? 30 days; release images are kept for a year."}
+{"id": "ci-scan", "text": "The security scan blocks my merge. Upgrade the vulnerable dependency, or ask the security team for a time-limited exception."}
+{"id": "ci-local", "text": "How do I run the pipeline on my laptop? Run `tl ci local`; it runs the same steps in containers."}
+{"id": "ci-monorepo", "text": "Only part of the repository changed but everything rebuilt. Set path filters so each job runs only when its folder changes."}
+{"id": "ci-cache-bad", "text": "CI passes but the build fails after merge. A stale cache can hide a missing dependency; clear the cache and run again."}
+{"id": "cost-page", "text": "Where can I see what my service costs? The cost page shows compute, storage and logs per service and per day."}
+{"id": "cost-reduce", "text": "How do I lower my service's cost? Right-size requests to the measured usage and scale down staging at night."}
+{"id": "res-memory", "text": "My pod was killed with OOMKilled. It used more memory than its limit; raise the limit or find the leak with a heap profile."}
+{"id": "res-cpu", "text": "My service is slow but CPU looks low. It may be throttled at its CPU limit; compare usage with the limit on the dashboard."}
+{"id": "res-autoscale", "text": "How does autoscaling work? Pods are added when CPU stays above 70% for 3 minutes and removed after 10 minutes below 40%."}
+{"id": "res-quota", "text": "I get 'quota exceeded' when deploying. Your team's namespace has reached its CPU or memory quota; ask for more in the request channel."}
+{"id": "res-gpu", "text": "How do I get a GPU for a model? Request the gpu node pool in the service's settings; GPUs are limited and need a cost estimate."}
+{"id": "cost-budget", "text": "What happens when we go over budget? The team lead gets a warning at 80% and finance reviews any month above 110%."}
+{"id": "res-disk", "text": "My pod ran out of disk. The container's local disk is small and temporary; use a volume or object storage for files."}
+{"id": "cost-tags", "text": "Why is my cost shown as unallocated? Resources without the team tag cannot be assigned; add the tag in the resource definition."}

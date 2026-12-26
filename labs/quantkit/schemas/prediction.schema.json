@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "prediction/1",
+  "type": "object",
+  "required": ["schema", "step", "question", "predicted", "observed", "matched"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "prediction/1" },
+    "step": { "type": "string", "pattern": "^m[0-9]+-[a-z0-9-]+$" },
+    "question": { "type": "string", "minLength": 1 },
+    "predicted": { "type": "string", "minLength": 1 },
+    "observed": { "type": ["string", "null"] },
+    "matched": { "type": ["boolean", "null"] }
+  }
+}

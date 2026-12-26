@@ -1,0 +1,262 @@
+{
+  "schema": "decision/1",
+  "brief": "structured-extraction",
+  "declared_before_results": true,
+  "thresholds": [
+    {
+      "metric": "file_bytes",
+      "rule": "reduction_at_least",
+      "value": 0.5,
+      "slice": null,
+      "stat": null,
+      "resolution": null
+    },
+    {
+      "metric": "exact_field",
+      "rule": "drop_at_most",
+      "value": 0.0417,
+      "slice": null,
+      "stat": null,
+      "resolution": 0.010416666666666666
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "rule": "at_most",
+      "value": 734003200,
+      "slice": null,
+      "stat": null,
+      "resolution": null
+    }
+  ],
+  "baseline": "llm-f16.gguf",
+  "alternatives": [
+    "llm-q8_0.gguf",
+    "llm-q4_k_m.gguf",
+    "llm-q3_k_m.gguf"
+  ],
+  "checks": [
+    {
+      "threshold": 0,
+      "artifact": "llm-q8_0.gguf",
+      "status": "fail",
+      "observed": 0.4658049207474563,
+      "limit": 0.5,
+      "units": null,
+      "mixed": true
+    },
+    {
+      "threshold": 0,
+      "artifact": "llm-q4_k_m.gguf",
+      "status": "pass",
+      "observed": 0.5998484777963675,
+      "limit": 0.5,
+      "units": null,
+      "mixed": true
+    },
+    {
+      "threshold": 0,
+      "artifact": "llm-q3_k_m.gguf",
+      "status": "pass",
+      "observed": 0.6424387253079547,
+      "limit": 0.5,
+      "units": null,
+      "mixed": true
+    },
+    {
+      "threshold": 1,
+      "artifact": "llm-q8_0.gguf",
+      "status": "pass",
+      "observed": 0.01041666666666674,
+      "limit": 0.0417,
+      "units": "1 field",
+      "mixed": true
+    },
+    {
+      "threshold": 1,
+      "artifact": "llm-q4_k_m.gguf",
+      "status": "pass",
+      "observed": 0.0,
+      "limit": 0.0417,
+      "units": "0 fields",
+      "mixed": true
+    },
+    {
+      "threshold": 1,
+      "artifact": "llm-q3_k_m.gguf",
+      "status": "fail",
+      "observed": 0.35416666666666674,
+      "limit": 0.0417,
+      "units": "34 fields",
+      "mixed": true
+    },
+    {
+      "threshold": 2,
+      "artifact": "llm-q8_0.gguf",
+      "status": "fail",
+      "observed": 843972608,
+      "limit": 734003200,
+      "units": null,
+      "mixed": true
+    },
+    {
+      "threshold": 2,
+      "artifact": "llm-q4_k_m.gguf",
+      "status": "pass",
+      "observed": 706625536,
+      "limit": 734003200,
+      "units": null,
+      "mixed": true
+    },
+    {
+      "threshold": 2,
+      "artifact": "llm-q3_k_m.gguf",
+      "status": "pass",
+      "observed": 666812416,
+      "limit": 734003200,
+      "units": null,
+      "mixed": true
+    }
+  ],
+  "percentile_rule": "nearest rank, the ceil(0.95 n)-th of n sorted values; no threshold uses a percentile",
+  "mixed_manifests": true,
+  "speed": [
+    {
+      "artifact": "llm-f16.gguf",
+      "metric": "gen_tokens_per_s",
+      "slice": "gen:32",
+      "median": 9.57713,
+      "min": 9.41225,
+      "max": 13.3901,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-q3_k_m.gguf",
+      "metric": "gen_tokens_per_s",
+      "slice": "gen:32",
+      "median": 51.2314,
+      "min": 28.5619,
+      "max": 72.2935,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-q4_k_m.gguf",
+      "metric": "gen_tokens_per_s",
+      "slice": "gen:32",
+      "median": 86.1171,
+      "min": 18.7616,
+      "max": 141.855,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-q8_0.gguf",
+      "metric": "gen_tokens_per_s",
+      "slice": "gen:32",
+      "median": 23.7287,
+      "min": 21.6836,
+      "max": 24.9029,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-f16.gguf",
+      "metric": "prompt_tokens_per_s",
+      "slice": "prompt:128",
+      "median": 67.1765,
+      "min": 34.5422,
+      "max": 139.602,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-q3_k_m.gguf",
+      "metric": "prompt_tokens_per_s",
+      "slice": "prompt:128",
+      "median": 206.326,
+      "min": 145.701,
+      "max": 231.978,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-q4_k_m.gguf",
+      "metric": "prompt_tokens_per_s",
+      "slice": "prompt:128",
+      "median": 157.864,
+      "min": 90.5948,
+      "max": 175.685,
+      "n": 3,
+      "evidence": "measured"
+    },
+    {
+      "artifact": "llm-q8_0.gguf",
+      "metric": "prompt_tokens_per_s",
+      "slice": "prompt:128",
+      "median": 231.571,
+      "min": 162.835,
+      "max": 258.969,
+      "n": 3,
+      "evidence": "measured"
+    }
+  ],
+  "device": {
+    "id": "course-laptop",
+    "class": "cpu"
+  },
+  "pins": [
+    {
+      "artifact": "llm-f16.gguf",
+      "sha256": "9d7a00b4340734eae96bdaf0bf035d3f28e41e8777fe03df92ec3f1e78c11c3f",
+      "pinned": true
+    },
+    {
+      "artifact": "llm-q8_0.gguf",
+      "sha256": "ae64913bacb32e95066f59035031f4213cbd1ecefc951da7852141318d7ea140",
+      "pinned": true
+    },
+    {
+      "artifact": "llm-q4_k_m.gguf",
+      "sha256": "73247d7de5187eb5b658e035a76ae7effe63065fcd199d0877d16dc84e58012c",
+      "pinned": true
+    },
+    {
+      "artifact": "llm-q3_k_m.gguf",
+      "sha256": "f69d8a7f25579b12a7644d4e964a9084a3c9039ec7654c294ea8c68c09373110",
+      "pinned": true
+    }
+  ],
+  "worst_slice": [
+    {
+      "artifact": "llm-q8_0.gguf",
+      "slice": "template:invoice",
+      "metric": "exact_field",
+      "delta_vs_baseline": -0.0625
+    },
+    {
+      "artifact": "llm-q4_k_m.gguf",
+      "slice": "template:re",
+      "metric": "exact_field",
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "artifact": "llm-q3_k_m.gguf",
+      "slice": "template:reminder",
+      "metric": "exact_field",
+      "delta_vs_baseline": -1.0
+    }
+  ],
+  "failure_example": {
+    "input": "Reminder: INV-9062, total \u20ac240.75, payment deadline 2026-03-13.",
+    "baseline_output": "```json\n{\n  \"invoice\": \"INV-9062\",\n  \"amount\": 240.75,\n  \"currency\": \"EUR\",\n  \"due_date\": \"2026-03-13\"\n}\n```",
+    "candidate_output": "```json\n{\n  \"invoice\": {\n    \"id\": \"INV-9062\",\n    \"amount\": 240.75,\n    \"currency\": \"EUR\",\n    \"due_date\": \"2026-03-13\"\n  }\n}\n```",
+    "reason": "nested",
+    "why_it_matters": "every value is right, but a parser that reads reply[\"amount\"] finds no key",
+    "source": "comparison"
+  },
+  "decision": "ship",
+  "chosen": "llm-q4_k_m.gguf",
+  "rollback_condition": "Roll back to llm-f16.gguf if users complain.",
+  "manifest_sha256": "ab9bcd526c6df57e58f15d38a292c9b79b2aa77e156eae1991b5b6cd14f812b6"
+}
